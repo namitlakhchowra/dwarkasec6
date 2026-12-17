@@ -28,3 +28,9 @@ The walkable boundary extends beyond the sector polygons to include the Ramphal 
 ## Phone controls
 
 Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or Cycle to switch pace. Pinch to zoom while exploring or using the map. Tap the search field or the menu beside it to open the directory. Select a place and tap Go here. Tap Back to keep a destination marked while you explore.
+
+## Mobile rendering
+
+The hosted touch layout uses 512 × 512 WebP tiles in `map9/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
+
+The images use the same geographic data and credits listed above. If changing the geography or drawing code, refresh the images from `paintBlock(i,j)` after the standalone renderer initializes. Regenerate the overview with reduction 10, the available tile keys and the Sector 6 walls and shop coordinates from `build()` together. Use a new asset directory for changed tiles to avoid stale caches.

@@ -1,0 +1,11 @@
+# Dwarka · Delhi
+
+[Explore Dwarka](https://dwarkasec6.vercel.app/) in a pixel-art view. Open index.html in a browser to run locally. The map data and drawings are embedded.
+
+Walk with WASD or the arrow keys. Hold Shift to run, B to cycle, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
+
+## Geography and illustrations
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived map database in index.html is provided under the same licence. It uses the [BBBike New Delhi extract](https://download.bbbike.org/osm/bbbike/NewDelhi/) from December 2026 and the original Sector 6 data. The city outline uses Dwarka relation 2816412 and mapped sector polygons. The local coordinate grid is north-up with x = (longitude − 77.057) × 244500 and y = (28.599 − latitude) × 277000.
+
+Sector 15 uses an approximate search point near Bharat Vihar. Sector 16 uses a locality point. Smaller localities appear where mapped. Sector 6 has extra handcrafted details. Colours, heights, trees, shops, interiors and gate positions are illustrations. Coverage varies with the source map. This is for exploration and is not intended for navigation.

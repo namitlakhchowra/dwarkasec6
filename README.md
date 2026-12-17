@@ -16,7 +16,11 @@ Select a category or search a name, abbreviation or sector. Press Enter to selec
 
 ## Additional coverage
 
-- 1,803 inferred buildings from [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), India tile 123121303, February 2026. These passed a 0.90 confidence threshold and overlap checks. The handcrafted Sector 6 area is excluded from this layer.
-- 2,110 additional directory entries from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. The selection includes Overture, Meta, Microsoft, DAC, PinMeTo, Uberall and AllThePlaces. Listings can be outdated or duplicated. Arrival points use nearby walkable ground and may be some distance from a real entrance.
+- 1,974 inferred buildings from [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), India tile 123121303, February 2026. These passed a 0.90 confidence threshold and overlap checks. The handcrafted Sector 6 area is excluded from this layer.
+- 2,475 additional directory entries from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. The selection includes Overture, Meta, Microsoft, DAC, PinMeTo, Uberall and AllThePlaces. Listings can be outdated or duplicated. Arrival points use nearby walkable ground and may be some distance from a real entrance.
 
 These additional datasets use [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt), except AllThePlaces (CC0). See **Data credits** in the app for details.
+
+## Sector 7 and Palam Extension
+
+The walkable boundary extends beyond the sector polygons to include the Ramphal Chowk commercial streets, Palam Extension and part of Palam Village. Neighbourhood labels, the chowk pin and the market entry point are approximate. The highlighted sector outline follows the source polygon. Search for **Sector 7 Market** to visit the commercial street or **Water Body Park Ramphal Chowk** to see the pond.

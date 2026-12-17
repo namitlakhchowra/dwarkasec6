@@ -6,10 +6,17 @@ Walk with WASD or the arrow keys. Hold Shift to run, B to cycle, E to enter or l
 
 ## Geography and illustrations
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived map database in index.html is provided under the same licence. It uses the [BBBike New Delhi extract](https://download.bbbike.org/osm/bbbike/NewDelhi/) from December 2026 and the original Sector 6 data. The city outline uses Dwarka relation 2816412 and mapped sector polygons. The local coordinate grid is north-up with x = (longitude − 77.057) × 244500 and y = (28.599 − latitude) × 277000.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OpenStreetMap-derived database in index.html is provided under the same licence. It uses the [BBBike New Delhi extract](https://download.bbbike.org/osm/bbbike/NewDelhi/) from December 2026 and the original Sector 6 data. The city outline uses Dwarka relation 2816412 and mapped sector polygons. The local coordinate grid is north-up with x = (longitude − 77.057) × 244500 and y = (28.599 − latitude) × 277000.
 
 Sector 15 uses an approximate search point near Bharat Vihar. Sector 16 uses a locality point. Smaller localities appear where mapped. Sector 6 has extra handcrafted details. Colours, heights, trees, shops, interiors and gate positions are illustrations. Coverage varies with the source map. This is for exploration and is not intended for navigation.
 
 ## Place finder
 
 Select a category or search a name, abbreviation or sector. Press Enter to select the first result. Choose **Show more** for additional results. Click a marker or tap an open spot inside the map to set a pin, then choose **Go here**. Entries marked “Mapped facility” are unnamed amenities in the source data. The map includes an extra area around Dwarka Mor Metro for access to the station. Locations, classifications and sector assignments are approximate.
+
+## Additional coverage
+
+- 1,803 inferred buildings from [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), India tile 123121303, February 2026. These passed a 0.90 confidence threshold and overlap checks. The handcrafted Sector 6 area is excluded from this layer.
+- 2,110 additional directory entries from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. The selection includes Overture, Meta, Microsoft, DAC, PinMeTo, Uberall and AllThePlaces. Listings can be outdated or duplicated. Arrival points use nearby walkable ground and may be some distance from a real entrance.
+
+These additional datasets use [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt), except AllThePlaces (CC0). See **Data credits** in the app for details.

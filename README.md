@@ -24,3 +24,7 @@ These additional datasets use [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt), ex
 ## Sector 7 and Palam Extension
 
 The walkable boundary extends beyond the sector polygons to include the Ramphal Chowk commercial streets, Palam Extension and part of Palam Village. Neighbourhood labels, the chowk pin and the market entry point are approximate. The highlighted sector outline follows the source polygon. Search for **Sector 7 Market** to visit the commercial street or **Water Body Park Ramphal Chowk** to see the pond.
+
+## Phone controls
+
+Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or Cycle to switch pace. Pinch to zoom while exploring or using the map. Tap the search field or the menu beside it to open the directory. Select a place and tap Go here. Tap Back to keep a destination marked while you explore.

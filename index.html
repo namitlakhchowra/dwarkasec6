@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Dwarka · Delhi</title>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Dwarka · Delhi</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#213244;color:#fff6d7;font: bold 14px monospace;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;image-rendering:pixelated}
 button,.card{background:#233447;color:#fff8db;border:2px solid #fff3c7;border-radius:9px;box-shadow:0 0 0 3px #192634,0 5px #19263488;padding:10px 14px;font:inherit;letter-spacing:.5px}button{cursor:pointer}button:hover,button:active{color:#ffce57;background:#385266}
@@ -36,14 +36,64 @@ header,footer{position:fixed;display:flex;align-items:center;gap:12px;left:18px;
 #credit{right:76px}#creditsBtn{position:fixed;right:0;bottom:0;font-size:10px;background:#192634;color:white;border:0;border-radius:0;padding:2px;letter-spacing:0;box-shadow:none}
 #credits{max-width:min(92vw,540px);max-height:75dvh;border:1px solid #658090;border-radius:15px;background:#20384b;color:#fcf7e4;font:15px/1.5 system-ui;padding:24px;overflow:auto}
 #credits::backdrop{background:#0b1b2da8}#credits,#credits *{touch-action:pan-y;user-select:text}#credits pre{white-space:pre-wrap;font-size:13px}#dismissCredits{float:right;padding:4px 10px}#credits h2{margin-top:0}#place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#run,#fold{display:none}
+@media(pointer:coarse),(max-width:720px){
+ :root{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--t:max(10px,env(safe-area-inset-top));--b:max(22px,env(safe-area-inset-bottom));--stick:clamp(110px,min(34vw,33dvh),142px)}
+ body{font:650 14px system-ui;overscroll-behavior:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ button,.card,#roam button,#tools button,#info button{border:1px solid #f8f2d25c;background:#152f43ee;color:#fff9e6;box-shadow:0 2px 6px #10233140;border-radius:14px;font:650 14px system-ui;letter-spacing:0;padding:0 12px;min-height:44px}
+ button:active,#roam button.active,#jump,#mapBtn{background:#ffce68;color:#162d3d}
+ header{top:var(--t);left:var(--l);right:var(--r)}
+ #place{max-width:calc(100% - 84px);line-height:42px}
+ #pad{display:grid;place-items:center;grid-template-columns:1fr;width:var(--stick);height:var(--stick);bottom:calc(var(--b) + 9px);left:var(--l);background:#122b4399;border:2px solid #ffffff99;box-shadow:inset 0 0 0 6px #122b4336,0 3px 12px #16283933;border-radius:50%;touch-action:none}
+ #pad:before,#pad:after{content:' ';position:absolute;background:#fffc;inset:6% 48%;clip-path:polygon(50% 0,100% 8%,0 8%,50% 0,50% 100%,0 92%,100% 92%,50% 100%)}
+ #pad:after{transform:rotate(90deg)}
+ #knob{width:43%;aspect-ratio:1;background:#ffda86;border:3px solid #fff1c7;border-radius:50%;box-shadow:0 4px 0 #162b4188;z-index:1;pointer-events:none}
+ #roam{display:grid;grid-template-columns:repeat(2,clamp(61px,17vw,78px));gap:6px;bottom:calc(var(--b) + 8px);right:var(--r)}
+ #roam button{padding:0;font-size:13px}
+ #roam #farther,#roam #closer,#plus,#minus{font-size:22px}
+ #run{display:block;grid-column:span 2;grid-row:1}
+ footer{bottom:calc(var(--b) + 169px);left:var(--l);right:var(--r)}
+ #enter,#msg{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:42px}
+ #panel{left:var(--l);right:var(--r);top:calc(var(--t) + 51px);width:auto;max-height:calc(var(--vh,100dvh) - var(--t) - 60px);padding:5px;gap:6px;z-index:4}
+ #search{font:500 16px system-ui;padding:0 12px;min-height:44px;width:calc(100% - 50px);user-select:text;-webkit-user-select:text}
+ #fold{display:block;position:absolute;right:5px;top:5px;width:44px;font-size:20px;background:#395469;border:none}
+ #panel:not(.open)>:is(#groups,#results,#total){display:none}
+ #groups{overflow:auto;flex-wrap:nowrap;touch-action:pan-x;flex:none;scrollbar-width:none}
+ #groups button{touch-action:pan-x;min-height:40px;padding:0 13px;flex:none;font-size:13px}
+ #results{max-height:39dvh;min-height:0}#results button{font-size:14px;padding:10px;min-height:54px;overflow-wrap:anywhere}
+ #total{padding-left:8px}
+ #tools{top:calc(var(--t) + 117px);right:var(--r);gap:6px}
+ #tools button{width:44px;padding:0}
+ #info{bottom:var(--b);max-width:none;width:auto;left:var(--l);right:var(--r);transform:none;gap:5px;padding:5px;font-size:13px}
+ #info button{font-size:13px;flex:none;padding:0 10px;background:#36536a}
+ #info #jump{background:#ffce68;color:#142f41}#info a{font-size:0;display:grid;place-items:center;min-height:44px;padding:0 5px;margin-right:auto}
+ #info a:before{content:'Earth ↗';font-size:13px}#selection{max-width:none;text-align:left;min-width:0;padding-left:5px}
+ #info:has(#jump:not([hidden])) a{display:none}#info:has(#jump:not([hidden])) #clear{margin-left:auto}
+ #info:has(#jump[hidden]) #clear{display:none}
+ #credit,#creditsBtn{min-height:0;font:10px/15px system-ui;padding:0 4px;bottom:max(0px,env(safe-area-inset-bottom) - 18px);right:var(--r);border-radius:4px;border:none;box-shadow:none}
+ #credit{right:calc(var(--r) + 70px)}
+}
+@media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:720px){
+ #panel{width:min(42vw,365px);top:var(--t);right:auto;max-height:calc(var(--vh,100dvh) - var(--t) - var(--b) - 5px)}
+ body:has(#panel:not([hidden])) #place{visibility:hidden}
+ #tools{top:calc(var(--t) + 54px);grid-template-columns:44px 44px}
+ #info{left:auto;max-width:calc(53vw - var(--r));right:var(--r)}
+ footer{bottom:var(--b);left:calc(var(--l) + var(--stick) + 8px);right:calc(var(--r) + 164px)}
+}
+@media(pointer:coarse),(max-width:720px){
+ #info:has(#jump[hidden]){width:max-content;right:auto;padding:0 8px}
+ #info:has(#jump[hidden]) a{margin:0}
+ #info:has(#jump:not([hidden])) #clear{font-size:0}
+ #info:has(#jump:not([hidden])) #clear:before{content:'Clear';font-size:13px}
+ #panel.open{box-shadow:0 8px 30px #00152866}
+}
 </style>
 <canvas id="game"></canvas>
 <header><div class=card id=place></div><button id=mapBtn>Map [M]</button></header>
-<div id=roam><button id=names>Labels [L]</button><button id=bike>Cycle [B]</button><button id=farther aria-label="Zoom out">−</button><button id=closer aria-label="Zoom in">＋</button></div>
+<div id=roam><button id=run>Run</button><button id=names>Labels [L]</button><button id=bike>Cycle [B]</button><button id=farther aria-label="Zoom out">−</button><button id=closer aria-label="Zoom in">＋</button></div>
 <footer><button id=enter hidden></button><div class=card id=msg hidden></div></footer>
-<div id=pad><button data-k=w>▲</button><button data-k=a>◀</button><button data-k=s>▼</button><button data-k=d>▶</button><button data-k=shift>Run</button></div>
-
-<div class=card hidden id=panel><input id=search type=search placeholder="Search Dwarka · e.g. NSUT" aria-label="Search Dwarka · e.g. NSUT"><div id=groups></div><b id=total></b><div id=results></div></div>
+<div id=pad aria-label="Drag to move"><div id=knob></div></div>
+<div class=card hidden id=panel><input id=search type=search placeholder="Search Dwarka · e.g. NSUT" aria-label="Search Dwarka · e.g. NSUT"><button id=fold aria-label="Toggle results" aria-expanded="false">☰</button><div id=groups></div><b id=total></b><div id=results></div></div>
 <div id=tools hidden><button id=plus>＋</button><button id=minus>−</button><button id=fit>Fit</button><button id=me>Me</button></div>
 <div class=card hidden id=info><strong id=selection hidden></strong><a id=earth target=_blank rel=noopener>Google Earth ↗</a><button id=clear>Clear pin</button><button id=jump hidden>Go here</button></div>
 <a id=credit target=_blank rel=noopener href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a><button id="creditsBtn">Data credits</button>
@@ -377,8 +427,9 @@ function cityIndex(){
    grid.get(key).push(['stall',[pt],stall])
   }
  }
- overview.width=spanX/7;overview.height=spanY/7
- c=overview.getContext('2d');c.scale(1/7,1/7);c.translate(-west,-north)
+ const reduction=touchUI()?10:7
+ overview.width=spanX/reduction;overview.height=spanY/reduction
+ c=overview.getContext('2d');c.scale(1/reduction,1/reduction);c.translate(-west,-north)
  paint(cityLine,'#c6df93');c.save();outline(cityLine);c.clip()
  for(let f of cityFeatures){
   let [k,p]=f
@@ -474,7 +525,7 @@ function paintBlock(i,j){
  }
  if(i>=0&&j>=0&&i<8&&j<8){c.save();outline(boundary);c.clip();c.drawImage(world,0,0);c.restore()}
  stroke(cityLine,3,'#425f59');c=ctx
- if(cache.size>=28){let first=cache.keys().next().value;cache.get(first).width=0;cache.delete(first)}
+ if(cache.size>=(touchUI()?18:28)){let first=cache.keys().next().value;cache.get(first).width=0;cache.delete(first)}
  cache.set(id,page);return page
 }
 function cityView(W,H,ox,oy,s){
@@ -572,8 +623,19 @@ function restore(){
  player.x=camX=x;player.y=camY=y;buttons()
 }
 function buttons(){
+ dirty=true
  $('bike').textContent=ride?'Walk [B]':'Cycle [B]'
  $('names').textContent=namesOn?'Hide labels':'Labels [L]'
+ if(!touchUI())$('mapBtn').textContent=map?'Back [M]':'Map [M]'
+ if(touchUI()){
+  $('mapBtn').textContent=map?'Back':'Map'
+  $('bike').textContent=ride?'Walk':'Cycle'
+  $('names').textContent='Labels'
+ }
+ for(let [id,on] of [['run',running],['bike',ride],['names',namesOn]]){
+  $(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))
+ }
+ $('run').disabled=!!room
  $('bike').disabled=$('mapBtn').disabled=!!room
 }
 function nearest(){
@@ -587,7 +649,7 @@ function enter(){
   let shop=nearest();if(!shop)return
   returnTo=[player.x,player.y];room=shop;player.x=0;player.y=42;player.dir=2
  }
- camX=player.x;camY=player.y;keys={};buttons()
+ camX=player.x;camY=player.y;keys={};releaseStick();buttons();resize()
 }
 function interior(){
  let [,,name,color]=room
@@ -617,10 +679,12 @@ function cyclist(x,y){
 }
 function update(dt){
  let dx=+(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=+(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
+ let manual=axisX||axisY
+ if(manual){dx=axisX;dy=axisY}
  if(dx||dy){
-  player.dir=dy?dy>0?0:2:dx>0?3:1
-  let speed=(room?52:ride?210:keys.shift?131:65)*dt/Math.hypot(dx,dy)
-  walk+=dt*(ride||keys.shift?14:8)
+  player.dir=Math.abs(dy)>=Math.abs(dx)?dy>0?0:2:dx>0?3:1
+  let speed=(room?52:ride?210:(running||keys.shift)?131:65)*dt/(manual?1:Math.hypot(dx,dy))
+  walk+=dt*(ride||running||keys.shift?14:8)
   for(let j=0;j<8;j++){
    if(allowed(player.x+dx*speed/8,player.y))player.x+=dx*speed/8
    if(allowed(player.x,player.y+dy*speed/8))player.y+=dy*speed/8
@@ -632,27 +696,41 @@ function update(dt){
  if(!room&&pin&&dist(pin)<24)pin=null
 }
 function magnify(f){view=Math.min(2.5,Math.max(.5,view*f));resize();save()}
-function cycle(){if(!room&&!map){ride=!ride;buttons();save()}}
+function cycle(){if(!room&&!map){ride=!ride;running=false;buttons();save()}}
 function labelsToggle(){namesOn=!namesOn;buttons();save()}
 $('bike').onclick=cycle;$('names').onclick=labelsToggle;$('enter').onclick=enter
 $('closer').onclick=()=>magnify(1.2);$('farther').onclick=()=>magnify(1/1.2)
 addEventListener('pagehide',save)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetTouches();save()}})
+let idleUntil=0
 let cx=1900,cy=1850,z=1,drag=null,last=0,dirty=true
-const scale=()=>Math.min((innerWidth-100)/spanX,Math.max(100,innerHeight-170)/spanY)
+function mapFrame(){
+ let w=innerWidth,h=innerHeight
+ if(touchUI()){
+  const p=$('panel').getBoundingClientRect()
+  if(w>h)return {x:16,y:56,w:w-32,h:h-145}
+  return {x:10,y:p.top+58,w:w-20,h:Math.max(100,h-p.top-164)}
+ }
+ const left=$('panel').getBoundingClientRect().width+34
+ return {x:left,y:65,w:w-left-55,h:h-136}
+}
+function scale(){let a=mapFrame();return Math.max(.004,Math.min(a.w/spanX,a.h/spanY))}
 function fit(){
- let {width,height}=$('panel').getBoundingClientRect(),wide=innerWidth>720
- z=Math.min((innerWidth-(wide?width+80:18))/spanX,(innerHeight-(wide?136:height+136))/spanY)
- z=Math.max(.005,z);cx=west+spanX/2-(wide?width/2:0)/z;cy=north+spanY/2-(wide?0:height/2)/z;dirty=true
+ z=scale();focusAt(west+spanX/2,north+spanY/2)
 }
 function resize(){
- let r=map?1:Math.max(1,Math.min(4,innerWidth/400,innerHeight/240))*view
- canvas.width=Math.ceil(innerWidth/r);canvas.height=Math.ceil(innerHeight/r);ctx.imageSmoothingEnabled=false
- if(map)fit()
+ dirty=true
+ let r=map?1:touchUI()?Math.max(1.25,Math.min(2.2,Math.min(innerWidth,innerHeight)/238))*view:Math.max(1,Math.min(4,innerWidth/400,innerHeight/240))*view
+ if(room)r=Math.min(r,innerWidth/205,innerHeight/184)
+ let w=Math.ceil(innerWidth/r),h=Math.ceil(innerHeight/r)
+ if(canvas.width!==w)canvas.width=w
+ if(canvas.height!==h)canvas.height=h
+ ctx.imageSmoothingEnabled=false
+ if(map)dirty=true
 }
 function focusAt(x,y){
- let panel=$('panel').getBoundingClientRect()
- cx=x-(innerWidth>720?panel.width/2:0)/z;cy=y-(innerWidth<=720?panel.height/2:0)/z;dirty=true
+ let a=mapFrame()
+ cx=x+(innerWidth/2-a.x-a.w/2)/z;cy=y+(innerHeight/2-a.y-a.h/2)/z;dirty=true
 }
 function setEarth(x,y){
  $('earth').href='https://earth.google.com/web/@'+(28.599-y/277000).toFixed(7)+','+(77.057+x/244500).toFixed(7)+',0a,480d,35y,0h,0t,0r'
@@ -715,11 +793,11 @@ function setupPlaces(){
  }
 }
 function selectPoint(p){
- pin=p;$('jump').hidden=false;if(p[4]==='sector'){
+ sheet(false);pin=p;$('jump').hidden=false;if(p[4]==='sector'){
   const region=districts.find(([id])=>p[2]==='Sector '+id)
   if(region){
-   const [l,t,r,b]=bounds(region[1]),panel=$('panel').getBoundingClientRect(),wide=innerWidth>720
-   z=Math.max(.032,Math.min(.32,(innerWidth-(wide?panel.width:0)-44)/(r-l),(innerHeight-(wide?0:panel.height)-110)/(b-t)))
+   const [l,t,r,b]=bounds(region[1]),a=mapFrame()
+   z=Math.max(scale(),Math.min(.32,(a.w-38)/(r-l),(a.h-40)/(b-t)))
    focusAt((l+r)/2,(t+b)/2)
   }else{z=.22;focusAt(...p)}
  }else{z=.87;focusAt(...p)}setEarth(...p);$('search').blur()
@@ -823,9 +901,9 @@ $('creditsBtn').onclick=()=>{keys={};$('credits').showModal()}
 $('dismissCredits').onclick=()=>$('credits').close()
 function toggle(){
  if(room)return
- map=!map;$('roam').hidden=map;$('enter').hidden=true;keys={};drag=null
+ resetTouches();sheet(false);map=!map;$('roam').hidden=map;$('enter').hidden=true;keys={};drag=null
  for(let id of ['panel','tools','info'])$(id).hidden=!map
- $('pad').hidden=map;$('msg').hidden=map;$('mapBtn').textContent=map?'Back [M]':'Map [M]'
+ $('pad').hidden=map;$('msg').hidden=map;$('mapBtn').textContent=(map?'Back':'Map')+(touchUI()?'':' [M]')
  resize()
  if(map){$('selection').hidden=!pin;$('jump').hidden=!pin;$('place').textContent='Dwarka · North ↑';setEarth(...(pin||[player.x,player.y]));list();fit()}
 }
@@ -846,20 +924,88 @@ function zoom(f,x=innerWidth/2,y=innerHeight/2){
 }
 $('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5)
 canvas.onwheel=e=>{if(!map){e.preventDefault();magnify(Math.exp(-e.deltaY*.002))}else if(map){e.preventDefault();zoom(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}}
-canvas.onpointerdown=e=>{if(map){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]}}
-canvas.onpointermove=e=>{if(drag){cx=Math.max(west,Math.min(west+spanX,drag[2]+(drag[0]-e.clientX)/z));cy=Math.max(north,Math.min(north+spanY,drag[3]+(drag[1]-e.clientY)/z));dirty=true}}
+const touchUI=()=>innerWidth<=720||window.matchMedia('(pointer:coarse)').matches
+const stick=$('pad'),fingers=new Map()
+let running=false,stickId=null,axisX=0,axisY=0,pinch=null
+function releaseStick(){
+ stickId=null;axisX=axisY=0;$('knob').style.transform=''
+}
+function steer(e){
+ if(e.pointerId!==stickId)return
+ let r=stick.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+ let d=Math.hypot(x,y),radius=r.width*.33,ratio=Math.min(1,radius/(d||1))
+ axisX=d<8?0:x*ratio/radius;axisY=d<8?0:y*ratio/radius
+ $('knob').style.transform='translate('+x*ratio+'px,'+y*ratio+'px)'
+}
+stick.onpointerdown=e=>{
+ if(map||stickId!==null)return
+ stickId=e.pointerId;stick.setPointerCapture(stickId);steer(e)
+}
+stick.onpointermove=steer
+stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(e.pointerId===stickId)releaseStick()}
+$('run').onclick=()=>{running=!running;if(running)ride=false;buttons();save()}
+function sheet(open){
+ $('panel').classList.toggle('open',open)
+ $('fold').textContent=open?'×':'☰'
+ $('fold').setAttribute('aria-expanded',String(open))
+ if(!open)$('search').blur()
+}
+$('fold').onclick=()=>sheet(!$('panel').classList.contains('open'))
+$('search').onfocus=$('search').onclick=()=>sheet(true)
+function keyboardHeight(){
+ document.documentElement.style.setProperty('--vh',(window.visualViewport?.height||innerHeight)+'px')
+}
+window.visualViewport?.addEventListener('resize',keyboardHeight)
+function resetTouches(){
+ fingers.clear();releaseStick();drag=pinch=null;keys={}
+}
+function pair(){
+ let [a,b]=fingers.values()
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+canvas.onpointerdown=e=>{
+ if(!map&&e.pointerType!=='touch')return
+ if(map&&touchUI())sheet(false)
+ canvas.setPointerCapture(e.pointerId)
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(fingers.size===2){pinch=pair();drag=null}
+ else if(map&&fingers.size===1)drag=[e.clientX,e.clientY,cx,cy]
+}
+canvas.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pinch&&fingers.size===2){
+  let p=pair(),f=p.d/pinch.d
+  if(map){
+   zoom(f,pinch.x,pinch.y)
+   cx+=(pinch.x-p.x)/z;cy+=(pinch.y-p.y)/z
+  }else{
+   view=Math.max(.5,Math.min(2.5,view*f));resize()
+  }
+  pinch=p
+ }else if(map&&drag){
+  cx=Math.max(west,Math.min(west+spanX,drag[2]+(drag[0]-e.clientX)/z))
+  cy=Math.max(north,Math.min(north+spanY,drag[3]+(drag[1]-e.clientY)/z));dirty=true
+ }
+}
+function lift(e){
+ if(!fingers.delete(e.pointerId))return
+ if(pinch&&!map)save()
+ pinch=fingers.size===2?pair():null
+ drag=null
+}
+canvas.onpointercancel=canvas.onlostpointercapture=lift
 canvas.onpointerup=e=>{
- if(map&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
-  let hit=hits.find(([x,y,w,h])=>Math.abs(e.clientX-x)<=w/2+3&&Math.abs(e.clientY-y)<=h/2+3)
+ if(map&&drag&&fingers.has(e.pointerId)&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
+  let hit=hits.find(([x,y,w,h])=>Math.abs(e.clientX-x)<=w/2+6&&Math.abs(e.clientY-y)<=h/2+6)
   if(hit)selectPoint(hit[4])
   else{
    let x=Math.round(cx+(e.clientX-innerWidth/2)/z),y=Math.round(cy+(e.clientY-innerHeight/2)/z)
    if(inside(x,y,cityLine))selectPoint([x,y,'Dropped pin','','pin'])
   }
  }
- drag=null
+ lift(e)
 }
-canvas.onlostpointercapture=()=>drag=null
 onkeydown=e=>{
  if($('credits').open)return
  let k=e.key.toLowerCase()
@@ -876,8 +1022,7 @@ onkeydown=e=>{
  keys[k]=1;if(k.startsWith('arrow'))e.preventDefault()
 }
 onkeyup=e=>keys[e.key.toLowerCase()]=0
-onblur=()=>keys={}
-for(let btn of document.querySelectorAll('[data-k]')){btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);keys[btn.dataset.k]=1};btn.onlostpointercapture=()=>keys[btn.dataset.k]=0}
+onblur=resetTouches
 function labels(W,H,ox,oy,s){
  let used=[],names=new Set(),size=map?13:Math.max(7,Math.min(12,Math.round(20*W/innerWidth)))
  c.font='bold '+size+'px monospace';c.textAlign='center'
@@ -905,6 +1050,10 @@ function labels(W,H,ox,oy,s){
 function draw(t){
  let dt=Math.min(.045,(t-last)/1000);last=t;time=t/1000;requestAnimationFrame(draw)
  if(map&&!dirty)return
+ if(!map&&touchUI()&&!axisX&&!axisY&&!walk&&!Object.values(keys).some(Boolean)&&Math.abs(camX-player.x)+Math.abs(camY-player.y)<.15){
+  if(t<idleUntil&&!dirty)return
+  idleUntil=t+120
+ }
  dirty=false
  if(!map)update(dt)
  let W=canvas.width,H=canvas.height,s=map?z:1,ox=Math.round(W/2-(map?cx:camX)*s),oy=Math.round(H/2-(map?cy:camY)*s)
@@ -939,12 +1088,18 @@ function draw(t){
  if(arrival&&!room&&time-arrivalAt<5)title=arrival[2]+(dist(arrival)>65?' · '+Math.round(dist(arrival)/2.5)+' m':'')
  if($('place').textContent!==title)$('place').textContent=title
  $('enter').hidden=!shop
- if(shop)$('enter').textContent=room?'Exit [E]':'Enter '+shop[2]+' [E]'
+ if(shop)$('enter').textContent=(room?'Exit':'Enter '+shop[2])+(touchUI()?'':' [E]')
  $('msg').hidden=!pin||!!room||!!shop
  if(!$('msg').hidden){
   let a=Math.atan2(pin[1]-player.y,pin[0]-player.x)
   $('msg').textContent=['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(a*4/Math.PI)+8)%8]+' '+pin[2]+' · '+Math.round(dist(pin)/2.5)+' m'
  }
 }
-onresize=resize;build();cityIndex();setupPlaces();restore();resize();requestAnimationFrame(draw)
+onresize=()=>{
+ resize();buttons()
+ if(map&&document.activeElement!==$('search')){
+  if(pin)focusAt(...pin);else fit()
+ }
+}
+keyboardHeight();build();cityIndex();setupPlaces();restore();resize();requestAnimationFrame(draw)
 </script></html>

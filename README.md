@@ -31,7 +31,7 @@ Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or
 
 ## Mobile rendering
 
-The hosted touch layout uses 512 × 512 WebP tiles in `map11/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
+The hosted touch layout uses 512 × 512 WebP tiles in `map12/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
 
 The images use the same geographic data and credits listed above. If changing the geography or drawing code, refresh the images from `paintBlock(i,j)` after the standalone renderer initializes. Regenerate the overview with reduction 10, the available tile keys and the Sector 6 walls and shop coordinates from `build()` together. Use a new asset directory for changed tiles to avoid stale caches.
 
@@ -39,8 +39,19 @@ The images use the same geographic data and credits listed above. If changing th
 
 The December 2026 BBBike New Delhi OpenStreetMap extract supplies road names and ground types including pitches, pools, wetlands, the golf course and campuses. The map uses illustrative tree placement, playing surfaces, lake and garden details. Building height is compressed where the projected roof would hide a road. The exploration area is approximate and the artwork contains no Google Earth imagery.
 
-Tap or click a visible point to walk towards it. This follows a direct line until blocked. The joystick and movement keys override a tap. Footsteps follow distance travelled, with short movement steps for collision detection. Streams allow crossings on mapped roads and paths.
+Tap or click a visible point to walk towards it. A local path search tries to go around obstacles and shows the route as dots. Narrow openings or very long detours may stop the walk short. The joystick and movement keys override a tap. Footsteps follow distance travelled, with short movement steps for collision detection. Streams allow crossings on mapped roads and paths.
 
 ## Building coverage
 
 The map includes 8,014 additional footprints from [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/) release 2026-12-16.0, including Google Open Buildings, Microsoft ML Buildings and OpenStreetMap contributors. The derived building data is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Outlines may be inferred or clipped for road clearance. Nine sites with illustrative buildings are listed in Data credits. Search for VBPS to reach the illustrated Vishwa Bharati Public School campus in Sector 6.
+
+
+## Exploring the streets
+
+Open ☼ to switch between daylight, sunset, night and an eight-minute cycle. Try rain or winter fog. Turn on synthesised street sounds or reduce street activity on slower devices. Traffic, signals, pedestrians and trains are illustrative animations. They do not follow live traffic or train schedules.
+
+The north-up minimap shows the explorer, a local walking route and a bearing to a distant pin. It does not use device location. Drop a pin in Map and choose **Report missing place** to review a draft on GitHub. Check the approximate coordinates before posting. No report is sent automatically.
+
+## Coverage review
+
+See the [sector audit](COVERAGE.md) for mapped housing, buildings and unresolved outlines. The project uses illustrated facades, approximate palettes and selected mapped gate locations. The Sector 6 market includes named storefronts such as Archies, Lenskart and Puffs ’N’ Cakes. Shop order, appearance, entrances and interiors are artistic approximations.

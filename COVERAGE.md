@@ -1,35 +1,40 @@
-# Dwarka coverage audit
+# Dwarka coverage review
 
-Counts use building and residential outline centres. Where polygons are unavailable the nearest sector reference point is used, including sectors 15 and 16. Housing outlines may include blocks or entire localities. An unnamed plot is a review candidate. A gate match means a mapped gate within five drawing units of an outline. Footprint candidates are non-overlapping Overture Buildings outlines with a confidence of at least 0.82 or an OSM source and area of at least 160 square drawing units. These may be roads, courtyards or duplicates and need review before inclusion. Counts exclude decorative blocks.
+[Building decisions](building-review.csv) cover all 887 candidates from the previous audit. We added 103 estimated outlines. We excluded 462 for road, rail or stream clearance, 265 for overlap with water, parking or open space, 44 at the boundary, 10 too close to buildings and 3 overlapping other candidates. These tests can miss real buildings. The confidence score is from the source dataset.
 
-|Sector|Buildings|Named housing|Unnamed housing|Named housing without building overlap|Housing with gate match|Footprint candidates|
-|---|---|---|---|---|---|---|
-|1|1265|2|3|0|1|28|
-|2|429|13|0|0|8|8|
-|3|1019|15|12|0|14|36|
-|4|338|26|10|0|23|10|
-|5|349|22|1|0|18|10|
-|6|336|45|1|0|29|22|
-|7|1790|12|17|0|23|45|
-|8|1781|1|1|0|0|38|
-|9|252|16|4|0|18|21|
-|10|342|28|20|0|27|15|
-|11|198|13|10|0|11|30|
-|12|511|23|14|0|20|10|
-|13|327|4|11|0|7|16|
-|14|734|2|3|0|4|38|
-|15|1373|2|6|0|4|97|
-|16|1651|2|0|0|0|138|
-|17|551|2|5|0|5|27|
-|18|223|6|19|0|16|20|
-|19|908|11|11|0|7|38|
-|20|8|0|0|0|0|65|
-|21|602|0|1|0|0|1|
-|22|170|13|13|0|15|10|
-|23|1764|5|17|0|9|50|
-|24|560|1|0|0|0|49|
-|25|393|0|0|0|0|20|
-|26|1265|0|0|0|0|15|
-|27|149|0|0|0|0|1|
-|28|434|0|1|0|0|25|
-|29|176|0|0|0|0|4|
+[Housing review](housing-review.csv) covers all 180 previously unnamed residential outlines. We matched 18 to likely directory names inside the outline. These are estimates. The remaining 162 have no reliable name match. Some outlines describe whole blocks. Gate matches count mapped gates within five drawing units of a boundary.
+
+These are spatial checks against the December 2026 OSM and Overture data in the project. They do not establish ground truth or current occupancy. Sector counts use outline centres or review points and fall back to the nearest sector reference where needed. Decorative blocks are excluded. Added outlines are included in the building total.
+
+|Sector|Buildings|Labelled housing|Unlabelled housing|Added estimates|
+|---|---|---|---|---|
+|1|1267|2|3|2|
+|2|429|13|0|0|
+|3|1022|17|10|3|
+|4|339|28|8|1|
+|5|351|23|0|2|
+|6|347|45|1|11|
+|7|1792|12|17|2|
+|8|1784|1|1|3|
+|9|254|17|3|2|
+|10|344|28|20|2|
+|11|200|13|10|2|
+|12|511|24|13|0|
+|13|329|5|10|2|
+|14|736|3|2|2|
+|15|1379|3|5|6|
+|16|1653|2|0|2|
+|17|559|3|4|8|
+|18|227|7|18|4|
+|19|915|13|9|7|
+|20|8|0|0|0|
+|21|602|0|1|0|
+|22|175|14|12|5|
+|23|1770|8|14|6|
+|24|584|1|0|24|
+|25|393|0|0|0|
+|26|1265|0|0|0|
+|27|149|0|0|0|
+|28|441|0|1|7|
+|29|176|0|0|0|
+|Total|20001|282|162|103|

@@ -17,7 +17,7 @@ Select a category or search a name, abbreviation or sector. Press Enter to selec
 ## Additional coverage
 
 - 1,974 inferred buildings from [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), India tile 123121303, February 2026. These passed a 0.90 confidence threshold and overlap checks. The handcrafted Sector 6 area is excluded from this layer.
-- 2,475 additional directory entries from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. The selection includes Overture, Meta, Microsoft, DAC, PinMeTo, Uberall and AllThePlaces. Listings can be outdated or duplicated. Arrival points use nearby walkable ground and may be some distance from a real entrance.
+- Over 2,470 additional directory entries from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. The selection includes Overture, Meta, Microsoft, DAC, PinMeTo, Uberall and AllThePlaces. Listings can be outdated or duplicated. Arrival points use nearby walkable ground and may be some distance from a real entrance.
 
 These additional datasets use [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt), except AllThePlaces (CC0). See **Data credits** in the app for details.
 
@@ -31,7 +31,7 @@ Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or
 
 ## Mobile rendering
 
-The hosted touch layout uses 512 × 512 WebP tiles in `map12/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
+The hosted touch layout uses 512 × 512 WebP tiles in `map13/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
 
 The images use the same geographic data and credits listed above. If changing the geography or drawing code, refresh the images from `paintBlock(i,j)` after the standalone renderer initializes. Regenerate the overview with reduction 10, the available tile keys and the Sector 6 walls and shop coordinates from `build()` together. Use a new asset directory for changed tiles to avoid stale caches.
 
@@ -43,7 +43,7 @@ Tap or click a visible point to walk towards it. A local path search tries to go
 
 ## Building coverage
 
-The map includes 8,014 additional footprints from [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/) release 2026-12-16.0, including Google Open Buildings, Microsoft ML Buildings and OpenStreetMap contributors. The derived building data is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Outlines may be inferred or clipped for road clearance. Nine sites with illustrative buildings are listed in Data credits. Search for VBPS to reach the illustrated Vishwa Bharati Public School campus in Sector 6.
+The map includes 8,117 additional footprints from [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/) release 2026-12-16.0, including Google Open Buildings, Microsoft ML Buildings and OpenStreetMap contributors. The derived building data is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Outlines may be inferred or clipped for road clearance. Nine sites with illustrative buildings are listed in Data credits. Search for VBPS to reach the illustrated Vishwa Bharati Public School campus in Sector 6.
 
 
 ## Exploring the streets
@@ -55,3 +55,10 @@ The north-up minimap shows the explorer, a local walking route and a bearing to 
 ## Coverage review
 
 See the [sector audit](COVERAGE.md) for mapped housing, buildings and unresolved outlines. The project uses illustrated facades, approximate palettes and selected mapped gate locations. The Sector 6 market includes named storefronts such as Archies, Lenskart and Puffs ’N’ Cakes. Shop order, appearance, entrances and interiors are artistic approximations.
+
+
+## Courtyards and lighting
+
+The latest review uses 128 building matches with OSM level, height or colour tags. The renderer caps tall blocks for visibility. Untagged heights, balconies, rooftop equipment, shop colours and signs are illustrated. Mapped service lanes, footpaths, 29 parking areas and nine roundabouts are supplemented by illustrated dividers, 191 parking bays and 62 driveway segments. Society grounds are outdoor spaces. Private home layouts are not included.
+
+Select the eight-minute cycle under ☼ to see shadows shift and lamps come on. Rain adds puddles and reflections. Tree movement and apartment lights are simulated. See the [coverage review](COVERAGE.md) for the spatial checks and remaining gaps.

@@ -2,7 +2,7 @@
 
 [Explore Dwarka](https://dwarkasec6.vercel.app/) in a pixel-art view. Open index.html in a browser to run locally. The map data and drawings are embedded.
 
-Walk with WASD or the arrow keys. Hold Shift to run, B to cycle, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
+Walk with WASD or the arrow keys. Hold Shift to run, B to open Travel, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
 
 ## Geography and illustrations
 
@@ -27,11 +27,11 @@ The walkable boundary extends beyond the sector polygons to include the Ramphal 
 
 ## Phone controls
 
-Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or Cycle to switch pace. Pinch to zoom while exploring or using the map. Tap the search field or the menu beside it to open the directory. Select a place and tap Go here. Tap Back to keep a destination marked while you explore.
+Drag the gold thumbstick to move. Drag a short distance to slow down. Tap Run or choose a mode in Travel. Pinch to zoom while exploring or using the map. Tap the search field or the menu beside it to open the directory. Select a place and tap Go here. Tap Back to keep a destination marked while you explore.
 
 ## Mobile rendering
 
-The hosted touch layout uses 512 × 512 WebP tiles in `map13/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
+The hosted touch layout uses 512 × 512 WebP tiles in `map14/`. The file name is the grid column and row separated by an underscore. The map draws a cropped overview until the visible tiles arrive. Movement warms the next strip of tiles. The browser keeps up to 24 tile references. Desktop and standalone file views retain the embedded canvas renderer.
 
 The images use the same geographic data and credits listed above. If changing the geography or drawing code, refresh the images from `paintBlock(i,j)` after the standalone renderer initializes. Regenerate the overview with reduction 10, the available tile keys and the Sector 6 walls and shop coordinates from `build()` together. Use a new asset directory for changed tiles to avoid stale caches.
 
@@ -62,3 +62,16 @@ See the [sector audit](COVERAGE.md) for mapped housing, buildings and unresolved
 The latest review uses 128 building matches with OSM level, height or colour tags. The renderer caps tall blocks for visibility. Untagged heights, balconies, rooftop equipment, shop colours and signs are illustrated. Mapped service lanes, footpaths, 29 parking areas and nine roundabouts are supplemented by illustrated dividers, 191 parking bays and 62 driveway segments. Society grounds are outdoor spaces. Private home layouts are not included.
 
 Select the eight-minute cycle under ☼ to see shadows shift and lamps come on. Rain adds puddles and reflections. Tree movement and apartment lights are simulated. See the [coverage review](COVERAGE.md) for the spatial checks and remaining gaps.
+
+
+## Travel and map comparison
+
+Open **Travel** or press **B**. Walk, cycle or steer a car, scooter or e-rickshaw using the usual movement controls. These are free-roam vehicles. The traffic simulation uses denser and slower flows at 08:00–11:00 and 17:00–20:00 Delhi time, with manual overrides. Traffic queues at nearby mapped signals. The explorer can still cross freely.
+
+Choose a boarding station and destination to ride a simulated metro between 11 stations from Dwarka Mor to Sector 21 and onward to Yashobhoomi. The animation compresses time, includes a transfer at Sector 21 where applicable and finishes near the station exit. Local Blue Line and Airport Express travel is supported. The Grey Line beyond Dwarka is outside this itinerary.
+
+Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. These are static records, not live times.
+
+Open **Map**, select a pin and press **Satellite**. Click the footprint view to recenter both panes. Google Maps imagery loads directly in an online embed. Its scale, availability and capture date can differ from the footprint drawing. An Earth link opens the same coordinates. No imagery is bundled with the project.
+
+The map uses OSM plot and block records where available. The satellite view and directory retain useful details while small businesses remain searchable without permanent shop labels. Entrance styles, platforms, staircases, direction signs, roadside stalls and site art are illustrations. Work sites and open plots are based on mapped land use and can change over time.

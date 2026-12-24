@@ -81,7 +81,7 @@ The map includes 8,117 additional footprints from [Overture Maps Buildings](http
 
 Open ☼ to switch between daylight, sunset, night and an eight-minute cycle. Try rain or winter fog. Turn on synthesised street sounds or reduce street activity on slower devices. Traffic, signals, pedestrians and trains are illustrative animations. They do not follow live traffic or train schedules.
 
-The north-up minimap shows the explorer, a local walking route and a bearing to a distant pin. It does not use device location. Drop a pin in Map and choose **Report missing place** to review a draft on GitHub. Check the approximate coordinates before posting. No report is sent automatically.
+The north-up minimap shows the explorer, a local walking route and a bearing to a distant pin. It does not use device location.
 
 ## Coverage review
 
@@ -103,6 +103,10 @@ Choose a boarding station and destination to ride a simulated metro between 11 s
 
 Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. These are static records, not live times.
 
-Open **Map**, select a pin and press **Satellite**. Click the footprint view to recenter both panes. Google Maps imagery loads directly in an online embed. Its scale, availability and capture date can differ from the footprint drawing. An Earth link opens the same coordinates. No imagery is bundled with the project.
+### Streets and landmark labels
 
-The map uses OSM plot and block records where available. The satellite view and directory retain useful details while small businesses remain searchable without permanent shop labels. Entrance styles, platforms, staircases, direction signs, roadside stalls and site art are illustrations. Work sites and open plots are based on mapped land use and can change over time.
+The map shows major landmarks, colleges and housing by default. Small businesses are searchable. The map uses OSM plot and block records where available. Entrance styles, platforms, staircases, direction signs, roadside stalls and site art are illustrations. Work sites and open plots are based on mapped land use and can change over time.
+
+The roads19 overlay uses the same NCT extract from © OpenStreetMap contributors (ODbL). Rebuild with Python, osmium and Shapely 2 using `python3 scripts/build_roads19.py /path/to/nct.pbf` from the project root. The overlay contains 3,145 mapped site outlines, 891 drain lines and 207 roundabout polygons. Site outlines indicate mapped perimeters and do not certify the presence of a wall. Road tag counts can include repeated records across tile edges.
+
+The illustration uses 2D layers for bridges and tunnels. Signs use available destination tags. Some U-turn arrows and median markings are inferred from mapped road geometry. The original hand-drawn central Dwarka tiles retain portions of their earlier street art.

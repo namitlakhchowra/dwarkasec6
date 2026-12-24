@@ -1,8 +1,14 @@
-# Dwarka · Delhi
+# Delhi Explorer
 
-[Explore Dwarka](https://dwarkasec6.vercel.app/) in a pixel-art view. Open index.html in a browser to run locally. The map data and drawings are embedded.
+[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. The original detailed Dwarka area is retained within a city-wide environment. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
 Walk with WASD or the arrow keys. Hold Shift to run, B to open Travel, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
+
+## Delhi NCT expansion
+
+The new city geometry is derived from the [OpenStreetMap France NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf), following OSM relation 1942586. It uses the same local coordinate system and illustration renderer as Dwarka. The data includes 240,151 building outlines outside the existing Dwarka dataset, 1,172 streamed regions, 17,842 named records including 730 locality entries, 216 mapped metro station records and 6,102 bus stop records from the [Delhi Open Transit Data feed](https://otd.delhi.gov.in/). Bus routes reflect static GTFS data; metro trips are simulated from mapped OSM route relations, not live schedules. See [coverage notes](COVERAGE.md).
+
+The overview is rendered from geographic data and local tiles load on demand as you explore. Only recently used region and tile data are retained in memory. Existing custom Dwarka illustrations are preserved; outside Dwarka, building heights, colours, landmarks and other decoration use mapped attributes where available and otherwise illustrative defaults. Neither satellite-level completeness nor individual building visual accuracy is guaranteed. This covers the NCT boundary, not the entire Delhi NCR.
 
 ## Geography and illustrations
 

@@ -1,3 +1,26 @@
+# Delhi NCT coverage
+
+The December 2026 city layer adds geographic footprints and transport data outside the original Dwarka illustration. It covers the entire NCT boundary, not surrounding NCR cities. Counts are source feature records; large features crossing regions may appear in multiple region files.
+
+|Feature|Records|
+|---|---:|
+|Building outlines|240,151|
+|Streets|115,641|
+|Lanes|26,759|
+|Paths|12,742|
+|Avenues|7,673|
+|Parks|3,834|
+|Housing areas|1,689|
+|Schools|849|
+|Markets|207|
+|Hospitals|110|
+|Named directory records|17,842|
+|Locality entries|730|
+|Metro station records|216|
+|Bus stop records|6,102|
+
+Source: [OSM NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf) (ODbL); Delhi Buses Open Transit Data static GTFS. This is an illustrated map, not a verified survey: mapped features may be incomplete, duplicate records may exist, and appearances and access paths are not site-verified.
+
 # Dwarka coverage review
 
 [Building decisions](building-review.csv) cover all 887 candidates from the previous audit. We added 103 estimated outlines. We excluded 462 for road, rail or stream clearance, 265 for overlap with water, parking or open space, 44 at the boundary, 10 too close to buildings and 3 overlapping other candidates. These tests can miss real buildings. The confidence score is from the source dataset.

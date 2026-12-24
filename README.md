@@ -4,6 +4,12 @@
 
 Walk with WASD or the arrow keys. Hold Shift to run, B to open Travel, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
 
+## Street and landscape detail
+
+The detail17 layer streams separately in 590 regions. It includes conventional railways and platforms, pedestrian crossings, street furniture, land use, parking surfaces and the interior rings of mapped courtyards and water polygons. It adds searchable road and railway station references. Long streets can have multiple search points. Illustrations for parked vehicles, trees, storefronts, narrow lanes and road widths use approximations. The full-city overview remains simplified. The original central Dwarka phone tiles retain their existing illustration.
+
+This data comes from the same OpenStreetMap extract as delhi16, under ODbL 1.0. Run `python3 scripts/build_detail17.py nct.pbf` in the repository root with the original extract and existing delhi16 regions. Interior rings reference base feature indices and must be rebuilt after any change to the base data. The keys embedded in index.html must match detail17/index.json.
+
 ## Delhi NCT expansion
 
 The NCT streets, named areas and public landmarks are derived from the [December 2026 OpenStreetMap France NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf), using relation 1942586 and the same local coordinate grid as Dwarka. The current version adds both tagged ways and multipolygon outer rings. The new layer has 453,167 building records (242,206 OSM, 210,961 independent inferred footprints), 1,267 streamed regions, 18,718 named directory records, 216 mapped metro station records, and 6,102 bus stops from [Delhi Open Transit Data](https://otd.delhi.gov.in/). Bus routes reflect static GTFS data; metro trips are simulated from mapped route relations.

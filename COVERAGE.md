@@ -1,25 +1,41 @@
-# Delhi NCT coverage
+# Delhi NCT coverage and building audit
 
-The December 2026 city layer adds geographic footprints and transport data outside the original Dwarka illustration. It covers the entire NCT boundary, not surrounding NCR cities. Counts are source feature records; large features crossing regions may appear in multiple region files.
+The December 2026 map pass retained the existing detailed Dwarka area and added OSM multipolygon geometry, mapped architecture/transport attributes, and independently inferred Microsoft footprints.
 
-|Feature|Records|
+|Feature or attribute|Records|
 |---|---:|
-|Building outlines|240,151|
-|Streets|115,641|
-|Lanes|26,759|
-|Paths|12,742|
-|Avenues|7,673|
-|Parks|3,834|
-|Housing areas|1,689|
-|Schools|849|
-|Markets|207|
-|Hospitals|110|
-|Named directory records|17,842|
-|Locality entries|730|
-|Metro station records|216|
-|Bus stop records|6,102|
+|OSM building outlines outside original Dwarka|242,206|
+|Added Microsoft inferred building outlines|210,961|
+|Total building records in new city layer|453,167|
+|Building height or level tags|8,461|
+|Building colour tags|2,975|
+|Roof shape tags|6,601|
+|Residential areas|2,595|
+|Housing outlines with mapped gate nearby|876|
+|Mapped bridge segments|2,714|
+|Mapped pedestrian bridge segments (subset)|637|
+|Mapped tunnel segments|778|
+|Tagged service road segments|1,371|
+|Mapped road width tags|265|
+|Named directory records|18,718|
+|Map regions|1,267|
 
-Source: [OSM NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf) (ODbL); Delhi Buses Open Transit Data static GTFS. This is an illustrated map, not a verified survey: mapped features may be incomplete, duplicate records may exist, and appearances and access paths are not site-verified.
+## Independent footprint comparison
+
+[Neighbourhood audit CSV](delhi16/neighbourhood-audit.csv) covers 827 named locality/sector reference points. Records are assigned to the nearest reference point using a 128-unit grid approximation, not administrative boundaries.
+
+|Screening decision|Detections|
+|---|---:|
+|Independent Microsoft detections inside NCT|530,805|
+|Accepted new inferred footprints|210,961|
+|Matched overlap with existing buildings|44,522|
+|Below confidence threshold or unavailable confidence|266,052|
+|Potential road conflicts|5,889|
+|Potential water conflicts|211|
+|Invalid or implausible size|100|
+|Held for review inside existing Dwarka layer|3,070|
+
+Source: [OSM NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf) (ODbL), and [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), 2026-11-12, India tiles 123121303 and 123121312 (CDLA Permissive 2.0). These are algorithmic spatial comparisons, not a field survey. Source footprints may contain duplicates or miss buildings; the confidence filter intentionally excludes uncertain detections. Relation outer polygons may simplify inner courtyards. Architectural details without source tags remain illustrations, and overpasses/underpasses are visualized within a 2D exploration model.
 
 # Dwarka coverage review
 

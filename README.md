@@ -6,9 +6,28 @@ Walk with WASD or the arrow keys. Hold Shift to run, B to open Travel, E to ente
 
 ## Delhi NCT expansion
 
-The new city geometry is derived from the [OpenStreetMap France NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf), following OSM relation 1942586. It uses the same local coordinate system and illustration renderer as Dwarka. The data includes 240,151 building outlines outside the existing Dwarka dataset, 1,172 streamed regions, 17,842 named records including 730 locality entries, 216 mapped metro station records and 6,102 bus stop records from the [Delhi Open Transit Data feed](https://otd.delhi.gov.in/). Bus routes reflect static GTFS data; metro trips are simulated from mapped OSM route relations, not live schedules. See [coverage notes](COVERAGE.md).
+The NCT streets, named areas and public landmarks are derived from the [December 2026 OpenStreetMap France NCT extract](https://download.openstreetmap.fr/extracts/asia/india/national_capital_territory_of_delhi-latest.osm.pbf), using relation 1942586 and the same local coordinate grid as Dwarka. The current version adds both tagged ways and multipolygon outer rings. The new layer has 453,167 building records (242,206 OSM, 210,961 independent inferred footprints), 1,267 streamed regions, 18,718 named directory records, 216 mapped metro station records, and 6,102 bus stops from [Delhi Open Transit Data](https://otd.delhi.gov.in/). Bus routes reflect static GTFS data; metro trips are simulated from mapped route relations.
 
-The overview is rendered from geographic data and local tiles load on demand as you explore. Only recently used region and tile data are retained in memory. Existing custom Dwarka illustrations are preserved; outside Dwarka, building heights, colours, landmarks and other decoration use mapped attributes where available and otherwise illustrative defaults. Neither satellite-level completeness nor individual building visual accuracy is guaranteed. This covers the NCT boundary, not the entire Delhi NCR.
+### Independent building comparison
+
+The [neighbourhood audit](delhi16/neighbourhood-audit.csv) groups 827 named locality/sector reference points by nearest geographic point (an approximation, not official ward boundaries). We screened 530,805 detections from Microsoft's [Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints) tiles 123121303 and 123121312 from the 2026-11-12 dataset. Accepted detections require at least 0.90 source confidence, a valid footprint of plausible size, and no substantial overlap with existing footprints, mapped ground roads or water. The detailed Dwarka area is retained rather than automatically edited. The report records 3,070 unmatched high-confidence candidates in Dwarka for review, and rejected candidates elsewhere. Microsoft data is licensed under [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt). The OSM-derived additions are ODbL 1.0.
+
+### Visual realism
+
+The renderer uses mapped colours, materials, roof forms, levels and heights where present; taller buildings are vertically compressed for the illustrated view. Unknown facades use clearly illustrative DDA, Old Delhi and residential palettes. Named housing areas with mapped gates may have illustrated boundary details, and gate positions may be inferred where no mapped gate exists. Mapped road width/lanes, service type, bridge and tunnel tags guide the road rendering; the walking surface models crossings in two dimensions rather than simulating true vertical levels. Footbridges use pedestrian deck details. The four bespoke public landmark illustrations draw on actual mapped sites and public architectural descriptions: [India Gate](https://delhitourism.gov.in/tourist_place/india_gate.html), [Red Fort](https://whc.unesco.org/en/list/231/), [Lotus Temple](https://www.incredibleindia.gov.in/en/delhi/delhi/lotus-temple), and [Akshardham](https://www.incredibleindia.gov.in/en/delhi/delhi/akshardham-temple). They are not survey-grade exterior models.
+
+Only nearby detailed geometry loads at once. The old detailed Dwarka layer and static map tiles are preserved. This covers the NCT, not the entire Delhi NCR. Neither satellite-level completeness nor individual facade accuracy is guaranteed.
+
+### Rebuild
+
+Install Python packages `osmium shapely numpy pillow`. Use the December 2026 OSM PBF, Delhi Buses static GTFS zip and the two Microsoft gzip files listed in the [2026-11-12 dataset index](https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv). Run against a fresh output directory before integrating its generated manifest:
+
+```sh
+python3 scripts/build_delhi_osm.py --html index.html --pbf nct.pbf --bus buses.zip --output delhi-new
+python3 scripts/audit_delhi_footprints.py --html index.html --output delhi-new --ms 123121312.gz 123121303.gz
+```
+
+See [coverage notes](COVERAGE.md) for measured coverage, caveats and audit results.
 
 ## Geography and illustrations
 

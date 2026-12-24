@@ -123,7 +123,11 @@ Open **Travel** or press **B**. Walk, cycle or steer a car, scooter or e-ricksha
 
 Open Travel → Metro and choose two connected stations. Ride in the coach, tap a bench or aisle, switch to the window view, pause or request the next stop. Line changes are automatic. Cancel returns to the original location. Skip to arrival takes you to the destination. Station sequences follow the mapped network. Tunnel views use nearby mapped track tags and are approximate. Timing and scenery are illustrative.
 
-Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. These are static records, not live times.
+Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. Travel → Ride a bus opens departures, search by number or terminus and boarding and destination selectors. At a served stop, press E or tap Ride bus. The camera follows the route. Switch to Route map, request the next stop, speed up or skip to arrival. Speeds and waits are simulated. Routes cover continuous mapped sections of the feed and can end before the actual terminus.
+
+Rebuild the route index and lazy-loaded path packs with `python3 scripts/build_buses26.py buses.zip` using Shapely 2 and the same GTFS archive as `delhi16/catalog.json`. Change the versioned asset path when publishing new data.
+
+Driving preloads map regions in the direction of travel and draws simplified local streets and footprints while detailed tiles render. The preview still depends on the network for a new region.
 
 ### Streets and landmark labels
 

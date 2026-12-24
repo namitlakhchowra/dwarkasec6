@@ -229,6 +229,7 @@ body:has(#journey.bus26[open]) :is(header,footer,#roam,#pad,#radar,#scene,#credi
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2>Get around</h2>
  <div id="vehicles"></div>
+ <label>Driving<select id="steering31"><option value="assist">Assisted · easier steering</option><option value="manual">Manual · full speed</option></select></label>
  <label>Traffic<select id="density"><option value="auto">Delhi time</option><option value="peak">Rush hour</option><option value="quiet">Off-peak</option></select></label>
  <button id="busTravel26">Ride a bus</button><h3>Metro</h3>
  <label>Board at<select id="origin"></select></label>
@@ -2340,9 +2341,11 @@ function blocked30(dx,dy){
  const p=self30(player.x,player.y)
  for(const b of actors30){
   if(b.level!==p.level||Math.abs(b.x-p.x)>34||Math.abs(b.y-p.y)>34)continue
-  const gap=gap30(p,b,dx,dy)
+  // Forgive mirror-to-mirror grazes without reducing pedestrian clearance.
+  const tolerance=assisted31()&&b.type!=='person'?1.25:0
+  const gap=gap30(p,b,dx,dy)+tolerance
   if(gap>=0)continue
-  const before=gap30(p,b)
+  const before=gap30(p,b)+tolerance
   // Permit reversing and sliding out of contact, even after rotating in place.
   if(before<=0&&(gap>=before-.0001||(p.x-b.x)*dx+(p.y-b.y)*dy>0))continue
   // Finish the last partial step once, stopping just short of the surface.
@@ -2350,7 +2353,7 @@ function blocked30(dx,dy){
    let lo=0,hi=1
    for(let i=0;i<10;i++){
     const m=(lo+hi)/2
-    if(gap30(p,b,dx*m,dy*m)>=0)lo=m;else hi=m
+    if(gap30(p,b,dx*m,dy*m)+tolerance>=0)lo=m;else hi=m
    }
    if(allowed(p.x+dx*lo,p.y+dy*lo)){
     player.x+=dx*lo;player.y+=dy*lo
@@ -2452,6 +2455,77 @@ function advance(dx,dy){
  player.x+=bx;player.y+=by
  return best>0
 }
+// Assisted driving follows a nearby lane only while input points along it.
+// Nothing here moves the player directly. Every step still goes through advance().
+function assisted31(){
+ return prefs.steering31==='assist'&&ride&&!room&&drive!=='cycle'&&!targetWalk
+}
+function guide31(dx,dy){
+ const {x,y}=player,level=deck19?roadLevel(deck19):0
+ let road=null,score=Infinity,side=0,u=dx,v=dy,width=0
+ for(const f of ground28(x,y)){
+  if(f[0]!=='avenue'&&f[0]!=='street'&&f[0]!=='lane')continue
+  if(roadLevel(f)!==level||roadMeta(f).highway==='pedestrian')continue
+  const w=roadWidth(f),reach=w/2+3
+  if(x<f.l-reach||x>f.r+reach||y<f.t-reach||y>f.b+reach)continue
+  for(const seg of laneInfo(f).segments){
+   const dot=seg.u*dx+seg.v*dy,match=Math.abs(dot)
+   if(match<.79)continue
+   const sx=x-seg.x,sy=y-seg.y,t=sx*seg.u+sy*seg.v
+   const length=seg.end-seg.start,sign=dot<0?-1:1
+   const left=(sx*seg.v-sy*seg.u)*sign,remaining=sign>0?length-t:t
+   if(Math.abs(left)>reach||remaining<-.5||remaining>length+4)continue
+   const rank=Math.abs(left)+(1-match)*29+Math.max(0,remaining-length)*2+Math.max(0,3-remaining)
+   if(rank>=score)continue
+   road=f;score=rank;side=left;u=seg.u*sign;v=seg.v*sign;width=w
+  }
+ }
+ const general=drive==='car'?150:drive==='auto'?114:135
+ if(!road)return [dx,dy,general]
+ const one=direction19(road),edge=Math.max(0,width/2-2.5)
+ let lane=one?Math.sign(side)*Math.min(edge,width>=17?width*.22:0):Math.min(edge,width*.24)
+ let limit=Math.min(drive==='car'?218:drive==='auto'?143:180,width<12?96:width<18?146:218)
+ // Watch the corridor in front. Gently leave room to pass where the road is wide.
+ let nearest=Infinity,avoid=0,brake=limit
+ if(prefs.activity!=='off'&&time-lastActors30<.18){
+  const p=self30(x,y)
+  for(const b of actors30){
+   if(b.level!==level)continue
+   const rx=b.x-x,ry=b.y-y,forward=rx*u+ry*v,lateral=rx*v-ry*u
+   const co=Math.abs(b.u*u+b.v*v),si=Math.abs(b.u*v-b.v*u)
+   const along=b.r*co+b.w*si,across=b.r*si+b.w*co
+   const gap=forward-along-p.r
+   if(forward < -along-p.r-3||gap>43)continue
+   const offset=side+lateral,clearance=p.w+across+2.5
+   // Stay in the passing lane until the rear bumper is clear.
+   if(Math.abs(lateral)>clearance&&Math.abs(offset-lane)>clearance)continue
+   if(gap<10&&Math.abs(lateral)>1.5&&(dx*rx+dy*ry<=0||(dx*v-dy*u)*lateral<-.12)){
+    return [dx,dy,85]
+   }
+   if(gap>=nearest)continue
+   if(forward<0&&(b.type==='person'||Math.abs(lateral)<p.w+across))continue
+   nearest=gap
+   const roomLeft=edge-offset,roomRight=edge+offset
+   const minRoom=p.w+across-(co>.98?.8:0)
+   const a=roomLeft>=minRoom?Math.min(edge,offset+clearance):Infinity
+   const bypass=roomRight>=minRoom?Math.max(-edge,offset-clearance):-Infinity
+   const passLeft=a<=edge&&a>=-edge,passRight=bypass>=-edge&&bypass<=edge
+   if(b.type!=='person'&&(passLeft||passRight)){
+    avoid=passLeft&&(!passRight||Math.abs(a-side)<Math.abs(bypass-side))?a:bypass
+    brake=Math.abs(lateral)>=p.w+across+.5?limit:gap<15?67:114
+   }else{
+    avoid=side
+    brake=Math.max(34,Math.min(limit,34+Math.max(0,gap)*3))
+   }
+  }
+ }
+ if(nearest!==Infinity){lane=avoid;limit=Math.min(limit,brake)}
+ // Strong lateral input can leave the road. A shallow input still tracks bends.
+ const correction=Math.max(-.47,Math.min(.47,(lane-side)/(nearest<25?10:17)))
+ const px=u+v*correction,py=v-u*correction,n=Math.hypot(px,py)
+ return [px/n,py/n,limit]
+}
+
 function update(dt){
  let dx=+(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=+(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
  if(axisX||axisY){dx=axisX;dy=axisY}
@@ -2468,11 +2542,18 @@ function update(dt){
  if(len){
   dx/=len;dy/=len
   let speed=(room?54:ride?({cycle:218,car:335,scooter:272,auto:191}[drive]||218):running||keys.shift?138:74)*Math.min(1,len)
+  const assist=assisted31()
+  if(assist){
+   const [u,v,limit]=guide31(dx,dy)
+   dx=u;dy=v
+   const input=Math.min(1,len)
+   speed=limit*input*(.58+.42*input)
+  }
   if(ride&&drive!=='cycle'&&pace>50&&!targetWalk){
    const align=Math.cos(heading)*dx+Math.sin(heading)*dy
    if(align<.8)pace*=align<0?.2:.56
   }
-  pace=Math.min(speed,pace+dt*(ride?(drive==='car'?710:drive==='auto'?440:610):1450))
+  pace=Math.min(speed,pace+dt*(assist?390:ride?(drive==='car'?710:drive==='auto'?440:610):1450))
   let travel=Math.min(targetWalk?len:Infinity,pace*dt),steps=Math.ceil(travel/1.05)
   for(let j=0;j<steps;j++)if(!advance(dx*travel/steps,dy*travel/steps))break
   const u=player.x-fromX,v=player.y-fromY,moved=Math.hypot(u,v)
@@ -2487,7 +2568,7 @@ function update(dt){
  }else if(walk||pace){walk=stride=pace=0;save()}
  steer29(dt,walk)
  if(hit30&&time-hit30.t<.24)driver29.brake=true
- const ease=1-Math.exp(-dt*(ride?11:15))
+ const ease=1-Math.exp(-dt*(assisted31()?16:ride?11:15))
  camX+=(player.x-camX)*ease;camY+=(player.y-camY)*ease
  if(!room&&pin&&dist(pin)<24)pin=null
 }
@@ -3623,7 +3704,7 @@ function labels(W,H,ox,oy,s){
  box(left-1,top-1,w+2,h+2,ink);box(left,top,w,h,col);c.fillStyle=p===pin||road?ink:'#fff9df';c.fillText(n,left+w/2,top+size+2,w-6)
  }
 }
-const prefs={detail23:'auto',density:'auto',sky:'day',weather:'clear',activity:'normal',miniOn:true}
+const prefs={steering31:'assist',detail23:'auto',density:'auto',sky:'day',weather:'clear',activity:'normal',miniOn:true}
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('dwarka.scene.v1')||'{}'))}catch{}
 let audioBus=null,noiseGain=null,noiseFilter=null,nextBell=0
 function audioToggle(){
@@ -3661,7 +3742,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)audioBus?.suspend()
  else if($('sounds').checked)audioBus?.resume()
 })
-for(let id of ['sky','weather','activity','miniOn','density','detail23']){
+for(let id of ['sky','weather','activity','miniOn','density','detail23','steering31']){
  let field=$(id),prop=id==='miniOn'?'checked':'value'
  field[prop]=prefs[id]
  field.onchange=()=>{prefs[id]=field[prop];if(id==='detail23')resize();dirty=true;try{localStorage.setItem('dwarka.scene.v1',JSON.stringify(prefs))}catch{}}

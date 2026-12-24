@@ -10,6 +10,48 @@ eval(fs.readFileSync(root+'index.html','utf8').split('<script>')[1].split('</scr
  for(let i=0;i<100&&!delhiLoaded;i++)await new Promise(r=>setTimeout(r,100))
  assert(delhiLoaded)
  await destination15(player.x,player.y)
+ assert(prefs.steering31==='assist')
+ const oldAllowed=allowed
+ const x0=42100,y0=-3900,k31=keyAt(x0,y0),saved=grid.get(k31)
+ allowed=()=>true
+ function road31(w,slope=0){
+  resetTouches();room=null;ride=true;drive='car';prefs.activity='normal';time=5
+  deck19=null;driver29.a=heading=0
+  player.x=camX=x0;player.y=camY=y0
+  const f=Object.assign(['street',[[x0-30,y0-30*slope],[x0+300,y0+300*slope]],'Test',{w}],{l:x0-30,t:y0-130,r:x0+300,b:y0+130,id:1})
+  grid.set(k31,[f]);keys.d=true
+ }
+ const step31=()=>{time+=1/60;update(1/60)}
+ road31(16,.4)
+ for(let i=0;i<70;i++)step31()
+ assert(player.x>x0+90&&Math.abs(player.y-y0-(player.x-x0)*.4+4)<2)
+ keys={s:true};let prior=player.y;for(let i=0;i<16;i++)step31()
+ assert(player.y>prior+5)
+ road31(9);for(let i=0;i<40;i++)step31();assert(pace<=96)
+ road31(24);keys={};axisX=.4;for(let i=0;i<40;i++)step31();assert(pace<70&&pace>40)
+ road31(24);let parked={}
+ for(let i=0;i<110;i++){
+  actors30.length=0;register30(x0+65,y0-5,0,'car',0,parked)
+  step31()
+ }
+ assert(!hit30&&player.x>x0+100)
+ road31(14)
+ for(let i=0;i<120;i++){
+  actors30.length=0;register30(x0+65,y0+3.08,Math.PI,'car',0,parked)
+  step31()
+ }
+ assert(!hit30&&player.x>x0+95)
+ road31(9)
+ for(let i=0;i<90;i++){
+  actors30.length=0;register30(x0+48,y0,0,'car',0,parked);step31()
+ }
+ assert(hit30&&player.x<x0+33)
+ keys={a:true};prior=player.x;for(let i=0;i<12;i++)step31();assert(player.x<prior-3)
+ road31(14);prefs.steering31='manual';for(let i=0;i<30;i++)step31();assert(pace===335&&player.y===y0)
+ grid.set(k31,saved);allowed=oldAllowed
+ console.log('Steering, lanes, touch throttle, passing, braking, reverse and manual controls passed')
+
+ player.x=camX=x0;player.y=camY=y0;resetTouches()
  let origin
  outer:for(let v=-170;v<170;v+=9)for(let u=-170;u<170;u+=9){
   if(Array.from({length:52},(_,i)=>allowed(player.x+u+i,player.y+v)).every(Boolean)){origin=[player.x+u,player.y+v];break outer}

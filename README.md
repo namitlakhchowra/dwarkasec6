@@ -2,6 +2,10 @@
 
 [Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
+### Easier driving
+
+Travel → Driving defaults to Assisted for cars, scooters and e-rickshaws. Hold the general direction of a street to follow its angle. Point across it to take another turn. Shorter joystick drags give finer speed control. Assistance slows down on narrow roads and tries to pass vehicles when the mapped width allows. It still stops on direct contact. Use Manual for the original speed and steering. This setting is saved locally. Walking, cycling and tap-to-walk routes use their existing controls.
+
 ### Street contact
 
 With street activity enabled, walking or driving into a nearby vehicle or pedestrian stops your movement. A brief flash and camera nudge indicate contact. Back away or turn to continue. Drivers brake when approaching you. Walkers react and step aside where the ground is clear. Contact uses simplified, oriented shapes at street level and ignores actors on other mapped road levels. This applies to the player in free roam. Passenger trips and collisions between background actors are outside this simulation.

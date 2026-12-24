@@ -2,6 +2,12 @@
 
 [Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
+### Metro map and Delhi lighting
+
+Open Map → Metro to see mapped line colours, dashed underground sections and station dots. White rings mark stops associated with more than one service reference in the local network. Tap a station to see the lines serving it. The route data is a snapshot and can contain gaps. Street trains use matching track colours where available. Rebuild metro28.json with `python3 scripts/metro28.py nct.pbf` using pyosmium and the same OpenStreetMap NCT extract as delhi16 (© OpenStreetMap contributors, ODbL 1.0).
+
+Street settings → Light → Delhi time uses the device clock converted to IST. Seasonal dawn and dusk are approximate. Day remains the default. With labels enabled, the nearest boardable bus stop shows its name at close range. The nearby bus slows down, waits and accelerates on a simulated schedule.
+
 ### Neighbourhood map
 
 Zoom in between the NCT overview and street view for a tiled map with building outlines, parks, roads, railways and water. Road names follow the direction of mapped segments where they fit. The 1,267 local images load by viewport. Enter decimal latitude and longitude in search (for example `28.61272, 77.22949`) to check a point inside Delhi. Go here uses nearby walkable ground if necessary.
@@ -11,6 +17,8 @@ The street and neighbourhood views include an additional 197,990 estimated footp
 ### Pixel detail
 
 Use Street settings → Pixel detail. Auto renders at 2× per axis on typical street views and drops to 1× on large views. High requests 2× for larger views within canvas limits. Light uses 1×. Zoom and tap coordinates stay in world units. The overview and original raster tiles retain their source resolution.
+
+On Auto, new street tiles use standard detail at speed and on bus trips. At lower speeds the previous page remains visible as the sharper version renders. High retains the previous resolution policy. Repeated collision and traffic checks use local spatial indexes. Dense daytime views cache a shadow layer with an extra 64 world units around the viewport.
 
 The renderer caches 512- or 1024-pixel square street tiles. Estimated RGBA storage for cached street tiles is capped at 40 MiB on touch layouts and 72 MiB on desktop. Very wide views use standard tiles. This budget excludes other canvases, images and browser overhead.
 

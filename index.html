@@ -217,7 +217,7 @@ body:has(#journey.bus26[open]) :is(header,footer,#roam,#pad,#radar,#scene,#credi
 <dialog id="settings">
  <form method="dialog"><button class="close" aria-label="Close settings">×</button></form>
  <h2>Street settings</h2>
- <label>Light<select id="sky"><option value="day">Day</option><option value="cycle">Day &amp; night · 8 min</option><option value="dusk">Sunset</option><option value="night">Night</option></select></label>
+ <label>Light<select id="sky"><option value="day">Day</option><option value="delhi">Delhi time · IST</option><option value="cycle">Day &amp; night · 8 min</option><option value="dusk">Sunset</option><option value="night">Night</option></select></label>
  <label>Weather<select id="weather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog">Winter fog</option></select></label>
  <label>Pixel detail<select id="detail23"><option value="auto">Auto · adaptive</option><option value="high">High · 2×</option><option value="light">Light · 1×</option></select></label>
  <label>Street activity<select id="activity"><option value="normal">Normal</option><option value="light">Light</option><option value="off">Off</option></select></label>
@@ -846,7 +846,7 @@ function surface19(f){
  }
 }
 // Pair close, opposing carriageways only where their straight segments overlap.
-function medians19(rows){
+function* medians19(rows){
  const parts=[]
  for(const f of rows){
   if(f[0]!=='avenue'||roadLevel(f))continue
@@ -860,6 +860,7 @@ function medians19(rows){
  }
  c.save();c.lineCap='butt'
  for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+  if(!(j%128)&&performance.now()>=deadline25)yield
   const a=parts[i],b=parts[j]
   if(a.f===b.f||a.u*b.u+a.v*b.v>-.985)continue
   const dx=b.x-a.x,dy=b.y-a.y,h=dx*a.u+dy*a.v,t=dx*-a.v+dy*a.u
@@ -886,7 +887,7 @@ function* roads16(list){
    stroke(p,3.5,college?'#706152':'#776d5d');stroke(p,1.7,college?'#e3bf91':'#e2d4b8')
   }
  }
- for(let f of rows)if(roadLevel(f)<0)surface19(f)
+ for(let f of rows)if(roadLevel(f)<0){if(performance.now()>=deadline25)yield;surface19(f)}
  for(let k of [0,1,2])for(let f of rows)if(!roadLevel(f)){
   if(performance.now()>=deadline25)yield
   let m=roadMeta(f),w=roadWidth(f),foot=f[0]==='path',surf=foot?'#e3cea5':m.surface==='unpaved'||m.surface==='dirt'?'#bfa786':m.surface==='paving_stones'?'#adb0a6':'#90949d'
@@ -897,7 +898,7 @@ function* roads16(list){
   surface19(f)
   if(roadMeta(f).highway==='steps'){c.setLineDash([1,3]);stroke(f[1],roadWidth(f),'#8c8074');c.setLineDash([])}
  }
- medians19(rows)
+ yield* medians19(rows)
  for(let f of rows)if(roadLevel(f)>0)surface19(f)
 }
 function directionBoard(x,y,f,a){
@@ -1551,7 +1552,7 @@ function drawOverview(){
  c.restore();stroke(cityLine,24,'#ffecae');c=ctx
 }
 function outsideClear(x,y){
- const local=nearby(x,y),at=f=>x>=f.l&&x<=f.r&&y>=f.t&&y<=f.b&&inside(x,y,f[1])&&!f.holes?.some(q=>inside(x,y,q))
+ const local=ground28(x,y),at=f=>x>=f.l&&x<=f.r&&y>=f.t&&y<=f.b&&inside(x,y,f[1])&&!f.holes?.some(q=>inside(x,y,q))
  if(local.some(f=>f[0]==='building'&&at(f)))return false
  if(local.some(f=>(f[0]==='water'||f[0]==='pool')&&at(f)))return local.some(f=>roadSizes[f[0]]&&roadLevel(f)>0&&overLine(x,y,f,roadWidth(f)/2))
  return true
@@ -1720,6 +1721,7 @@ function tileScale23(){
  const scale=map?z:1
  const count=(1+Math.ceil(logicalW/(cell*scale)))*(1+Math.ceil(logicalH/(cell*scale)))
  if(count>(touchUI()?10:18))return 1
+ if(!map&&prefs.detail23==='auto'&&(journey?.bus||ride&&pace>=185))return 1
  if(map)return z>=1.8&&prefs.detail23!=='light'?2:1
  return resolution23
 }
@@ -1750,9 +1752,10 @@ function* buildTile25(i,j){
  let id=j*1000+i
  const scale=tileScale23()
  if(cache.has(id)){
-  let hit=cache.get(id);cache.delete(id)
-  if(hit.width===cell*scale||map&&z>=1&&hit.width>cell*scale){cache.set(id,hit);return hit}
-  hit.width=0
+  const hit=cache.get(id)
+  if(hit.width===cell*scale||(map?z>=1:resolution23===2)&&hit.width>cell*scale){
+   cache.delete(id);cache.set(id,hit);return hit
+  }
  }
  let page=document.createElement('canvas');page.width=page.height=cell*scale
  c=page.getContext('2d');c.lineJoin=c.lineCap='round'
@@ -1760,11 +1763,15 @@ function* buildTile25(i,j){
  let list=grid.get(id)||[]
  const extras=list.filter(f=>f.extra17)
  let urban=list.filter(f=>f[0]==='building').length
- for(let f of list)if(f[0]==='building'&&!f.holes)stroke(f[1],13,oldDelhi(f.x,f.y)?'#cfbea4':'#d7cdb6')
+ for(let f of list)if(f[0]==='building'&&!f.holes&&f.l<i*cell+520&&f.r>i*cell-8&&f.t<j*cell+520&&f.b>j*cell-8){
+  if(performance.now()>=deadline25)yield
+  stroke(f[1],13,oldDelhi(f.x,f.y)?'#cfbea4':'#d7cdb6')
+ }
  terrain17(extras,i,j)
  if(performance.now()>=deadline25)yield
  seed=1+hashName(i+' '+j)%2147483645
  for(let n=0;n<(urban>22?240:900);n++){
+  if(!(n%64)&&performance.now()>=deadline25)yield
   let x=(i+random())*cell,y=(j+random())*cell
   box(x,y,3,1,n%2?'#65955244':'#ffefa15c')
   if(n%13===0){box(x+1,y-2,1,2,'#6caa59');box(x,y-3,2,1,'#fff0b1')}
@@ -1839,6 +1846,8 @@ function* buildTile25(i,j){
  }
  stroke(cityLine,3,'#425f59');c=ctx
  // A 1024-square RGBA page costs 4 MiB. Evict by pixel area, including mixed zoom levels.
+ const old=cache.get(id)
+ if(old){cache.delete(id);old.width=0}
  const limit=touchUI()?40:72
  let cost=scale*scale
  for(let p of cache.values())cost+=(p.width/cell)**2
@@ -2097,7 +2106,7 @@ function overLine(x,y,f,r){
 function openGround(x,y){
  const central=inside(x,y,boundary)
  if(!central){
-  const local=nearby(x,y)
+  const local=ground28(x,y)
   if(local.some(f=>f[0]==='stream'&&!f.drain19&&overLine(x,y,f,5))&&!local.some(f=>roadSizes[f[0]]&&overLine(x,y,f,roadSizes[f[0]]/2+1)))return false
  }
  return central?!(solids.get(bucket(x,y))||empty).some(([a,b,u,v,p])=>x>=a&&x<=u&&y>=b&&y<=v&&inside(x,y,p)):inside(x,y,delhiOnline?cityLine:dwarkaLine)&&outsideClear(x,y)
@@ -2512,6 +2521,10 @@ function busOptions26(){
  let options=[]
  if(!q){
   for(let [id,k] of departures26[near])options.push([id,k])
+  if(passing26){
+   const {id,k}=passing26,idx=options.findIndex(([r,a])=>id===r&&a===k)
+   if(idx>0)options.unshift(...options.splice(idx,1))
+  }
  }else{
   let matches=[]
   for(let id=0;id<patterns26.length;id++){
@@ -2647,8 +2660,13 @@ function ambient26(visible,night){
  if(!departures26.length)return
  if(passing26){
   const {shape,k,start,id}=passing26
-  const d=shape.offsets[k]+Math.max(0,time-start-3)*48
+  const elapsed=time-start,dock=shape.offsets[k],approach=Math.min(4,dock/24)
+  // Brake into this stop, wait for passengers, then ease back into traffic.
+  const t=elapsed-approach-4
+  const d=elapsed<approach?dock-24*(approach-elapsed)**2/approach:
+   dock+(t<=0?0:t<2?12*t*t:48*(t-1))
   const [x,y,a]=along(shape.lane,Math.min(shape.lane.total,d))
+  if(elapsed<approach&&!visible(x,y))return
   if(d<shape.lane.total&&visible(x,y)){
    vehicle(x,y,a,'bus',id,night)
    if(dist([x,y])<85)sign(x,y-21,patterns26[id][0],'#14594b',42,8)
@@ -2776,7 +2794,7 @@ function rideScene(now){
 function paintCoach24(j,here,next,s,open,col,change){
  const m=$('carriage').getContext('2d'),save=c
  const to=next||here,station=s<.5?here:to
- const tunnel=station.underground,night=prefs.sky==='night',d=Math.round(s*1780)
+ const tunnel=station.underground,night=sceneLight()[0]>.52,d=Math.round(s*1780)
  const label=(x,y,w,n,color,size=9)=>{
   m.fillStyle=color;m.font='bold '+size+'px system-ui';m.textAlign='center';m.fillText(n,x,y,w)
  }
@@ -2899,7 +2917,7 @@ function phaseAt(x,y){return (time+Math.abs(x+y)%13)%14}
 function redLines(f,l){
  if(l.lights)return l.lights
  l.lights=[]
- for(let [x,y]of signals){
+ for(let [x,y]of onScreen25(signals,f.r-f.l,f.b-f.t,-f.l,-f.t)){
   if(x<f.l-24||x>f.r+24||y<f.t-24||y>f.b+24)continue
   let best=25,at
   for(let s of l.segments){
@@ -2955,10 +2973,15 @@ function* onScreen25(points,W,H,ox,oy){
  yield* groups.get(j*1000+i)||empty
 }
 function stopPosts(visible,W,H,ox,oy){
- for(let [x,y]of onScreen25(stops14,W,H,ox,oy)){
+ for(let stop of onScreen25(stops14,W,H,ox,oy)){
+  const [x,y]=stop
   if(!visible(x,y))continue
   box(x,y-13,2,14,ink);tile(x-4,y-17,10,9,'#226799')
   box(x-2,y-15,6,4,'#eff7ef');box(x-1,y-14,4,2,ink)
+  if(!journey&&namesOn&&stop.busId26!=null&&dist(stop)<53&&nearbyStop26()===stop){
+   const name=name26(stop.busId26)
+   sign(x,y-24,name,'#165b50',Math.min(106,Math.max(43,name.length*4.4)),7)
+  }
  }
 }
 function setupPlaces(){
@@ -2989,7 +3012,7 @@ function selectPoint(p){
  $('selection').setAttribute('role',details?'button':'status');$('selection').tabIndex=details?0:-1
  $('selection').onclick=details?()=>{$('stopTitle').textContent=p[2];$('routeList').textContent=p[3];$('routesPanel').showModal()}:null
  $('selection').onkeydown=e=>{if(details&&e.key==='Enter')$('selection').click()}
- $('selection').textContent=p[2]+(p[4]==='bus'||/^Plot /.test(p[3])?' · '+p[3]:'');$('selection').hidden=false
+ $('selection').textContent=p[2]+(p[4]==='bus'||p[4]==='station'&&p[3]||/^Plot /.test(p[3])?' · '+p[3]:'');$('selection').hidden=false
 }
 function list(){
  const dwarkaOnly=/^dwarka sector \d{1,2}$/.test(words($('search').value))
@@ -3097,6 +3120,19 @@ function streetNames27(W,H,ox,oy,s,used,named){
 function atlas(W,H,ox,oy,s){
  hits=[]
  let used=[],frame=mapFrame(),filtered=group!=='All'||$('search').value.trim()
+ if(group==='Metro'){
+  railOverlay28(W,H,ox,oy,s)
+  if(s<.038&&!$('search').value.trim()&&rails28.length){
+   for(const p of metro15){
+    const x=p[0]*s+ox,y=p[1]*s+oy
+    if(x<0||x>W||y<0||y>H)continue
+    const hub=p.lines28.length>1,r=hub?3.5:s<.009?1.4:2.5
+    oval(x,y,r+1,r+1,'#183344');oval(x,y,r,r,hub?'#fff':lineColors24[p.lines28[0]]||'#eee')
+    hits.push([x,y,r*2,r*2,p])
+   }
+   if(!pin)return
+  }
+ }
  if(pin?.[4]==='sector'){
   const region=districts.find(([id])=>pin[2]==='Sector '+id)
   if(region){
@@ -3107,6 +3143,7 @@ function atlas(W,H,ox,oy,s){
  let rows=(filtered?shown:catalog).filter(({p,id,landmark})=>(majorPlace(p,id)&&(filtered||id==='Sectors'&&s>.07||landmark||id==='Metro'&&s>.018||id==='Areas'&&(s>.011||p[4]==='locality')||s>.22||s>.07&&/college|university|apartments?|CGHS/i.test(p[2]))||filtered&&id==='Bus'&&(group==='Bus'||/bus|^\d{3}/i.test($('search').value)))&&p[0]*s+ox>0&&p[0]*s+ox<W&&p[1]*s+oy>0&&p[1]*s+oy<H)
  rows.sort((a,b)=>Number(b.landmark)-Number(a.landmark)||(a.landmark?delhiPicks.get(a.p[2])-delhiPicks.get(b.p[2]):0)||Number(b.id==='Metro')-Number(a.id==='Metro')||dist(a.p,cx,cy)-dist(b.p,cx,cy))
  if(s<.016&&!filtered)rows=rows.filter(v=>v.landmark||v.p[4]==='locality'&&/rohini|narela|bawana|najafgarh|dwarka|dilshad garden|shahdara|civil lines|karol bagh|connaught place|mehrauli|vasant kunj|saket|lajpat nagar|mayur vihar|janakpuri|burari|badarpur|okhla|mukherjee nagar|pitampura|paschim vihar|chhatarpur/i.test(v.p[2]))
+ if(group==='Metro'&&s<.038&&rails28.length&&!$('search').value.trim())rows=[]
  if(touchUI()&&rows.length>120)rows.length=120
  if(pin){rows=rows.filter(v=>v.p!==pin);rows.unshift(describe(pin))}
  const broad=group==='All'&&s<.26&&(!filtered||/^(sector )?\d+$/.test(words($('search').value)))
@@ -3115,7 +3152,7 @@ function atlas(W,H,ox,oy,s){
  for(let {p,id,landmark} of rows){
   let x=Math.round(p[0]*s+ox),y=Math.round(p[1]*s+oy),sector=id==='Sectors',hot=p===pin,compact=sector&&s<.095&&!hot
   let name=p[2]===maitName?'MAIT':compact?p[2].slice(7):p[2].replace('Netaji Subhas University of Technology (NSUT)','NSUT').replace('Guru Gobind Singh Indraprastha University','GGSIPU').replace(' Metro','')
-  if(!hot&&!filtered&&named.has(name)&&id==='Metro')continue
+  if(!hot&&named.has(name)&&id==='Metro')continue
   let col=hot?'#ffcb61':landmark?'#99511e':sector?'#23394e':groups[id][0],short=!hot&&!landmark&&!sector&&!filtered&&s<.075&&!(s<.016&&(p[4]==='locality'||landmark))
   let w=short?15:compact?23:Math.min(200,Math.ceil(c.measureText(name).width)+16),h=short?15:21
   if(!hot&&!filtered&&(x+w/2<0||x-w/2>W||y+h/2<0||y-h/2>H))continue
@@ -3271,6 +3308,7 @@ canvas.onpointerup=e=>{
   dirty=true
  }
  if(map&&drag&&fingers.has(e.pointerId)&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
+  if(group==='Metro')hits.sort((a,b)=>dist(a,e.clientX,e.clientY)-dist(b,e.clientX,e.clientY))
   let hit=hits.find(([x,y,w,h])=>Math.abs(e.clientX-x)<=w/2+6&&Math.abs(e.clientY-y)<=h/2+6)
   if(hit)selectPoint(hit[4])
   else{
@@ -3411,23 +3449,78 @@ function cart(x,y,id){
  for(let j=-11;j<11;j+=6)box(j,-20,3,7,'#fff1ca')
  c.restore()
 }
-function train(l,d){
+function train(l,d,visible){
  for(let j=0;j<4;j++){
   let u=d-j*51
   if(u<0||u>l.total)continue
   let [x,y,a]=along(l,u)
+  if(!visible(x,y))continue
   if(y>10800&&y<14500&&x>-4400&&x<2000)continue
   c.save();c.translate(x,y);c.rotate(a)
   box(-23,-2,48,14,'#13283866')
-  tile(-24,-7,48,14,'#e9e4da');box(-24,4,48,3,'#246ebc')
+  tile(-24,-7,48,14,'#e9e4da');box(-24,4,48,3,stripes28.get(l.track28)||'#67869d')
   for(let k=-20;k<20;k+=7)box(k,1,5,3,'#324456')
   for(let k=-14;k<16;k+=20)tile(k,-5,9,3,'#a2adb3')
   if(!j){box(20,-6,4,11,'#274763');box(23,-4,2,2,'#fffcdc')}
   c.restore()
  }
 }
+// Light follows the local clock when enabled. Dawn and dusk are illustrative.
+function delhiPhase28(ms=Date.now()){
+ const local=new Date(ms+19800000)
+ const day=(Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate())-Date.UTC(local.getUTCFullYear(),0,1))/86400000
+ const hour=local.getUTCHours()+local.getUTCMinutes()/60+local.getUTCSeconds()/3600
+ const daylight=12+1.75*Math.cos((day-171)*Math.PI/182.625)
+ const offset=(hour+23.64)%24-12
+ const elapsed=Math.abs(offset)
+ return Math.sign(offset)*Math.PI*(elapsed<=daylight/2?elapsed/daylight:.5+(elapsed-daylight/2)/(24-daylight))
+}
+const rails28=[],stripes28=new Map()
+function trackKey28(p){return p[0]+'|'+p.at(-1)+'|'+p.length}
+async function initRails28(){
+ try{
+  const r=await fetch('metro28.json',{priority:'low'})
+  if(!r.ok)return
+  for(const [ref,tunnel,path] of await r.json()){
+   const color=lineColors24[ref]
+   if(!color||path.length<2)continue
+   rails28.push({color,tunnel,path,box:bounds(path)})
+   if(!tunnel)stripes28.set(trackKey28(path),color)
+  }
+  dirty=true
+ }catch{}
+}
+function railOverlay28(W,H,ox,oy,s){
+ c.save();c.translate(ox,oy);c.scale(s,s)
+ outline(cityLine);c.clip()
+ const lines=rails28.filter(({box:[l,t,r,b]})=>r*s+ox>=-5&&b*s+oy>=-5&&l*s+ox<W+5&&t*s+oy<H+5)
+ c.lineJoin='round';c.lineCap='round'
+ const w=s<.012?2.2:4
+ for(const {path} of lines)stroke(path,(w+2)/s,'#193446bf')
+ for(const {path,color,tunnel} of lines){
+  c.setLineDash(tunnel?[7/s,6/s]:[])
+  stroke(path,w/s,color)
+ }
+ c.restore()
+}
+// Narrow repeated collision queries to the active 64-unit square.
+// Per-region grid arrays are replaced on reload so stale buckets can be collected.
+const bins28=new WeakMap()
+function ground28(x,y){
+ const list=nearby(x,y)
+ if(list.length<32)return list
+ let bins=bins28.get(list)
+ if(!bins)bins28.set(list,bins=new Map())
+ const l=Math.floor(x/64)*64,t=Math.floor(y/64)*64,key=l*1048576+t
+ let group=bins.get(key)
+ if(!group){
+  group=list.filter(f=>f.r>=l-32&&f.l<=l+96&&f.b>=t-32&&f.t<=t+96)
+  bins.set(key,group)
+ }
+ return group
+}
 function sceneLight(){
- let phase=prefs.sky==='cycle'?Math.cos(time*Math.PI/240):prefs.sky==='night'?-1:prefs.sky==='dusk'?0:1
+ let phase=prefs.sky==='delhi'?Math.cos(delhiPhase28())+.19:prefs.sky==='cycle'?Math.cos(time*Math.PI/240):prefs.sky==='night'?-1:prefs.sky==='dusk'?0:1
  return [Math.max(0,Math.min(1,.38-phase)),Math.max(0,1-Math.abs(phase)*3)]
 }
 function localFeatures(W,H,ox,oy){
@@ -3445,7 +3538,7 @@ const centreBlocks=houses.map(a=>{
  return {l,t,r,b,x:(l+r)/2,y:(t+b)/2,id:hashName(l+','+b),central:a}
 })
 function projectBlock(f){
- if(f.projection)return f.projection
+ if(f.projection&&(!lightWindows28||f.projection.ready28))return f.projection
  let central=f.central, [kind,poly,usage,floors]=central||f,p=central?kind:poly
  let {l,t,r,b,x,y}=f,i=central?areas.findIndex(([q,,,k])=>['residential','retail','hospital','school'].includes(k)&&inside(x,y,q)):100+f.id%20
  let market=i===13&&usage!=='supplement',med=i===73||usage==='hospital',school=i===0||usage==='school'
@@ -3454,6 +3547,7 @@ function projectBlock(f){
  if(!central&&f[6]?.type==='wall')return f.projection={p,levels:3,windows:[]}
  if(!central&&f[6]?.mon)return f.projection={p,levels:({india:9,lotus:6,akshar:8,lahori:5})[f[6].mon]||5,windows:[]}
  let windows=[]
+ if(!lightWindows28)return f.projection={p,levels,windows}
  if(!central&&r-l<19&&b-t<18)return f.projection={p,levels,windows}
  for(let z=1;z<p.length;z++){
   let [a,d]=p[z-1],[e,h]=p[z],w=Math.abs(a-e)
@@ -3467,10 +3561,11 @@ function projectBlock(f){
  }
  return f.projection={p,levels,windows}
 }
-let litBlocks=[],lamps=[],lampLevel=0
+let litBlocks=[],lamps=[],lampLevel=0,lightWindows28=false
 function nightWindows(ox,oy){
  c.save();c.translate(ox,oy)
  for(let {windows} of litBlocks)for(let [x,y,m,hue] of windows){
+  if(x+ox< -5||x+ox>logicalW||y+oy< -9||y+oy>logicalH+6)continue
   c.save();c.transform(1,m,0,1,x,y)
   box(0,0,4,3,['#ffe7a3','#ffcf72','#fff8d2'][hue]);box(2,0,1,3,'#96583e88');c.restore()
  }
@@ -3498,23 +3593,19 @@ function vergeFree(f,a,b){
  let cache=f.verge??=new Map(),key=a*65536+b
  if(cache.has(key))return cache.get(key)
  let ok=outsideClear(a,b)&&(!inside(a,b,boundary)||openGround(a,b))
-   &&!nearby(a,b).some(r=>roadSizes[r[0]]&&overLine(a,b,r,roadSizes[r[0]]/2+2))
+   &&!ground28(a,b).some(r=>roadSizes[r[0]]&&overLine(a,b,r,roadSizes[r[0]]/2+2))
    &&!shops.some(([x,y])=>Math.abs(x-a)<28&&Math.abs(y-b)<30)
  cache.set(key,ok);return ok
 }
-function cityWeather(local,W,H,ox,oy,night,sunset){
- let phase=prefs.sky==='cycle'?time*Math.PI/240:prefs.sky==='dusk'?1.57:.42
- let sx=.28+Math.sin(phase)*.57,sy=.16+Math.max(0,Math.cos(phase))*.13
- let wet=prefs.weather==='rain',wind=wet?2.6:1.35
- lampLevel=Math.min(1,night*2+sunset*.56)
- lamps=[];litBlocks=[]
+const shade28={page:document.createElement('canvas')}
+function shadows28(local,W,H,ox,oy,night,wet,sx,sy){
  let blocks=ox<-4000||oy<-4000||W-ox<-100||H-oy<-100?[]:centreBlocks.filter(a=>a.r+ox>-80&&a.l+ox<W+80&&a.b+oy>-50&&a.t+oy<H+100)
  for(let a of local)if(a[0]==='building'&&!inside(a.x,a.y,boundary))blocks.push(a)
  c.save();c.fillStyle=wet?'#26385220':'#1f2d4640'
  if(night<1)c.globalAlpha=1-night
  for(let f of blocks){
   let b=projectBlock(f)
-  if(night>.1)litBlocks.push(b)
+  if(night>.1){b.ready28=true;litBlocks.push(b)}
   if(night>=1)continue
   if(f.r-f.l<12&&f.b-f.t<12)continue
   let u=Math.round(sx*rise18(f,b.levels)),v=Math.round(sy*rise18(f,b.levels))
@@ -3534,15 +3625,44 @@ function cityWeather(local,W,H,ox,oy,night,sunset){
   c.fill()
  }
  c.restore()
+}
+function cityWeather(local,W,H,ox,oy,night,sunset){
+ let phase=prefs.sky==='delhi'?delhiPhase28():prefs.sky==='cycle'?time*Math.PI/240:prefs.sky==='dusk'?1.57:.42
+ let sx=.28+Math.sin(phase)*.57,sy=.16+Math.max(0,Math.cos(phase))*.13
+ let wet=prefs.weather==='rain',wind=wet?2.6:1.35
+ lampLevel=Math.min(1,night*2+sunset*.56)
+ lamps=[];litBlocks=[];lightWindows28=night>.1
+ const px=Math.floor(-ox),py=Math.floor(-oy)
+ let dense28=false
+ if(prefs.sky==='day'&&W*H<450000){
+  let n=0
+  for(const f of local)if(f[0]==='building'&&++n>=20){dense28=true;break}
+ }
+ if(dense28){
+  const a=shade28
+  if(a.rev!==revision25||a.w!==W||a.h!==H||a.wet!==wet||px<a.x||py<a.y||px+W>a.x+W+128||py+H>a.y+H+128){
+   Object.assign(a,{x:px-64,y:py-64,w:W,h:H,rev:revision25,wet})
+   const prev=c,canvas=a.page
+   if(canvas.width!==W+128)canvas.width=W+128
+   if(canvas.height!==H+128)canvas.height=H+128
+   c=canvas.getContext('2d')
+   c.clearRect(0,0,canvas.width,canvas.height)
+   c.save();c.translate(-a.x,-a.y)
+   try{shadows28(localFeatures(canvas.width,canvas.height,-a.x,-a.y),canvas.width,canvas.height,-a.x,-a.y,night,wet,sx,sy)}
+   finally{c.restore();c=prev}
+  }
+  c.drawImage(a.page,a.x,a.y)
+ }else shadows28(local,W,H,ox,oy,night,wet,sx,sy)
  let count=0
  for(let f of local){
   let [k,p]=f,wide=k==='avenue',w=roadSizes[k]
+  if(k==='lamp17'&&lampLevel){lamps.push([p[0][0],p[0][1],-1]);continue}
   if(!w||k==='path')continue
-  if(wet){stroke(p,w*.85,'#21456b39');stroke(p,1,'#daedff66')}
+  if(wet){stroke(p,roadWidth(f)*.85,'#21456b39');stroke(p,1,'#daedff66')}
   if(!wide&&k!=='street'&&!wet)continue
   for(let j=1;j<p.length;j++){
    let [x,y]=p[j-1],dx=p[j][0]-x,dy=p[j][1]-y,len=Math.hypot(dx,dy)
-   if(len<20)continue
+   if(len<20||Math.max(x,x+dx)+ox< -55||Math.min(x,x+dx)+ox>W+55||Math.max(y,y+dy)+oy< -55||Math.min(y,y+dy)+oy>H+70)continue
    const at=(m,s)=>[Math.round(x+(dx*m-dy*s)/len),Math.round(y+(dy*m+dx*s)/len)]
    const visible=(a,b)=>a+ox>-24&&a+ox<W+24&&b+oy>-8&&b+oy<H+42
    if(wet)for(let m=14+f.id%29;m<len;m+=68){
@@ -3572,18 +3692,23 @@ function cityWeather(local,W,H,ox,oy,night,sunset){
 }
 
 function localHigher19(local,f,x,y){
- for(let g of local)if(roadSizes[g[0]]&&roadLevel(g)>roadLevel(f)&&overLine(x,y,g,roadWidth(g)/2+1))return true
+ const level=roadLevel(f)
+ for(let g of local.upper28)if(g!==f&&g.l<=x+30&&g.r>=x-30&&g.t<=y+30&&g.b>=y-30&&roadLevel(g)>level&&overLine(x,y,g,roadWidth(g)/2+1))return true
  return false
 }
 function streetLife(W,H,ox,oy){
  const [night,sunset]=sceneLight(),busy=prefs.activity!=='off'
  const local=localFeatures(W,H,ox,oy)
+ let lowest=0
+ const roads=[]
+ for(let f of local)if(roadSizes[f[0]]||f[0]==='metro'){roads.push(f);lowest=Math.min(lowest,roadLevel(f))}
+ local.upper28=roads.filter(f=>roadSizes[f[0]]&&roadLevel(f)>lowest)
  c.save();c.translate(ox,oy)
  cityWeather(local,W,H,ox,oy,night,sunset)
  let peak=isPeak(),boards=[],trains=[],count=0,walkers=0,cap=prefs.activity==='light'?7:touchUI()?18:32
  const visible=(x,y)=>x+ox>-20&&y+oy>-10&&x+ox<W+20&&y+oy<H+30
  stopPosts(visible,W,H,ox,oy)
- for(let f of local)if(roadSizes[f[0]]&&boards.length<2&&Object.keys(roadMeta(f)).some(k=>k.startsWith('destination'))){
+ for(let f of roads)if(roadSizes[f[0]]&&boards.length<2&&Object.keys(roadMeta(f)).some(k=>k.startsWith('destination'))){
   let l=laneInfo(f)
   for(let d=Math.min(65,l.total*.5);d<l.total&&boards.length<2;d+=420){
    let [x,y,a]=along(l,d,roadWidth(f)/2+10)
@@ -3591,12 +3716,12 @@ function streetLife(W,H,ox,oy){
    boards.push([x,y]);directionBoard(x,y,f,a)
   }
  }
- if(busy)for(let f of local){
+ if(busy)for(let f of roads){
   let k=f[0],main=k==='avenue',id=f.id
   if(!roadSizes[k]&&k!=='metro')continue
   let l=laneInfo(f),len=l.total
   if(k==='metro'){
-   if(len>170)trains.push(l)
+   if(len>170){l.track28??=trackKey28(f[1]);trains.push(l)}
    continue
   }
   if(len<38)continue
@@ -3635,7 +3760,7 @@ function streetLife(W,H,ox,oy){
   }
   for(let l of trains){
    let gap=Math.min(1160,l.total+340)
-   for(let d=(time*81)%gap;d<l.total+160;d+=gap)train(l,d)
+   for(let d=(time*81)%gap;d<l.total+160;d+=gap)train(l,d,(a,b)=>a+ox>-30&&a+ox<W+30&&b+oy>-30&&b+oy<H+30)
   }
  }
  if(busy){flights21(W,H,ox,oy);ambient26(visible,night)}
@@ -4058,7 +4183,7 @@ function delhiView(W,H,ox,oy,s){
     c.drawImage(page,i*cell,j*cell,cell,cell)
     c.imageSmoothingEnabled=false
    }
-   if(!held||held.width!==cell*scale&&!(map&&z>=1&&held.width>cell*scale)){
+   if(!held||held.width!==cell*scale&&!((map?z>=1:resolution23===2)&&held.width>cell*scale)){
     const score=job25?.key===key?-1:Math.hypot(x-i*cell-256,y-j*cell-256)
     if(score<rank){rank=score;candidate=[i,j]}
    }
@@ -4089,7 +4214,7 @@ function delhiView(W,H,ox,oy,s){
   if(candidate){
    const [i,j]=candidate
    if(i>=0&&i<8&&j>=0&&j<8)ensureVectorWorld(i,j)
-   stepTile25(i,j,scale,urgent?(moving?4:6):2.5)
+   stepTile25(i,j,scale,urgent?(moving?3:4):2)
    dirty=true
   }
  }
@@ -4133,13 +4258,23 @@ async function initDelhi(){
   stops14.push(...busPoints26)
   loadBuses26().catch(()=>{})
   extendDirectory15([...poi,...bus.map(([x,y,n,r])=>[x,y,n+' · Bus stop',r.join(', '),'bus'])])
-  metro15=rail;railLines=routes
+  metro15=rail;railLines=routes;initRails28()
   railGraph=rail.map(()=>[])
   for(let [ref,name,path] of routes)for(let i=1;i<path.length;i++){
    let a=path[i-1],b=path[i];if(a===b)continue
    // Guard against missing intermediate stations at the NCT edge.
    if(dist(rail[a],rail[b][0],rail[b][1])>20000)continue
    railGraph[a].push([b,ref]);railGraph[b].push([a,ref])
+  }
+  for(let i=0;i<rail.length;i++){
+   const p=rail[i],refs=[...new Set(railGraph[i].map(v=>v[1]))].filter(v=>lineColors24[v])
+   p.lines28=refs
+   const names=refs.map(line24).join(' · ')
+   if(names)p[3]=names
+  }
+  for(let v of catalog)if(v.id==='Metro'){
+   const station=rail.find(p=>p[2]===v.p[2]&&dist(p,v.p[0],v.p[1])<350)
+   if(station?.lines28.length){v.p[3]=station[3];v.terms+=' '+words(station[3])}
   }
   delhiLoaded=true;dirty=true
   if(map)list()

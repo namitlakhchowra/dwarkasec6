@@ -121,7 +121,7 @@ Select the eight-minute cycle under ☼ to see shadows shift and lamps come on. 
 
 Open **Travel** or press **B**. Walk, cycle or steer a car, scooter or e-rickshaw using the usual movement controls. These are free-roam vehicles. The traffic simulation uses denser and slower flows at 08:00–11:00 and 17:00–20:00 Delhi time, with manual overrides. Traffic queues at nearby mapped signals. The explorer can still cross freely.
 
-Choose a boarding station and destination to ride a simulated metro between 11 stations from Dwarka Mor to Sector 21 and onward to Yashobhoomi. The animation compresses time, includes a transfer at Sector 21 where applicable and finishes near the station exit. Local Blue Line and Airport Express travel is supported. The Grey Line beyond Dwarka is outside this itinerary.
+Open Travel → Metro and choose two connected stations. Ride in the coach, tap a bench or aisle, switch to the window view, pause or request the next stop. Line changes are automatic. Cancel returns to the original location. Skip to arrival takes you to the destination. Station sequences follow the mapped network. Tunnel views use nearby mapped track tags and are approximate. Timing and scenery are illustrative.
 
 Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. These are static records, not live times.
 

@@ -168,6 +168,26 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 #place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tools button{min-width:43px;min-height:43px}
 @media(max-width:720px){#panel{padding:8px;gap:5px}#roam button{min-height:40px}#tools{gap:6px}}
+
+#journey{width:min(94vw,800px);padding:clamp(10px,2vw,20px);background:#102d38;max-height:95dvh;overflow:auto;box-shadow:0 22px 80px #04131d80}
+#journey::backdrop{background:#071825dd}
+#journey .head24{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#bfdfd9}
+#line14{border-left:7px solid;padding-left:9px}
+#journey h2{font:750 clamp(18px,4vw,26px)/1.2 system-ui;margin:10px 0 4px}
+#rideTo24{color:#b1cace;font-size:13px}
+#progress14{height:6px;display:block;margin:10px 0 14px;accent-color:#fbd478}
+#journey .row14{display:flex;margin:10px 0 0;gap:6px}
+#journey .row14 button{flex:1;min-width:0;padding:6px 3px;font-size:clamp(12px,2.9vw,15px);min-height:44px}
+#journey #skip14,#journey #cancel14{background:transparent;color:#d0e4e5}
+#journey #exit24{background:#ffda80;color:#183543}
+#journey button:disabled{opacity:.55}
+#journey #carriage{height:auto;max-height:56dvh;object-fit:contain;background:#0b2029;cursor:pointer}
+@media (max-height:480px) and (min-width:610px){
+ #journey[open]{display:grid;grid-template-columns:56% 1fr;column-gap:12px;align-content:center}
+ #journey #carriage{grid-row:1/7;grid-column:1;max-height:80dvh;align-self:center}
+ #journey .row14 button{min-height:38px;font-size:12px}
+ #journey #progress14{margin:6px 0}
+}
 </style>
 <canvas id="game"></canvas>
 <header><div class=card id=place></div><button id=mapBtn>Map [M]</button></header>
@@ -205,10 +225,14 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
  <button id="findBus">Show stop on map</button>
 </dialog>
 <dialog id="routesPanel"><form method="dialog"><button class="close">×</button></form><h2 id="stopTitle"></h2><p id="routeList"></p></dialog>
-<dialog id="journey">
- <h2 id="line14"></h2><canvas id="carriage" width="370" height="155"></canvas>
- <p id="next14"></p><progress id="progress14" max="1"></progress>
- <div class="row14"><button id="cancel14">Cancel</button><button id="skip14">Skip to arrival</button></div>
+<dialog id="journey" aria-labelledby="next14">
+ <div class="head24"><strong id="line14"></strong><span id="count24"></span></div>
+ <h2 id="next14" aria-live="polite"></h2>
+ <div id="rideTo24"></div>
+ <progress id="progress14" max="1" aria-label="Trip progress"></progress>
+ <canvas id="carriage" width="840" height="456" aria-label="Metro carriage. Tap the left or right bench to sit or the aisle to stand."></canvas>
+ <div class="row14"><button id="view24">Window view</button><button id="seat24">Take a seat</button><button id="pause24">Pause</button></div>
+ <div class="row14"><button id="cancel14">Cancel</button><button id="skip14">Skip to arrival</button><button id="exit24">Get off here</button></div>
 </dialog>
 
 <dialog id="credits"><button id="dismissCredits">Close</button><h2>Delhi map data</h2>
@@ -2284,7 +2308,8 @@ function tripInfo(){
  let a=+$('origin').value,b=+$('destination').value
  if(metro15.length){
   railPath=railRoute15(a,b);$('board').disabled=a===b||railPath.length<2
-  $('itinerary').textContent=a===b?'Choose another station.':railPath.length<2?'No connected route in the mapped network.':railPath.length-1+' stops · '+[...new Set(railPath.slice(0,-1).map(p=>lineName15(p[1])))].join(' / ')
+  const changes=railPath.slice(1,-1).filter((p,i)=>p[1]!==railPath[i][1]).map(p=>stationLabel(p[0]))
+  $('itinerary').textContent=a===b?'Choose another station.':railPath.length<2?'No connected route in the mapped network.':railPath.length-1+' stops · '+[...new Set(railPath.slice(0,-1).map(p=>lineName15(p[1])))].join(' / ')+(changes.length?' · Change at '+changes.join(', '):'')
   return
  }
  $('board').disabled=a===b
@@ -2311,60 +2336,216 @@ function openTravel(){
  $('travel').showModal()
 }
 $('findBus').onclick=()=>{$('travel').close();toggle();selectPoint(busNear)}
+const underground24=new Set(["Mandi House", "Barakhambha Road", "Rajiv Chowk", "Dwarka Sector 21", "GTB Nagar", "Vishwa Vidyalaya", "Vidhan Sabha", "Civil Lines", "Kashmere Gate", "Chandni Chowk", "Chawri Bazaar", "New Delhi", "Patel Chowk", "Central Secretariat", "Seva Teerth", "Lok Kalyan Marg", "Jor Bagh", "Dilli Haat - INA", "A.I.I.M.S.", "Green Park", "Hauz Khas (Yellow Line)", "Malviya Nagar", "Saket", "Rohini East", "Lal Quila", "Jama Masjid", "Delhi Gate", "ITO", "Janpath", "Khan Market", "Jawaharlal Nehru Stadium", "Jangpura", "Yashobhoomi Dwarka Sector 25", "IGI Airport", "Delhi Aerocity", "Shivaji Stadium", "New Delhi Airport Express Terminal", "Najafgarh", "Dhansa Bus Stand", "Sarai Kale Khan - Nizamuddin", "Ashram", "Vinobapuri", "Lajpat Nagar (Pink Line)", "South Extension", "Sarojini Nagar", "Bhikaji Cama Place", "Naraina Vihar", "Netaji Subhash Place (Pink Line)", "Shalimar Bagh", "Azadpur (Pink Line)", "Nehru Enclave", "Greater Kailash", "Chirag Delhi", "Panchsheel Park", "Hauz Khas (Magenta Line)", "IIT Delhi", "R. K. Puram", "Munirka", "Vasant Vihar", "Terminal 1 IGI Airport", "Palam", "Dashrath Puri", "Dabri Mor - Janakpuri South", "Krishna Park Extension", "Anand Vihar"])
+const lineColors24={'1':'#cb4049','2':'#ffce38','3':'#2175be','4':'#2175be','5':'#369363','6':'#7855a8','7':'#ed84ae','8':'#bb387d','9':'#828c97',AEx:'#ea7638'}
+function trainRoute24(a,b){
+ const rail=metro15.length?metro15:railStops
+ const route=metro15.length?railRoute15(a,b):Array.from({length:Math.abs(b-a)+1},(_,k)=>{
+  let i=a+k*Math.sign(b-a)
+  return [i,Math.min(i,i+Math.sign(b-a))>=9?'AEx':'3']
+ })
+ return route.map(([i,line])=>({point:rail[i],name:stationLabel(i),line,underground:underground24.has(rail[i][2])}))
+}
+function line24(ref){return lineName15(ref)+(/^[1-9]$/.test(ref)?' Line':'')}
 $('board').onclick=async()=>{
- let a=+$('origin').value,b=+$('destination').value
- if(a===b)return
- let dest=(metro15.length?metro15:railStops)[b],path=metro15.length?railRoute15(a,b):null
- if(path&&path.length<2)return
- $('board').disabled=true;$('itinerary').textContent='Loading station exit…'
+ const a=+$('origin').value,b=+$('destination').value
+ if(a===b||journey||$('board').disabled)return
+ const stops=trainRoute24(a,b)
+ if(stops.length<2)return
+ const dest=stops.at(-1).point
+ $('board').disabled=$('origin').disabled=$('destination').disabled=true
+ $('itinerary').textContent='Loading station exit…'
  await destination15(dest[0],dest[1])
- $('board').disabled=false
- if(!$('travel').open)return
- let landing=streetPoint(dest[0],dest[1],3000)||(allowed(...dest)?dest:null)
+ $('board').disabled=$('origin').disabled=$('destination').disabled=false
+ if(!$('travel').open||a!==+$('origin').value||b!==+$('destination').value)return
+ const landing=streetPoint(dest[0],dest[1],3000)||(allowed(...dest)?dest:null)
  if(!landing){$('itinerary').textContent='No clear exit at this station.';return}
- journey={a,b,landing,start:performance.now(),step:Math.sign(b-a),path,dest}
+ abandon();resetTouches()
+ journey={stops,landing,dest,b,k:0,elapsed:0,last:performance.now(),seat:1,request:false,window:false,paused:false}
  $('travel').close();$('journey').showModal()
+ $('rideTo24').textContent='To '+stops.at(-1).name
+ $('pause24').textContent='Pause'
+ $('view24').textContent='Window view'
+ $('seat24').disabled=false
+ rideScene(journey.last)
 }
 function endRide(arrive){
  if(!journey)return
  if(arrive){
-  let {b,landing}=journey
+  let {landing,dest}=journey
   resetTouches();deck19=null;player.x=camX=landing[0];player.y=camY=landing[1]
-  ride=running=false;pin=null;arrival=journey.dest||railStops[b];arrivalAt=time;buttons();save()
+  ride=running=false;pin=null;arrival=dest;arrivalAt=performance.now()/1000;buttons();save()
  }
  journey=null;$('journey').close();dirty=true
 }
 $('skip14').onclick=()=>endRide(true)
 $('cancel14').onclick=$('journey').oncancel=()=>endRide(false)
+$('pause24').onclick=()=>{
+ const j=journey;if(!j)return
+ j.paused=!j.paused;j.last=performance.now()
+ $('pause24').textContent=j.paused?'Resume':'Pause'
+}
+$('view24').onclick=()=>{
+ const j=journey;if(!j)return
+ j.window=!j.window;$('view24').textContent=j.window?'Coach view':'Window view'
+ $('seat24').disabled=j.window;j.redraw=true
+}
+$('seat24').onclick=()=>{if(journey){journey.seat=(journey.seat+1)%3;journey.redraw=true}}
+$('carriage').onclick=e=>{
+ const j=journey;if(!j||j.window)return
+ const r=$('carriage').getBoundingClientRect()
+ j.seat=Math.min(2,Math.max(0,Math.floor((e.clientX-r.left)*3/r.width)));j.redraw=true
+}
+async function exit24(j){
+ if(!j||j!==journey||j.loading)return
+ if(j.k===j.stops.length-1){endRide(true);return}
+ j.loading=true
+ $('next14').textContent='Finding the station exit…';$('exit24').disabled=true
+ const dest=j.stops[j.k].point
+ await destination15(dest[0],dest[1])
+ if(journey!==j)return
+ let landing=streetPoint(dest[0],dest[1],3000)||(allowed(...dest)?dest:null)
+ if(landing){j.landing=landing;j.dest=dest;endRide(true);return}
+ j.loading=j.request=false;j.error='Exit unavailable · continuing';j.last=performance.now();j.redraw=true
+}
+$('exit24').onclick=()=>{
+ let j=journey;if(!j)return
+ if(j.elapsed<2400)return exit24(j)
+ j.request=!j.request;j.redraw=true
+}
 function rideScene(now){
- let {a,b,start,step,path}=journey,elapsed=(performance.now()-start)/2650,total=path?path.length-1:Math.abs(b-a)
- if(elapsed>=total){endRide(true);return}
- let k=Math.floor(elapsed),u=elapsed%1
- let i=path?path[k][0]:a+step*k,j=path?path[k+1][0]:i+step,ref=path?path[k][1]:'3',express=path?ref==='AEx':Math.min(i,j)>=9
- let tunnel=path?express||['2','6','8'].includes(ref)&&Math.sin(k+u)>.1:express||Math.min(i,j)===8&&(step>0?u>.43:u<.57)
- let change=path?k>0&&path[k-1][1]!==ref:i===9&&i!==a&&(a===10||b===10)
- $('line14').textContent=(path?lineName15(ref):express?'Airport Express':'Blue Line')+(tunnel?' · Tunnel view':' · Surface view')
- $('next14').textContent=change&&u<.3?'Changing trains at '+stationLabel(i):stationLabel(i)+' → '+stationLabel(j)+' · '+(total-k)+' left'
- $('progress14').value=elapsed/total
- let m=$('carriage').getContext('2d'),rect=(x,y,w,h,col)=>{m.fillStyle=col;m.fillRect(Math.round(x),y,w,h)}
- let d=Math.round((1-Math.cos(u*Math.PI))*390)
- rect(0,0,370,155,tunnel?'#232f40':'#9edbee')
- for(let n=0;n<11;n++){
-  let x=n*47-(d%47),h=25+n%4*9
-  if(tunnel){rect(x,0,6,130,'#344255');rect(x,23,20,4,'#ffd579')}
-  else{rect(x,106-h,38,h,'#a28c80');for(let z=0;z<3;z++)rect(x+4+z*11,111-h,6,8,'#504e52')}
+ const j=journey
+ if(!j||j.loading)return
+ const dt=Math.max(0,now-j.last)
+ if(!j.redraw&&j.drawn&&(j.paused||dt<32))return
+ j.last=now
+ if(j.drawn&&!j.paused&&!document.hidden)j.elapsed+=Math.min(dt,200)
+ j.redraw=false;j.drawn=true
+ const last=j.stops.length-1
+ if(j.k===last&&j.elapsed>=2350){endRide(true);return}
+ if(j.elapsed>=8300){j.elapsed-=8300;j.k++;j.error=''}
+ const k=j.k,here=j.stops[k],next=j.stops[k+1],prev=j.stops[k-1]
+ const ref=next?here.line:prev.line,col=lineColors24[ref]||'#d98850'
+ const u=Math.min(1,Math.max(0,(j.elapsed-3000)/5300)),s=u*u*(3-2*u)
+ const change=prev&&next&&prev.line!==ref,stopped=j.elapsed<2400||!next
+ const open=Math.min(k?j.elapsed/420:1,Math.max(0,(3000-j.elapsed)/600))
+ const msg=j.error||(stopped?(change?'Change at ':'At ')+here.name:'Next · '+next.name)
+ const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t}
+ put('line14',line24(ref));put('next14',msg)
+ put('count24',last===k?'Arrived':(last-k)+(last-k===1?' stop':' stops'))
+ put('exit24',stopped?'Get off here':j.request?'Undo stop':'Get off next')
+ put('seat24',j.seat===1?'Take a seat':j.seat===2?'Switch sides':'Stand up')
+ $('exit24').disabled=false
+ $('progress14').value=(k+s)/last
+ $('line14').style.borderColor=col
+ paintCoach24(j,here,next,s,open,col,change)
+ if(j.request&&stopped&&j.elapsed>950)return exit24(j)
+}
+function paintCoach24(j,here,next,s,open,col,change){
+ const m=$('carriage').getContext('2d'),save=c
+ const to=next||here,station=s<.5?here:to
+ const tunnel=station.underground,night=prefs.sky==='night',d=Math.round(s*1780)
+ const label=(x,y,w,n,color,size=9)=>{
+  m.fillStyle=color;m.font='bold '+size+'px system-ui';m.textAlign='center';m.fillText(n,x,y,w)
  }
- rect(0,121,370,34,'#394655');rect(0,125,370,3,'#c5b9ad')
- for(let x=-d%15;x<370;x+=15)rect(x,129,7,7,'#191f2c')
- for(let x of [-117,22,161,300]){
-  rect(x,64,135,56,'#a6b5bc');rect(x+2,66,131,49,'#e2e6e7');rect(x,102,135,6,express?'#e27e31':'#1775b1')
-  for(let v=0;v<5;v++)rect(x+6+v*26,72,19,20,'#26465e')
-  for(let v of [14,97])rect(x+v,117,25,7,'#17283a')
+ const person=(x,y,k,shirt,dir=0)=>{
+  m.save();m.translate(x,y);m.scale(k,k);kid(0,0,dir,0,shirt);m.restore()
  }
- if(u<.22||u>.8){
-  rect(0,115,370,40,'#cfc3a6');rect(0,118,370,4,'#ffda4c')
-  m.fillStyle='#15334b';m.font='bold 13px system-ui';m.textAlign='center';m.fillText(stationLabel(u<.22?i:j),185,143)
- }
+ try{
+  c=m;m.save();m.setTransform(2,0,0,2,0,0);m.imageSmoothingEnabled=false
+  box(0,0,420,228,tunnel?'#263347':night?'#1d3352':'#91cce3')
+  if(tunnel){
+   for(let a=-(d%74);a<420;a+=74){
+    box(a,0,5,228,'#162334');box(a+5,0,2,228,'#465364')
+    box(a+15,72,32,9,'#f4ba5333');box(a+18,75,26,3,'#ffeaac')
+   }
+   for(let y of [120,125,145,177])box(0,y,420,2,'#101b28')
+  }else{
+   oval(325,56,16,16,night?'#eceddc':'#fff3b7')
+   for(let n=0;n<2;n++){
+    let off=Math.round(d*(n?.34:.105)),w=n?40:25
+    for(let i=Math.floor(off/w);i*w-off<420;i++){
+     let x=i*w-off,h=27+(i*37+j.k*17)%66,y=152-h+16*n
+     box(x,y,w-2,h,night?(n?'#243450':'#455575'):n?['#c98f6b','#dcb990','#ae9482'][i%3]:'#83a5b1')
+     box(x+3,y-6,10,6,night?'#293954':'#7d8788')
+     if(n)for(let a=4;a<w-4;a+=9)for(let b=y+5;b<160;b+=12)box(x+a,b,5,7,night&&((a+b+i)%3)?'#ffda8a':'#486273')
+    }
+   }
+   box(0,163,420,65,'#567661')
+   for(let x=-(d%38);x<454;x+=38){oval(x,154,23,18,'#356352');oval(x-2,148,19,14,night?'#304c47':'#679657')}
+   for(let x=-(d%190);x<420;x+=190){box(x,0,6,174,'#4f6770');box(x+1,0,2,174,'#9aadb0')}
+   box(0,170,420,58,'#83919a');box(0,174,420,4,'#dce2dd')
+  }
+  const platform=s<.5?-d:1780-d
+  if(Math.abs(platform)<520){
+   m.save();m.translate(platform,0)
+   box(-90,0,600,166,'#d8d3be');box(-90,0,600,44,'#596771')
+   for(let x=-90;x<510;x+=30)box(x,44,1,122,'#b3b4aa')
+   box(-90,61,600,10,col);box(-90,163,600,65,'#968f85')
+   box(-90,165,600,4,'#ffe267')
+   for(let x of [8,138,270,400]){
+    box(x,30,13,135,'#9b9d98');box(x,30,4,135,'#eeead9')
+    box(x+19,37,94,4,'#fff8cc')
+    tile(x+20,82,95,26,'#163249');box(x+20,82,95,3,col)
+    label(x+67,100,90,station.name,'#fff8dd',10)
+   }
+   person(108,157,1.65,'#e46650');person(295,161,1.8,'#7f509a',1)
+   m.restore()
+  }
+  if(j.window){
+   for(let a of [0,412])box(a,0,8,228,ink)
+   for(let a of [0,218])box(0,a,420,10,ink)
+   box(8,12,404,4,'#ffffff50');box(8,210,404,8,'#ffffff42')
+   return
+  }
+  const metal='#e7e8de',edge='#718591',dark='#243845'
+  box(0,0,420,55,metal);box(0,0,420,13,'#adbec2')
+  box(0,13,420,4,'#fdf7d9');box(0,48,420,5,col)
+  box(0,174,420,54,'#687c89');box(0,175,420,4,'#aab8b8')
+  for(let x=-120;x<540;x+=58)stroke([[x,179],[x+(x-210)*.29,228]],1,'#536b78')
+  for(let x of [0,266]){
+   box(x,54,154,8,edge);box(x,130,154,45,metal)
+   for(let a of [0,144])box(x+a,58,10,77,metal)
+   box(x+10,62,134,3,dark);box(x+10,127,134,3,dark)
+   box(x+10,65,134,3,'#ffffff80');box(x+75,62,4,68,edge)
+   box(x,135,154,5,col);box(x+7,162,140,28,dark)
+   for(let a=8;a<144;a+=28){
+    tile(x+a,137,25,23,'#88a9b4');box(x+a,137,25,3,'#cae0e1')
+    tile(x+a,161,25,9,'#7696a5');box(x+a,161,25,3,'#d7e7df')
+   }
+   box(x+4,170,144,5,'#405765')
+  }
+  m.save();m.beginPath();m.rect(154,54,112,120);m.clip()
+  for(let side of [-1,1]){
+   let x=210+(side<0?-56:0)+side*Math.round(open*55)
+   box(x,54,56,120,dark);box(x+2,55,52,117,'#b9c9cb')
+   box(x+3,56,4,115,'#edf0e4');box(x+7,65,42,68,dark)
+   box(x+9,67,38,64,'#86b3c7');box(x+10,68,36,62,'#476578')
+   box(x+11,69,32,2,'#c0dde2');box(x+2,136,52,6,col)
+   box(x+18,150,20,3,'#f2e3c9');box(x+21,155,14,2,'#b5523a')
+  }
+  m.restore()
+  box(153,173,114,3,'#f7ce54')
+  tile(139,19,142,25,'#142635')
+  label(210,29,135,change&&open?'CHANGE TRAINS':open?'DOORS OPEN':'NEXT STATION','#ffcc64',7)
+  label(210,40,135,open?here.name:to.name,'#fff4c2',9)
+  for(let x of [0,272]){
+   box(x,30,148,4,edge);box(x,31,148,1,'#f9fffb')
+   for(let a=19;a<145;a+=36){
+    const sway=Math.round(Math.sin(j.elapsed/410+a*.02)*Math.sin(Math.PI*s)*3)
+    stroke([[x+a,33],[x+a+sway,45]],3,'#374c60')
+    stroke([[x+a+sway,44],[x+a+sway-6,55],[x+a+sway+6,55],[x+a+sway,44]],2,'#d58432')
+   }
+  }
+  person(22,177,2.1,'#ecac52');person(104,178,2.2,'#8c6abc')
+  person(315,177,2,'#e4644d');person(399,178,2.1,'#427e77')
+  for(let x of [145,273]){
+   box(x,17,5,184,edge);box(x+1,17,2,184,'#fff6d5');box(x-3,198,11,5,dark)
+  }
+  const px=[62,210,358][j.seat],py=j.seat===1?206:179
+  person(px,py,2.55,'#ff763c')
+  paint([[px-5,py-65],[px+5,py-65],[px,py-59]],'#ffd555')
+ }finally{m.restore();c=save}
 }
 function driveSprite(x,y){
  if(drive==='cycle'){cyclist(x,y);return}

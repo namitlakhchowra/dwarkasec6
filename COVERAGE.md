@@ -1,3 +1,11 @@
+# Delhi neighbourhood map revision 27
+
+[Region counts](blocks27/index.json) record 197,990 additional outlines by centroid across 531 grid squares. Padded copies reach 535 regions. The source is Google Open Buildings via Overture Maps Buildings 2026-12-16.0. The derived database and map tiles also use OpenStreetMap contributors and the Microsoft footprints described below. ODbL 1.0 applies to the derived database.
+
+The import tests geometry, compactness, size, clustering and separation from the previous buildings, transport corridors, water, parks and other mapped open ground. New outlines do not intersect one another. This is a spatial filter on one detection source. It cannot verify current existence, building use, floors, access or facade appearance. Some structures are missing or misidentified. The central Dwarka artwork is preserved. The older review counts below apply to their original layers.
+
+Run `python3 scripts/infill27.py /path/to/extracts/*.parquet` with the projected-column Overture extracts used by verify18.py (geom as longitude/latitude WKB and src as the source dataset string). Then run `python3 scripts/atlas27.py`. Dependencies include DuckDB, NumPy, Shapely 2 and Pillow. The blocks27 patches carry forward corresponding build18 corrections and add records marked -2. The atlas uses the same outlines at four world units per pixel and includes 3,875 candidate street labels. Refresh the key sets in index.html from both index files and bump asset paths before republishing.
+
 # Delhi building revision 18
 
 The streamed building corrections apply after the original data and its courtyard references load. Base counts below are historical. The overview and baked central Dwarka artwork retain the previous geometry.

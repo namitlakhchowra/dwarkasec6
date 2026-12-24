@@ -2,6 +2,12 @@
 
 [Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
+### Neighbourhood map
+
+Zoom in between the NCT overview and street view for a tiled map with building outlines, parks, roads, railways and water. Road names follow the direction of mapped segments where they fit. The 1,267 local images load by viewport. Enter decimal latitude and longitude in search (for example `28.61272, 77.22949`) to check a point inside Delhi. Go here uses nearby walkable ground if necessary.
+
+The street and neighbourhood views include an additional 197,990 estimated footprints in 531 regions. See [coverage and limitations](COVERAGE.md). The full-city overview remains simplified.
+
 ### Pixel detail
 
 Use Street settings → Pixel detail. Auto renders at 2× per axis on typical street views and drops to 1× on large views. High requests 2× for larger views within canvas limits. Light uses 1×. Zoom and tap coordinates stay in world units. The overview and original raster tiles retain their source resolution.

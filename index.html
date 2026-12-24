@@ -2292,9 +2292,141 @@ function below19(){
  return nearby(player.x,player.y).some(f=>roadSizes[f[0]]&&roadLevel(f)>level&&overLine(player.x,player.y,f,roadWidth(f)/2))
 }
 
+// Use the previous street frame's nearby sprites for each one-unit movement step.
+// All bounds are in world units. A different bridge/tunnel level never collides.
+const actors30=[]
+let hit30=null,lastActors30=0
+function body30(x,y,a,type,level,state){
+ const foot=type==='person',bike=type==='cycle'||type==='scooter'
+ return {x,y,u:Math.cos(a),v:Math.sin(a),r:foot?4:type==='cycle'?7:sizes29[type],w:foot?3:bike?2.5:type==='bus'?5.5:type==='van'||type==='suv'?5:4,level,type,state}
+}
+function self30(x,y){
+ return body30(x,y,ride?(drive==='cycle'?heading:driver29.a??heading):0,!ride?'person':drive==='auto'?'erick':drive,deck19?roadLevel(deck19):0,null)
+}
+// Separation along the four axes of the oriented footprints.
+function gap30(p,b,dx=0,dy=0){
+ const x=p.x+dx-b.x,y=p.y+dy-b.y
+ const co=Math.abs(p.u*b.u+p.v*b.v),si=Math.abs(p.u*b.v-p.v*b.u)
+ return Math.max(Math.abs(x*p.u+y*p.v)-p.r-co*b.r-si*b.w,
+  Math.abs(y*p.u-x*p.v)-p.w-si*b.r-co*b.w,
+  Math.abs(x*b.u+y*b.v)-b.r-co*p.r-si*p.w,
+  Math.abs(y*b.u-x*b.v)-b.w-si*p.r-co*p.w)
+}
+function impact30(p,b,speed){
+ const st=b.state
+ if(b.type!=='person'){st.stop30=time+.45;st.brake=true;if(st.v!=null)st.v=0}
+ const fresh=time-(st.touch30??-10)>.6
+ st.touch30=time
+ if(!fresh)return
+ const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1
+ const nx=dx/d,ny=dy/d
+ if(b.type==='person'){
+  st.start=st.alert30=time;st.sx=st.sy=0
+  // Only step onto clear ground. Hold briefly if both sides are blocked.
+  for(const [u,v] of [[nx-ny*1.5,ny+nx*1.5],[nx+ny*1.5,ny-nx*1.5],[nx,ny]]){
+   const scale=10/(Math.hypot(u,v)||1)
+   let clear=true
+   for(let i=1;i<=5;i++)if(!allowed(b.x+u*scale*i/5,b.y+v*scale*i/5)){clear=false;break}
+   if(clear){st.sx=u*scale;st.sy=v*scale;break}
+  }
+ }
+ if(hit30&&time-hit30.t<.16)return
+ const reach=Math.min(d/2+2,Math.abs(nx*p.u+ny*p.v)*p.r+Math.abs(ny*p.u-nx*p.v)*p.w)
+ hit30={t:time,x:p.x+nx*reach,y:p.y+ny*reach,nx,ny,power:Math.min(1,.24+speed/290),soft:b.type==='person'||!ride}
+}
+function blocked30(dx,dy){
+ if(room||!actors30.length||prefs.activity==='off')return false
+ if(time-lastActors30>.18)return false
+ const p=self30(player.x,player.y)
+ for(const b of actors30){
+  if(b.level!==p.level||Math.abs(b.x-p.x)>34||Math.abs(b.y-p.y)>34)continue
+  const gap=gap30(p,b,dx,dy)
+  if(gap>=0)continue
+  const before=gap30(p,b)
+  // Permit reversing and sliding out of contact, even after rotating in place.
+  if(before<=0&&(gap>=before-.0001||(p.x-b.x)*dx+(p.y-b.y)*dy>0))continue
+  // Finish the last partial step once, stopping just short of the surface.
+  if(before>.002){
+   let lo=0,hi=1
+   for(let i=0;i<10;i++){
+    const m=(lo+hi)/2
+    if(gap30(p,b,dx*m,dy*m)>=0)lo=m;else hi=m
+   }
+   if(allowed(p.x+dx*lo,p.y+dy*lo)){
+    player.x+=dx*lo;player.y+=dy*lo
+   }
+  }
+  impact30(p,b,pace)
+  halt()
+  return true
+ }
+ return false
+}
+function register30(x,y,a,type,level,st,moving=false){
+ if(Math.abs(x-player.x)>72||Math.abs(y-player.y)>72)return false
+ const b=body30(x,y,a,type,level,st),p=self30(player.x,player.y)
+ lastActors30=time;actors30.push(b)
+ if(b.level!==p.level||!moving)return false
+ const gap=gap30(p,b),closing=gap30(p,b,-b.u,-b.v)<gap-.001
+ if(gap<=0&&closing){
+  impact30(p,b,st.v||45)
+  return true
+ }
+ // Drivers brake before reaching a stationary player.
+ if(gap<8&&closing&&gap30(p,b,-8*b.u,-8*b.v)<1){
+  st.stop30=time+.12;st.brake=true
+  return true
+ }
+ return false
+}
+function walker30(f,l,side,visible,local){
+ const id=f.id,len=l.total
+ const st=l.walk30??={delay:0,last:time,start:-10,sx:0,sy:0}
+ const dt=Math.min(.5,Math.max(0,time-st.last));st.last=time
+ let age=time-st.start
+ if(age<1.35)st.delay+=dt
+ let d=((time-st.delay)*13+id%len)%(len*2),dir=d>len?-1:1
+ let [x,y,a]=along(l,dir>0?d:2*len-d,side)
+ if(dir<0)a+=Math.PI
+ if(!visible(x,y))return false
+ const level=roadLevel(f)
+ if(age>.55&&age-dt<.8&&level===(deck19?roadLevel(deck19):0)){
+  const base=body30(x,y,0,'person',level,st)
+  if(gap30(self30(player.x,player.y),base)<1){st.start=time-.55;age=.55}
+ }
+ const shift=Math.max(0,Math.min(1,age/.25,(1.35-age)/.55))
+ x+=st.sx*shift;y+=st.sy*shift
+ if(!outsideClear(x,y)||localHigher19(local,f,x,y))return false
+ register30(x,y,0,'person',level,st)
+ if(age>1.35&&level===(deck19?roadLevel(deck19):0)&&Math.abs(x-player.x)<18&&Math.abs(y-player.y)<18){
+  const p=self30(player.x,player.y),b=body30(x,y,0,'person',level,st)
+  if(gap30(p,b)<0){impact30(p,b,pace);age=0}
+ }
+ const facing=Math.abs(Math.cos(a))>.7?(Math.cos(a)>0?3:1):(Math.sin(a)>0?0:2)
+ c.save();c.translate(x,y);c.scale(.76,.76)
+ if(age<.3)c.rotate(Math.sign(st.sx)*.19*(1-age/.3))
+ kid(0,0,facing,age<.8?0:1+Math.floor((time-st.delay)*4+id)%2,trafficPaint[id%6])
+ if(time-st.alert30<.85){const h=-28-Math.sin((time-st.alert30)*3.7)*3;tile(-3,h,7,11,'#ffdb82');box(0,h+1,1,5,ink);box(0,h+8,1,1,ink)}
+ c.restore();return true
+}
+function flash30(ox,oy){
+ if(!hit30)return
+ const t=(time-hit30.t)/.31
+ if(t>=1)return
+ c.save();c.translate(hit30.x+ox,hit30.y+oy);c.globalAlpha=1-t*t
+ const radius=3+(7+5*hit30.power)*t
+ for(let i=0;i<7;i++){
+  c.rotate(2*Math.PI/7)
+  const len=(i%2?3:5)*(1-t)
+  fine23(radius,-1,len+1,2,'#543d29')
+  fine23(radius,-.5,len,1,hit30.soft?'#fff7cd':'#ffd256')
+ }
+ c.restore()
+}
+
 function advance(dx,dy){
  let x=player.x,y=player.y
- if(allowed(x+dx,y+dy)){player.x+=dx;player.y+=dy;return true}
+ if(allowed(x+dx,y+dy)){if(blocked30(dx,dy))return false;player.x+=dx;player.y+=dy;return true}
  let best=0,bx=0,by=0
  function trial(u,v){
   let score=u*dx+v*dy
@@ -2316,6 +2448,7 @@ function advance(dx,dy){
   }else for(let f of nearby(x,y))if(['building','water','pool'].includes(f[0])&&x>=f.l-3&&x<=f.r+3&&y>=f.t-3&&y<=f.b+3)rim(f[1])
  }
  if(!best){trial(dx,0);trial(0,dy)}
+ if(best&&blocked30(bx,by))return false
  player.x+=bx;player.y+=by
  return best>0
 }
@@ -2353,6 +2486,7 @@ function update(dt){
   }else halt()
  }else if(walk||pace){walk=stride=pace=0;save()}
  steer29(dt,walk)
+ if(hit30&&time-hit30.t<.24)driver29.brake=true
  const ease=1-Math.exp(-dt*(ride?11:15))
  camX+=(player.x-camX)*ease;camY+=(player.y-camY)*ease
  if(!room&&pin&&dist(pin)<24)pin=null
@@ -2712,6 +2846,8 @@ let passing26=null,check26=0
 function ambient26(visible,night){
  if(!departures26.length)return
  if(passing26){
+  if(passing26.stop30>time)passing26.start+=Math.min(.1,time-(passing26.last30??time))
+  passing26.last30=time
   const {shape,k,start,id}=passing26
   const elapsed=time-start,dock=shape.offsets[k],approach=Math.min(4,dock/24)
   // Brake into this stop, wait for passengers, then ease back into traffic.
@@ -2721,7 +2857,8 @@ function ambient26(visible,night){
   const [x,y,a]=along(shape.lane,Math.min(shape.lane.total,d))
   if(elapsed<approach&&!visible(x,y))return
   if(d<shape.lane.total&&visible(x,y)){
-   vehicle(x,y,a,'bus',id,night,{brake:t<=0})
+   const braking=register30(x,y,a,'bus',0,passing26,true)
+   vehicle(x,y,a,'bus',id,night,{brake:t<=0||braking||passing26.stop30>time})
    if(dist([x,y])<85)sign(x,y-21,patterns26[id][0],'#14594b',42,8)
    return
   }
@@ -3047,6 +3184,7 @@ function trafficFlow(f,l,peak){
    fleet29(exit.g,exit.next,peak)
    if(exit.next.fleet.some(v=>v.dir===exit.travel&&v.d<r+sizes29[v.type]+8))limit=Math.min(limit,length-r-3)
   }
+  if(car.stop30>time)limit=Math.min(limit,d)
   const v=car.v
   car.v=Math.min(target,v+dt*(type==='bus'?12:23),Math.sqrt(Math.max(0,2*42*(limit-d))))
   car.brake=car.v<v-.02||limit-d<4
@@ -3073,6 +3211,7 @@ function pose29(f,l,car){
  const side=direction19(f)?(Number(roadMeta(f).lanes)>1?(id%2?1:-1)*roadWidth(f)*.22:0):roadWidth(f)*.22
  const [x,y,a]=along(l,distAlong,side,dir)
  const old=car.pose
+ if(old&&car.stop30>time){old.t=time;return old}
  if(!old||time-old.t>.25||Math.hypot(x-old.x,y-old.y)>26)return car.pose={x,y,a,t:time}
  const dt=Math.max(0,time-old.t),k=1-Math.exp(-dt*19)
  const diff=Math.atan2(Math.sin(a-old.a),Math.cos(a-old.a))
@@ -3386,6 +3525,7 @@ function keyboardHeight(){
 }
 window.visualViewport?.addEventListener('resize',keyboardHeight)
 function resetTouches(){
+ actors30.length=0;hit30=null
  halt();fingers.clear();releaseStick();drag=pinch=null;keys={}
 }
 function pair(){
@@ -3922,20 +4062,19 @@ function streetLife(W,H,ox,oy){
     if(car.d<0||car.d>len||count>=cap)continue
     const {x,y,a}=pose29(f,l,car)
     if(!visible(x,y)||localHigher19(local,f,x,y))continue
+    register30(x,y,a,car.type,roadLevel(f),car,true)
     vehicle(x,y,a,car.type,car.id,night,car);count++
    }
    if(!main&&len>80&&id%3===0&&!roadLevel(f)&&!Object.keys(roadMeta(f)).some(k=>k.startsWith('parking'))&&roadWidth(f)>=12){
     let [x,y,a]=along(l,len*.37,roadWidth(f)/2+6)
-    if(visible(x,y)&&outsideClear(x,y))vehicle(x,y,a,'car',id,0)
+    if(visible(x,y)&&outsideClear(x,y)){
+     register30(x,y,a,'car',0,l.park30??={})
+     vehicle(x,y,a,'car',id,0)
+    }
    }
   }
   if(walkers>=cap||(!main&&k!=='path'&&id%3===0))continue
-  let d=(time*13+id%len)%(len*2),dir=d>len?-1:1
-  let [x,y,a]=along(l,dir>0?d:2*len-d,main?15:k==='path'?0:9)
-  if(visible(x,y)&&outsideClear(x,y)&&!localHigher19(local,f,x,y)&&Math.hypot(x-player.x,y-player.y)>11){
-   c.save();c.translate(Math.round(x),Math.round(y));c.scale(.76,.76)
-   kid(0,0,Math.abs(Math.cos(a))>.7?(Math.cos(a)>0?3:1):(Math.sin(a)>0?0:2),1+(Math.floor(time*4+id)%2),trafficPaint[id%6]);c.restore();walkers++
-  }
+  if(walker30(f,l,main?15:k==='path'?0:9,visible,local))walkers++
  }
  for(let [x,y]of onScreen25(signals,W,H,ox,oy))if(visible(x,y)){
   box(x+6,y-15,2,16,ink);tile(x+4,y-21,6,11,'#1e3438')
@@ -4516,8 +4655,13 @@ function draw(t){
  }
  dirty=false
  if(!map)update(dt)
+ actors30.length=0
  const snap25=n=>Math.round(n*resolution23)/resolution23
  let W=logicalW,H=logicalH,s=map?z:1,ox=snap25(W/2-(map?cx:camX)*s),oy=snap25(H/2-(map?cy:camY)*s)
+ if(!map&&!room&&hit30&&time-hit30.t<.18){
+  const u=(time-hit30.t)/.18,k=hit30.power*2.8*Math.sin(u*8)*(1-u)
+  ox+=snap25(k*hit30.nx);oy+=snap25(k*hit30.ny)
+ }
  box(0,0,W,H,room?'#263344':map?'#182f40':'#88ab8f')
  if(map){
   for(let x=ox%48;x<W;x+=48)box(x,0,1,H,'#ffffff08')
@@ -4546,7 +4690,7 @@ function draw(t){
  if(ride&&!room)driveSprite(x,y)
  else kid(x,y,player.dir,footstep(),undefined,player.dir%2?0:facingX)
  c.restore();if(below){oval(x,y,4,4,ink);oval(x,y,3,3,"#ffdb76")}
- if(!room)atmosphere(W,H)
+ if(!room){atmosphere(W,H);flash30(ox,oy)}
  radar()
  let atStation=!room&&(metro15.length?metro15:stations).some(p=>dist(p)<80),atBus=!room&&!atStation&&nearbyStop26(),shop=room||(atStation||atBus?true:nearest()),area=room?null:areas.find(([p,,,,name])=>name&&inside(player.x,player.y,p))
  let title=room?room[2]:area?area[4]:areaName(player.x,player.y)

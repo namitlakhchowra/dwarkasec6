@@ -2,6 +2,12 @@
 
 [Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
+### Street contact
+
+With street activity enabled, walking or driving into a nearby vehicle or pedestrian stops your movement. A brief flash and camera nudge indicate contact. Back away or turn to continue. Drivers brake when approaching you. Walkers react and step aside where the ground is clear. Contact uses simplified, oriented shapes at street level and ignores actors on other mapped road levels. This applies to the player in free roam. Passenger trips and collisions between background actors are outside this simulation.
+
+Run `node scripts/contact30.cjs` with `@napi-rs/canvas` installed for the mobile-sized collision regression tests.
+
 ### Building details and traffic
 
 At street-level map zoom, tap a loaded footprint away from a label to see available mapped height, floor count and colour information. Some older illustrated areas and bespoke landmarks have their own artwork. Tall buildings retain mapped measurements but are compressed to at most 99 world units of vertical projection. The second mapped wall colour is used as trim. Named colours and material shades are approximations. Balcony spans, glazing, grille details, plants and rooftop equipment are illustrations. The source has no verified balcony layouts.

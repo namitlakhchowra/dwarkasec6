@@ -2,6 +2,14 @@
 
 [Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
+### Building details and traffic
+
+At street-level map zoom, tap a loaded footprint away from a label to see available mapped height, floor count and colour information. Some older illustrated areas and bespoke landmarks have their own artwork. Tall buildings retain mapped measurements but are compressed to at most 99 world units of vertical projection. The second mapped wall colour is used as trim. Named colours and material shades are approximations. Balcony spans, glazing, grille details, plants and rooftop equipment are illustrations. The source has no verified balcony layouts.
+
+The embedded supplement uses December 2026 OpenStreetMap NCT data (© OpenStreetMap contributors, ODbL 1.0). Rebuild from the project root using pyosmium with `python3 scripts/survey29.py nct.pbf`. It updates the inline lookup in index.html. The geometry key uses the first and last two projected vertices and point count. An audit found 2,189 matching road geometry keys with posted speed data. Traffic uses these as speed caps where available. Player controls keep accelerated exploration speeds.
+
+Ambient traffic can transfer across matching road endpoints on the same level while respecting mapped one-way directions. Signals, queues, steering and indicators are simulated. Short, disconnected or unsupported segments can still recycle vehicles. Turn restrictions, interior junctions and real traffic conditions are incomplete.
+
 ### Metro map and Delhi lighting
 
 Open Map → Metro to see mapped line colours, dashed underground sections and station dots. White rings mark stops associated with more than one service reference in the local network. Tap a station to see the lines serving it. The route data is a snapshot and can contain gaps. Street trains use matching track colours where available. Rebuild metro28.json with `python3 scripts/metro28.py nct.pbf` using pyosmium and the same OpenStreetMap NCT extract as delhi16 (© OpenStreetMap contributors, ODbL 1.0).

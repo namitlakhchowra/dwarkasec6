@@ -1,6 +1,21 @@
 # Delhi Explorer
 
-[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 24 major landmarks and neighbourhoods across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
+[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 28 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
+
+### Neighbourhood walks
+
+Open Map → Highlights and choose Go here. Search also includes individual colleges and IGI terminals.
+
+- Connaught Place uses the mapped Inner, Middle and Outer Circle roads with cream colonnades and double lamps.
+- Chandni Chowk adds shop awnings, balconies and wires along the smaller market lanes.
+- Lutyens’ Delhi uses low garden houses, hedges and planted avenues around Akbar Road.
+- Hauz Khas includes the lakeshore, the two madrasa wings, the tomb of Feroz Shah Tughlaq and village lanes.
+- North Campus uses the mapped grounds of Hindu, St Stephen’s, Miranda House, Ramjas, Kirori Mal and Hansraj to vary the architecture.
+- IGI Airport includes terminal buildings and four illustrated runway paths. Select IGI Airport · Runway view with street activity enabled to see an aircraft pass.
+- Nehru Place uses commercial façades and paving along pedestrian routes.
+
+Footprints, historic outlines and runway endpoints come from the existing OpenStreetMap NCT extract. District boundaries, architecture, foliage, storefronts and signs are interpretive. Aircraft are simulated. The explorer does not represent current flight information or real-world access permissions.
+
 
 Walk with WASD or the arrow keys. Hold Shift to run, B to open Travel, E to enter or leave selected shops, L for labels and M for the map. Zoom with the wheel or plus and minus. Search for a sector number, a metro station or a place, select a result and choose **Go here** to move to a nearby street. Search for **Enterable** to find illustrated shops. The last outdoor position is saved in the browser when storage is available.
 

@@ -1630,7 +1630,7 @@ function selectPoint(p){
  $('selection').textContent=p[2]+(p[4]==='bus'||/^Plot /.test(p[3])?' · '+p[3]:'');$('selection').hidden=false
 }
 function list(){
- let q=words($('search').value).replace(/^(\d{1,2})$/,'sector $1'),tokens=q.split(' ').filter(Boolean)
+ let q=words($('search').value).replace(/^(\d{1,2})$/,'sector $1').replace(/^dwarka sector (\d{1,2})$/,'sector $1'),tokens=q.split(' ').filter(Boolean)
  q=q.replace(/\b(?:vish(?:w|v)a?|vishwa)\s*bhart?i(?:skol|school)?\b/g,'vishwa bharati')
   .replace(/\bvish(?:w|v)a?\s*bharati(?:skol|school)?\b/g,'vishwa bharati')
   .replace(/\bvbps\b/g,'vishwa bharati').replace(/\b(?:skol|schol|skool)\b/g,'school')

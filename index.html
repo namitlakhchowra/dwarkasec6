@@ -185,6 +185,7 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
  <h2>Street settings</h2>
  <label>Light<select id="sky"><option value="day">Day</option><option value="cycle">Day &amp; night · 8 min</option><option value="dusk">Sunset</option><option value="night">Night</option></select></label>
  <label>Weather<select id="weather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog">Winter fog</option></select></label>
+ <label>Pixel detail<select id="detail23"><option value="auto">Auto · adaptive</option><option value="high">High · 2×</option><option value="light">Light · 1×</option></select></label>
  <label>Street activity<select id="activity"><option value="normal">Normal</option><option value="light">Light</option><option value="off">Off</option></select></label>
  <label>Street sounds<input type="checkbox" id="sounds"></label>
  <label>Minimap<input type="checkbox" id="miniOn" checked></label>
@@ -261,24 +262,53 @@ const cityLine=delhiManifest[0]
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),world=document.createElement('canvas')
 const stream=typeof location!=='undefined'&&/^https?:$/.test(location.protocol)&&(innerWidth<=720||window.matchMedia('(pointer:coarse)').matches)
 if(!stream){world.width=3800;world.height=3700}
+let resolution23=1,logicalW=0,logicalH=0
 const ink='#26334a'
 let c=world.getContext('2d'),seed=624,random=()=> (seed=seed*16807%2147483647)/2147483647
 const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function oval(x,y,w,h,f){for(let i=-h;i<=h;i++){let a=Math.round(w*Math.sqrt(1-i*i/h/h));box(x-a,y+i,a*2,1,f)}}
 function tile(x,y,w,h,f){box(x-1,y-1,w+2,h+2,ink);box(x,y,w,h,f)}
+function fine23(x,y,w,h,color){
+ c.fillStyle=color;c.fillRect(Math.round(2*x)/2,Math.round(2*y)/2,w,h)
+}
 function tree(x,y,k=1){
  c.save();c.translate(x,y);c.scale(k,k)
  oval(2,0,14,5,'#24544655');tile(-3,-11,6,12,'#87523c');box(-2,-9,2,9,'#da9753')
  for(let [a,b,r] of [[0,-16,15],[-7,-22,10],[7,-22,10],[0,-30,11]]){
  oval(a,b,r,r-2,'#23554a');oval(a,b-1,r-1,r-3,'#227458');oval(a-1,b-3,r-2,r-4,'#41a559');oval(a-2,b-5,r-4,r-6,'#78c950')
- for(let j=0;j<4;j++)box(a+random()*10-7,b-r+3+random()*4,3,2,'#bee768')}
+ for(let j=0;j<4;j++){
+  const u=a+random()*10-7,v=b-r+3+random()*4
+  box(u,v,3,2,'#b4df70')
+  if(resolution23===2){
+   fine23(u+.5,v-.5,1.5,1,'#daf49a');fine23(u+2,v+1.5,1,.5,'#6ca642')
+   fine23(u+3,v+5,2,1,'#398854');fine23(u+2,v+5.5,1,.5,'#297757')
+  }
+ }
+ }
+ if(resolution23===2){fine23(-1.5,-4,.5,4,'#ffe1a0');fine23(1,-6,1,6,'#613e34')}
  c.restore()
 }
 function auto(x,y){
  oval(x+1,y,18,4,'#22334a55');for(let a of [-10,9])tile(x+a-2,y-6,5,7,'#343547')
  tile(x-15,y-13,30,9,'#21865a');tile(x-13,y-21,24,11,'#254057');box(x-14,y-22,26,5,'#ffbc27');box(x-11,y-23,21,2,'#ffe580');box(x+5,y-17,5,6,'#93e3da');box(x-14,y-10,29,2,'#ffe452');box(x+12,y-8,3,3,'#fffccd')
 }
+const sprites23=new Map()
 function kid(x,y,dir,step,shirt='#ff763c',turn=0){
+ if(resolution23!==2||c!==ctx)return drawKid23(x,y,dir,step,shirt,turn)
+ const key=[dir,step,shirt,turn].join('|')
+ let sprite=sprites23.get(key)
+ if(!sprite){
+  sprite=document.createElement('canvas');sprite.width=52;sprite.height=60
+  const prev=c
+  try{
+   c=sprite.getContext('2d');c.scale(2,2);drawKid23(13,25,dir,step,shirt,turn)
+  }finally{c=prev}
+  if(sprites23.size>=160)sprites23.delete(sprites23.keys().next().value)
+  sprites23.set(key,sprite)
+ }
+ c.drawImage(sprite,Math.round(x)-13,Math.round(y)-25,26,30)
+}
+function drawKid23(x,y,dir,step,shirt,turn){
  c.save();c.translate(Math.round(x),Math.round(y));if(dir===1||turn<0)c.scale(-1,1)
  oval(0,0,9,3,'#24344955')
  const pal={k:'#25273c',o:shirt,h:'#533745',s:'#f4a460',l:'#ffcf8a',b:'#337398',w:'#fff6cf',t:'#28b7ae'}
@@ -300,6 +330,22 @@ function kid(x,y,dir,step,shirt='#ff763c',turn=0){
   box(ax,-9+shift,3,4,ink);box(ax,-8+shift,2,2,pal.s)
  }
  if(dir===2){tile(-4,-9,8,6,pal.t);box(-3,-6,6,1,pal.w)}
+ if(resolution23===2){
+  c.save();if(turn)c.translate(1,0)
+  fine23(-3,-19.5,2,.5,'#a46b54');fine23(-1,-20,2.5,.5,'#855245')
+  fine23(2,-19,1,.5,'#ae6d50')
+  fine23(-3.5,-16.5,4,.5,'#adfff0');fine23(1,-15.5,4,.5,'#147577')
+  if(dir!==2){
+   for(let a of dir%2?[1]:turn?[-3,3]:[-3,1]){
+    fine23(a+.5,-13,.5,.5,'#fff8da');fine23(a,-11.5,1.5,.5,'#5d3940')
+   }
+   if(!turn){fine23(-4,-11,1,.5,'#ea9160');fine23(3,-11,1,.5,'#ea9160')}
+   fine23(dir%2?2:-.5,-10.5,1.5,.5,'#bb6447')
+  }
+  c.restore()
+  if(dir===2){fine23(-3.5,-8.5,7,.5,'#8af4c8');fine23(2,-6.5,1,1,'#ffbe54')}
+  else{fine23(-2.5,-6,5,.5,'#7b372879');fine23(-1.5,-8,3,.5,'#faca81');fine23(-2,-4.5,1.5,.5,'#71b8d7')}
+ }
  c.restore()
 }
 // OpenStreetMap contributors, ODbL, 2026-12-16. Sector 6 relation 2824709.
@@ -968,7 +1014,7 @@ function maitBuilding(f){
   box(0,-h,w,h,brick)
   for(let j=0;j<h;j+=8){
    box(0,-j-1,w,1,'#e09c77')
-   for(let z=2;z<w-5;z+=10){box(z,-j-7,5,5,'#393a3a');box(z+1,-j-6,3,2,'#91b8b5')}
+   for(let z=2;z<w-5;z+=10){box(z,-j-7,5,5,'#393a3a');box(z+1,-j-6,3,2,'#91b8b5');if(resolution23===2){fine23(z+2.5,-j-6,.5,4,'#37494c');fine23(z,-j-2,5,.5,'#ffe6cb')}}
   }
   for(let z=0;z<w-3;z+=10){box(z,-h,3,h,'#aba99f');box(z,-h,1,h,stone)}
   if(hall||admin){box(w*.32,-h,w*.36,h,'#176255');box(w*.32,-h,1,h,'#78c5ad')}
@@ -1036,6 +1082,7 @@ function facade21(f,w,h){
    box(j+1,y-7,step-4,6,'#364651')
    box(j+2,y-6,step-6,3,'#7ca09e')
    if(arch){box(j+1,y-7,2,2,wall);box(j+step-5,y-7,2,2,wall);box(j+3,y-8,step-8,1,ink)}
+   if(resolution23===2){fine23(j+2,y-6,step-6,.5,'#cae4d9');fine23(j+step/2-1,y-6,.5,5,'#3d555a')}
    if(style==='pier'||style==='arch'||style==='porch'){
     box(j-1,y-8,3,8,trim);box(j-1,y-8,2,7,'#fffae9');box(j-1,y-8,4,1,'#fff')
    }
@@ -1262,6 +1309,7 @@ function building(feature,outer=false){
    box(0,yy-1,width,1,trim)
    for(let j=2;j+5<width;j+=med?7:8+(i+1)%4){
     box(j,yy-8,6,6,ink);box(j+1,yy-7,4,4,med?'#53afbf':'#69909a');box(j+1,yy-7,2,2,'#bce0d9')
+    if(resolution23===2){fine23(j+3,yy-7,.5,4,'#455a67');fine23(j+.5,yy-2.5,5,.5,'#fff0ca');fine23(j+1,yy-7,3.5,.5,'#fffade')}
     if(outer&&['office','commercial','retail'].includes(feature[6]?.type)){box(j,yy-8,7,7,'#456775');box(j+1,yy-7,6,5,'#86acb7');box(j+1,yy-7,6,1,'#b8dadd')}else if(!med&&!school&&!market&&m&&(m+i)%3){
      box(j-1,yy-4,8,1,trim);box(j-1,yy-3,8,2,finish?.coping||'#f6ebd5')
      if(finish?.awning&&(j+m)%3!==0)box(j-1,yy-9,8,2,finish.awning)
@@ -1600,12 +1648,24 @@ function streetObjects17(list){
  }
 }
 
+function tileScale23(){
+ const scale=map?z:1
+ const count=(1+Math.ceil(logicalW/(cell*scale)))*(1+Math.ceil(logicalH/(cell*scale)))
+ if(count>(touchUI()?10:18))return 1
+ if(map)return z>=1.8&&prefs.detail23!=='light'?2:1
+ return resolution23
+}
 function paintBlock(i,j){
  let id=j*1000+i
- if(cache.has(id)){let hit=cache.get(id);cache.delete(id);cache.set(id,hit);return hit}
- let page=document.createElement('canvas');page.width=page.height=cell
+ const scale=tileScale23()
+ if(cache.has(id)){
+  let hit=cache.get(id);cache.delete(id)
+  if(hit.width===cell*scale||map&&z>=1&&hit.width>cell*scale){cache.set(id,hit);return hit}
+  hit.width=0
+ }
+ let page=document.createElement('canvas');page.width=page.height=cell*scale
  c=page.getContext('2d');c.lineJoin=c.lineCap='round'
- c.translate(-i*cell,-j*cell);paint(cityLine,'#d0d6a2')
+ c.scale(scale,scale);c.translate(-i*cell,-j*cell);paint(cityLine,'#d0d6a2')
  let list=grid.get(id)||[]
  const extras=list.filter(f=>f.extra17)
  let urban=list.filter(f=>f[0]==='building').length
@@ -1680,7 +1740,14 @@ function paintBlock(i,j){
   stroke(f[1],2.5,'#5e554a');stroke(f[1],1.3,'#f1cb8b')
  }
  stroke(cityLine,3,'#425f59');c=ctx
- if(cache.size>=(touchUI()?18:28)){let first=cache.keys().next().value;cache.get(first).width=0;cache.delete(first)}
+ // A 1024-square RGBA page costs 4 MiB. Evict by pixel area, including mixed zoom levels.
+ const limit=touchUI()?40:72
+ let cost=scale*scale
+ for(let p of cache.values())cost+=(p.width/cell)**2
+ while(cache.size&&(cost>limit||cache.size>=(touchUI()?18:28))){
+  let first=cache.keys().next().value,p=cache.get(first)
+  cost-=(p.width/cell)**2;p.width=0;cache.delete(first)
+ }
  cache.set(id,page);return page
 }
 // The hosted phone view streams pre-rendered blocks. Standalone files retain the vector renderer.
@@ -1751,7 +1818,7 @@ function cityView(W,H,ox,oy,s){
  else{
   for(let j=Math.floor(-oy/s/cell);j<=(H-oy)/s/cell;j++)
    for(let i=Math.floor(-ox/s/cell);i<=(W-ox)/s/cell;i++)
-    c.drawImage(paintBlock(i,j),i*cell,j*cell)
+    c.drawImage(paintBlock(i,j),i*cell,j*cell,cell,cell)
  }
  c.restore()
 }
@@ -2135,8 +2202,13 @@ function resize(){
  let r=map?1:touchUI()?Math.max(1.25,Math.min(2.2,Math.min(innerWidth,innerHeight)/238))*view:Math.max(1,Math.min(4,innerWidth/400,innerHeight/240))*view
  if(room)r=Math.min(r,innerWidth/205,innerHeight/184)
  let w=Math.ceil(innerWidth/r),h=Math.ceil(innerHeight/r)
- if(canvas.width!==w)canvas.width=w
- if(canvas.height!==h)canvas.height=h
+ // Keep movement, tapping and zoom in world pixels. Scale the backing store separately.
+ logicalW=w;logicalH=h
+ const high=prefs.detail23==='high',area=w*h
+ resolution23=!map&&prefs.detail23!=='light'&&area<=(high?1600000:touchUI()?315000:800000)&&Math.max(w,h)<=2048?2:1
+ if(canvas.width!==w*resolution23)canvas.width=w*resolution23
+ if(canvas.height!==h*resolution23)canvas.height=h*resolution23
+ ctx.setTransform(resolution23,0,0,resolution23,0,0)
  ctx.imageSmoothingEnabled=false
  if(map)dirty=true
 }
@@ -2607,7 +2679,7 @@ canvas.onpointercancel=canvas.onlostpointercapture=lift
 canvas.onpointerup=e=>{
  if(!map&&drag&&fingers.has(e.pointerId)&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<8){
   const r=canvas.getBoundingClientRect()
-  tapped([camX+(e.clientX-r.left-r.width/2)*canvas.width/r.width,camY+(e.clientY-r.top-r.height/2)*canvas.height/r.height])
+  tapped([camX+(e.clientX-r.left-r.width/2)*logicalW/r.width,camY+(e.clientY-r.top-r.height/2)*logicalH/r.height])
   dirty=true
  }
  if(map&&drag&&fingers.has(e.pointerId)&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
@@ -2662,7 +2734,7 @@ function labels(W,H,ox,oy,s){
  box(left-1,top-1,w+2,h+2,ink);box(left,top,w,h,col);c.fillStyle=p===pin||road?ink:'#fff9df';c.fillText(n,left+w/2,top+size+2,w-6)
  }
 }
-const prefs={density:'auto',sky:'day',weather:'clear',activity:'normal',miniOn:true}
+const prefs={detail23:'auto',density:'auto',sky:'day',weather:'clear',activity:'normal',miniOn:true}
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('dwarka.scene.v1')||'{}'))}catch{}
 let audioBus=null,noiseGain=null,noiseFilter=null,nextBell=0
 function audioToggle(){
@@ -2700,10 +2772,10 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)audioBus?.suspend()
  else if($('sounds').checked)audioBus?.resume()
 })
-for(let id of ['sky','weather','activity','miniOn','density']){
+for(let id of ['sky','weather','activity','miniOn','density','detail23']){
  let field=$(id),prop=id==='miniOn'?'checked':'value'
  field[prop]=prefs[id]
- field.onchange=()=>{prefs[id]=field[prop];dirty=true;try{localStorage.setItem('dwarka.scene.v1',JSON.stringify(prefs))}catch{}}
+ field.onchange=()=>{prefs[id]=field[prop];if(id==='detail23')resize();dirty=true;try{localStorage.setItem('dwarka.scene.v1',JSON.stringify(prefs))}catch{}}
 }
 $('scene').onclick=()=>{resetTouches();$('settings').showModal()}
 const trafficPaint=['#e6ece7','#4b8aab','#cc5746','#eece81','#79869a','#e9e0cf']
@@ -3313,9 +3385,16 @@ function delhiView(W,H,ox,oy,s){
     c.restore();continue
    }
    if(!regionReady(i*512+256,j*512+256))continue
-   if(!cache.has(key)&&budget--<=0){dirty=true;continue}
+   const held=cache.get(key)
+   if((!held||held.width<cell*tileScale23())&&budget--<=0){
+    if(held)c.drawImage(held,i*512,j*512,512,512)
+    dirty=true;continue
+   }
    if(i>=0&&i<8&&j>=0&&j<8)ensureVectorWorld(i,j)
-   c.drawImage(paintBlock(i,j),i*512,j*512)
+   const page=paintBlock(i,j)
+   c.imageSmoothingEnabled=map&&page.width>512*s
+   c.drawImage(page,i*512,j*512,512,512)
+   c.imageSmoothingEnabled=false
   }
  }
  c.restore()
@@ -3411,7 +3490,7 @@ function draw(t){
  }
  dirty=false
  if(!map)update(dt)
- let W=canvas.width,H=canvas.height,s=map?z:1,ox=Math.round(W/2-(map?cx:camX)*s),oy=Math.round(H/2-(map?cy:camY)*s)
+ let W=logicalW,H=logicalH,s=map?z:1,ox=Math.round(W/2-(map?cx:camX)*s),oy=Math.round(H/2-(map?cy:camY)*s)
  box(0,0,W,H,room?'#263344':map?'#182f40':'#88ab8f')
  if(map){
   for(let x=ox%48;x<W;x+=48)box(x,0,1,H,'#ffffff08')

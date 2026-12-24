@@ -1,6 +1,6 @@
 # Delhi Explorer
 
-[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 28 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
+[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
 ### Neighbourhood walks
 
@@ -10,6 +10,7 @@ Open Map → Highlights and choose Go here. Search also includes individual coll
 - Chandni Chowk adds shop awnings, balconies and wires along the smaller market lanes.
 - Lutyens’ Delhi uses low garden houses, hedges and planted avenues around Akbar Road.
 - Hauz Khas includes the lakeshore, the two madrasa wings, the tomb of Feroz Shah Tughlaq and village lanes.
+- MAIT in Rohini Sector 22 uses the education perimeter (OpenStreetMap way 1123780371), campus buildings, three gates, sports fields and two fountains. Search MAIT to see the campus and 16 destinations including blocks 1–8 and 11, the circular library, auditorium and administration building. Façades, planting, signs and pedestrian paving are illustrations.
 - North Campus uses the mapped grounds of Hindu, St Stephen’s, Miranda House, Ramjas, Kirori Mal and Hansraj to vary the architecture.
 - IGI Airport includes terminal buildings and four illustrated runway paths. Select IGI Airport · Runway view with street activity enabled to see an aircraft pass.
 - Nehru Place uses commercial façades and paving along pedestrian routes.

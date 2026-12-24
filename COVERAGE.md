@@ -1,3 +1,14 @@
+# Delhi building revision 18
+
+The streamed building corrections apply after the original data and its courtyard references load. Base counts below are historical. The overview and baked central Dwarka artwork retain the previous geometry.
+
+- [Overlap review](build18/review.csv) records 6,948 likely duplicates suppressed in the detailed renderer, plus seven unresolved near-overlaps. The screen uses intersection over larger area of at least 88%, or a Microsoft candidate with at least 75% of its area covered. Two underground structures were separately suppressed after matching their OSM tags.
+- [Candidate comparison by region](build18/corroboration.csv) covers low-confidence Microsoft detections and Dwarka detections, including previously mapped candidates. 684,143 Google Open Buildings records from Overture Maps 2026-12-16.0 were used for comparison. 910 outlines passed an intersection-over-union threshold of 0.65 and checks against existing buildings, buffered infrastructure and water. The unmatched 273,975 candidates are unresolved. Lack of overlap is inconclusive because Overture integrates several sources and does not include every raw detection. The original central artwork is protected from automatic replacement.
+- The streamed renderer classifies DDA and cooperative housing using explicit society names and spatial containment, plus mapped building types for houses, apartments and commercial uses. Subtypes can be wrong. Roof placement follows the longest footprint edge. Balcony, terrace and arcade designs are illustrations. Heights use mapped metres or floor counts where present and visual estimates elsewhere, with a 99-pixel cap. No citywide photographic colour verification was available.
+- Connaught Place arcade reference: [Connaught place building.JPG](https://commons.wikimedia.org/wiki/File:Connaught_place_building.JPG), Wikimedia Commons, CC BY-SA 3.0. The photograph was used for visual reference only and is not distributed. Other colours are mapped tags or illustrative palettes.
+
+The derived corrections use the same ODbL 1.0 and CDLA data credits described below. Overture building sources include Google Open Buildings. For reproduction use scripts/audit18.py, scripts/verify18.py with the two Microsoft gzip paths, and scripts/underground18.py with the OSM PBF. verify18.py expects DuckDB extracts named /tmp/o18-*.parquet with geom as WKB and src as the first source dataset, from the [Overture building collection](https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json), partitions 00398, 00404, 00405, filtered to 76.83–77.36 E and 28.40–28.89 N. Rebuild the embedded buildKeys18 index after regeneration.
+
 # Delhi NCT coverage and building audit
 
 The December 2026 map pass retained the existing detailed Dwarka area and added OSM multipolygon geometry, mapped architecture/transport attributes, and independently inferred Microsoft footprints.

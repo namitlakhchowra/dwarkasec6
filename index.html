@@ -220,7 +220,7 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 </dialog>
 
 <dialog id="credits"><button id="dismissCredits">Close</button><h2>Delhi map data</h2>
-<p>Delhi NCT uses OpenStreetMap data from the December 2026 national capital territory extract and the Delhi Buses static feed. Rail corridors, public street furniture, land use and courtyard outlines use the same OpenStreetMap extract. Mapped facade attributes, road widths and grade distinctions are used where available. Microsoft satellite-derived footprints supplement OSM, with overlaps and likely road/water conflicts screened. Landmark exteriors are bespoke illustrations. Building appearances and access are not surveyed. <a href='delhi16/neighbourhood-audit.csv' target='_blank' rel='noopener'>Neighbourhood coverage audit (CSV)</a>.</p><p>Bus stop and route data from Delhi Open Transit Data, Delhi Buses static GTFS v32. These are scheduled routes. Traffic and metro travel are simulations. Plot and block records come from OpenStreetMap where available.</p>
+<p>Delhi NCT uses OpenStreetMap data from the December 2026 national capital territory extract and the Delhi Buses static feed. Building checks use Google Open Buildings via Overture Maps 2026-12-16.0 and Microsoft footprints. Colours and balconies are illustrative unless documented. Rail corridors, public street furniture, land use and courtyard outlines use the same OpenStreetMap extract. Mapped facade attributes, road widths and grade distinctions are used where available. Microsoft satellite-derived footprints supplement OSM, with overlaps and likely road/water conflicts screened. Landmark exteriors are bespoke illustrations. Building appearances and access are not surveyed. <a href='delhi16/neighbourhood-audit.csv' target='_blank' rel='noopener'>Neighbourhood coverage audit (CSV)</a>.</p><p>Bus stop and route data from Delhi Open Transit Data, Delhi Buses static GTFS v32. These are scheduled routes. Traffic and metro travel are simulations. Plot and block records come from OpenStreetMap where available.</p>
 <p>Streets and base map © OpenStreetMap contributors, ODbL. Derived from the December 2026 BBBike New Delhi extract.</p>
 <p>Additional footprints from Overture Maps Buildings 2026-12-16.0 including Google Open Buildings, Microsoft ML Buildings and OpenStreetMap contributors under ODbL 1.0. Inferred footprints and school grounds are approximate. The directory marks illustrative buildings at Main gate Kiosk, Bikaner, YWCA Of Delhi, Aap ka Bazar, Ring Midways Public School, SAM International School, Orchid Valley Apartments, Kohinoor Apartments, Tile Villa. Additional building outlines from Microsoft Global ML Building Footprints, filtered to exclude overlaps and low confidence detections. Building heights and colours are illustrations.</p>
 <p>Additional locations from Overture Maps Places, 2026-12-16. Names, categories and points were filtered, simplified and combined with the local directory. Some locations may be approximate or outdated. Court markings, street trees, the park lake and garden paths are illustrative.</p>
@@ -562,9 +562,90 @@ const ddaPalette=[
 ]
 function mappedColor(v){
  if(!v)return null
- let value=String(v).trim().toLowerCase()
- return buildingPaint[value]||({cream:'#ece0c4',ivory:'#f4f0db',pink:'#d8a9a3',green:'#88a48c',silver:'#b8c3c4',tan:'#cbb28e',terracotta:'#ba7556',maroon:'#83524b'})[value]||(/^#[0-9a-f]{3}([0-9a-f]{3})?$/.test(value)?value:null)
+ let value=String(v).split(';')[0].trim().toLowerCase()
+ return buildingPaint[value]||({cyan:'#83cbd1',limestone:'#d8cfba',cream:'#ece0c4',ivory:'#f4f0db',pink:'#d8a9a3',green:'#88a48c',silver:'#b8c3c4',tan:'#cbb28e',terracotta:'#ba7556',maroon:'#83524b'})[value]||(/^#[0-9a-f]{3}([0-9a-f]{3})?$/.test(value)?value:null)
 }
+// The orientation comes from the longest surveyed edge. It is never randomized.
+function design18(f){
+ const m=f[6]||{},name=f[4]||'',d=Math.hypot(f.x-39702,f.y+9077)
+ let kind=f.kind18||'other'
+ if(/^(commercial|retail|office|industrial|warehouse)$/.test(m.type))kind='commercial'
+ else if(/^(house|detached|semidetached_house|terrace|bungalow)$/.test(m.type))kind='house'
+ else if(/\bCGHS\b|co.?operative housing/i.test(name))kind='cghs'
+ else if(/\bDDA\b/i.test(name))kind='dda'
+ else if(kind==='other'&&m.type==='apartments')kind='apartments'
+ if(d>270&&d<730&&!m.mon&&(!name||/^[A-P][ -]Block$/i.test(name))&&f.r-f.l>65&&f.b-f.t>65)kind='arcade'
+ f.kind18=kind
+ const variants={
+  arcade:['#f0eee4','#b7ac96','#d0ccc0',1],
+  cghs:['#ead9bc','#975849','#c5b8a6',3],
+  dda:['#e0c29e','#984e39','#c2ae94',2],
+  house:['#efddc4','#877362','#c8bca7',0],
+  commercial:['#d5d2c7','#4f6671','#aeaead',1]
+ }
+ let v=variants[kind]
+ if(v){
+  f.style={...f.style,wall:v[0],accent:v[1],roof:v[2],coping:'#faf1dc'}
+  f.profile=v[3]
+ }
+}
+function rise18(f,levels){
+ return !f.central&&f[6]?.h>0&&!f[5]?Math.max(5,Math.min(99,Math.round(f[6].h*2.5))):levels*9
+}
+function floors18(f){
+ const m=f[6]||{},n=f[3]||Math.round((m.h||0)/3.1)
+ if(n>0)return Math.max(1,Math.min(11,n))
+ if(f.kind18==='arcade')return 2
+ if(f.kind18==='house')return 1+f.id%3
+ if(f.kind18==='dda')return 3+f.id%2
+ if(f.kind18==='cghs')return 5+f.id%4
+ if(f.kind18==='apartments')return 4+f.id%3
+ if(f.kind18==='commercial')return mType18(m)?1:3+f.id%3
+ return f.r-f.l<19||f.b-f.t<18?1:f.r-f.l<40?2:oldDelhi(f.x,f.y)?3:3+f.id%4
+}
+function mType18(m){return m.type==='industrial'||m.type==='warehouse'}
+function frontage18(f,width,h,trim){
+ let k=f.kind18
+ if(width<13)return
+ if(k==='arcade'){
+  box(0,-10,width,10,'#595952')
+  for(let x=1;x<width-3;x+=11){
+   box(x,-10,3,10,'#fffdf1');box(x-1,-10,5,2,'#dad8cb');box(x-1,-2,5,2,'#e2dfce')
+   if(x+9<width&&h>12){box(x+4,-16,5,5,'#4b5354');box(x+6,-16,1,5,'#e6e3d5');box(x+4,-14,5,1,'#e6e3d5')}
+  }
+  box(0,-11,width,2,'#fffdf1');box(0,-h,width,2,'#f8f5e7')
+ }else if(k==='dda'||k==='cghs'||k==='apartments'){
+  const step=k==='dda'?19:24
+  for(let x=3;x<width-10;x+=step)for(let y=9;y<h;y+=9){
+   let w=Math.min(step-6,width-x-1)
+   box(x,-y-3,w,3,'#665548');box(x,-y-3,w,1,'#f8ead1')
+   for(let a=1;a<w;a+=3)box(x+a,-y-2,1,2,k==='cghs'?'#b2cbc6':'#d4b99c')
+   box(x-1,-y,w+2,1,trim)
+  }
+ }else if(k==='house'){
+  box(0,-h,width,2,'#fff0cf');box(1,-10,10,2,trim)
+  if(width>24){box(2,-7,9,7,'#685c51');for(let j=3;j<11;j+=2)box(j,-7,1,7,'#b19a7b')}
+ }
+}
+function terrace18(f,x,y,w,h){
+ const p=f[1]
+ let angle=0,longest=0
+ for(let i=1;i<p.length;i++){
+  let dx=p[i][0]-p[i-1][0],dy=p[i][1]-p[i-1][1],len=dx*dx+dy*dy
+  if(len>longest){longest=len;angle=Math.atan2(dy,dx)}
+ }
+ c.save();c.translate(x,y);c.rotate(angle)
+ const d=Math.hypot(w,h)/2
+ for(let j=-d;j<d;j+=12)box(-d,j,2*d,1,'#736c6026')
+ if(f.kind18==='commercial'){
+  for(let a=-18;a<19;a+=12){tile(a,-5,9,10,'#d8d9cd');oval(a+4,0,3,3,'#64717a')}
+ }else if(f.kind18!=='arcade'&&!mType18(f[6]||{})){
+  if(w>35&&h>28){tile(-17,-10,11,12,'#b29e86');box(-16,-10,10,2,'#f1e3cc')}
+  roofKit(5,1,w,h)
+ }
+ c.restore()
+}
+
 function facade16(f){
  const m=f[6]||{},s=f.style||colors[f.id%colors.length]
  let materials={brick:'#b37760',sandstone:'#d3a87b',redstone:'#bb7256',stone:'#c1b4a4',concrete:'#c2bfaf',glass:'#82b2bf',plaster:'#e3d6b9',marble:'#ede8dc'}
@@ -730,7 +811,7 @@ function building(feature,outer=false){
  const finish=vb?{wall:'#ead2aa',accent:'#8d4c39',roof:'#c6b9a2',coping:'#f9edcf'}:outer?(feature[6]||!(med||school)?facade16(feature):null):palettes[i]
  let trim=finish?finish.accent:med?'#116b8b':school?'#963f30':trims[(i+8)%8]
  let wall=finish?finish.wall:med?'#ecf5f0':school?'#ce7951':['#f0dfbd','#e5c49e','#d9cfbd','#f0d2be','#e0d6bf','#eddfc9'][Math.floor((i+1)/8)%6]
- let levels=small?1:vb?4:!outer&&usage==='supplement'?2:outer?Math.min(11,floors||(feature[6]?.source==='ms'&&small?1:r-l<40?2:oldDelhi(x,y)?3:3+i%4)):market?2:med?6:school?3:3+(i+1)%4,h=levels*9
+ let levels=outer?floors18(feature):small?1:vb?4:usage==='supplement'?2:market?2:med?6:school?3:3+(i+1)%4,h=levels*9
  const record=facadeData[p[0].join(',')]
  if(record){
   if(record[0])levels=Math.min(11,record[0])
@@ -738,8 +819,10 @@ function building(feature,outer=false){
   h=levels*9
  }
  if(outer&&feature[5]){levels=Math.min(levels,feature[5]);h=levels*9}
- if(outer&&small&&(feature[6]?.source==='ms'||!feature[6]?.c&&!feature[6]?.shape)){
+ if(outer)h=rise18(feature,levels)
+ if(outer&&small&&levels===1&&!feature[6]?.c&&!feature[6]?.shape){
   c.save();c.translate(1,2);paint(p,'#27374730');c.restore()
+  for(let z=1;z<p.length;z++){let [a,b]=p[z-1],[u,v]=p[z];if(u!==a)paint([[a,b],[u,v],[u,v-h],[a,b-h]],wall)}
   c.save();c.translate(0,-h);stroke(p,2,trim);paint(p,finish?.roof||'#bbb2a2');stroke(p,1,finish?.coping||'#f6e7cf');c.restore();return
  }
  c.save();c.translate(2,2);paint(p,'#20334438');c.restore()
@@ -751,6 +834,7 @@ function building(feature,outer=false){
   if(e===a||!inside((a+e)/2,(d+f)/2-0.1,p))continue
   let width=Math.abs(a-e),slope=(f-d)/(e-a)
   c.save();c.transform(1,slope,0,1,Math.min(a,e),a<e?d:f)
+  const drawnHeight=h; c.scale(1,h/(9*levels));h=9*levels
   box(0,-h,width,h,wall)
   if(finish&&width>18){
    box(0,-h,2,h,trim);box(width-2,-h,2,h,trim)
@@ -783,18 +867,19 @@ function building(feature,outer=false){
    box(1,-10,width-2,9,'#405464')
    for(let u=1;u<width-3;u+=4)box(u,-12,4,4,u%8===1?'#f6e5c0':trim)
   }
-  if(width>15){box(width/2-4,-9,8,9,ink);box(width/2-3,-8,5,8,'#576375');box(width/2-6,-10,12,2,trim)}
-  c.restore()
+  if(outer)frontage18(feature,width,h,trim)
+  if(width>15&&feature.kind18!=='arcade'){box(width/2-4,-9,8,9,ink);box(width/2-3,-8,5,8,'#576375');box(width/2-6,-10,12,2,trim)}
+  h=drawnHeight;c.restore()
  }
  c.save();c.translate(0,-h)
  paint(p,finish?.roof||'#c7bfb1');stroke(p,3,trim);stroke(p,1,finish?.coping||'#fff2d6')
  c.save();outline(p);c.clip()
- for(let j=t+5;j<b;j+=9)box(l,j,r-l,1,'#93897f40')
+ if(!outer)for(let j=t+5;j<b;j+=9)box(l,j,r-l,1,'#93897f40')
  if(outer&&/gabled|hipped|pyramidal|skillion/.test(feature[6]?.shape||'')){
   paint([[l,t],[r,t],[x,y],[l,b]],'#a3907970');stroke([[l,y],[r,y]],1.5,'#f3debd')
  }
  if(!small&&!(outer&&feature[6]?.type==='industrial')){
-  roofKit(x,y,r-l,b-t)
+  if(outer)terrace18(feature,x,y,r-l,b-t);else roofKit(x,y,r-l,b-t)
  }
  c.restore();c.restore()
  if(market){
@@ -871,6 +956,10 @@ function cityIndex(){
    f.style=colors[(owner||f).id%colors.length]
    if(owner?.[2]==='Rashi Apartments')f.style={wall:'#eadaba',accent:'#90795c',board:'#265748',coping:'#fff3db',roof:'#c4b29c',awning:'#278362'}
    f.profile=(owner||f).id%4
+   const society=owner?.[2]||''
+   if(/\bDDA\b/i.test(society))f.kind18='dda'
+   if(/CGHS|co.?operative/i.test(society))f.kind18='cghs'
+   if(society!=='Rashi Apartments')design18(f)
   }
   if(f[0]==='housing'&&f[2]){
    let best=Infinity
@@ -2318,7 +2407,7 @@ function projectBlock(f){
  let {l,t,r,b,x,y}=f,i=central?areas.findIndex(([q,,,k])=>['residential','retail','hospital','school'].includes(k)&&inside(x,y,q)):100+f.id%20
  let market=i===13&&usage!=='supplement',med=i===73||usage==='hospital',school=i===0||usage==='school'
  let n=r-l<19||b-t<18?1:central?usage==='supplement'?floors==='school'?4:2:market?2:med?6:school?3:3+(i+1)%4:Math.min(11,floors||(r-l<40?2:oldDelhi(x,y)?3:3+i%4))
- let levels=Math.min(central?11:f[5]||11,facadeData[p[0].join(',')]?.[0]||n)
+ let levels=Math.min(central?11:f[5]||11,facadeData[p[0].join(',')]?.[0]||(central?n:floors18(f)))
  if(!central&&f[6]?.type==='wall')return f.projection={p,levels:3,windows:[]}
  if(!central&&f[6]?.mon)return f.projection={p,levels:({india:9,lotus:6,akshar:8,lahori:5})[f[6].mon]||5,windows:[]}
  let windows=[]
@@ -2330,7 +2419,7 @@ function projectBlock(f){
   if(Math.abs(slope)>1.8)continue
   for(let j=2;j+5<w;j+=med?7:8+(i+1)%4)for(let m=0;m<levels;m++){
    if(!m&&Math.abs(j+3-w/2)<7||((f.id+31*j+17*m)%11)>4)continue
-   windows.push([Math.min(a,e)+j+1,(a<e?d:h)+(j+1)*slope-7-9*m,slope,(j+m)%3])
+   windows.push([Math.min(a,e)+j+1,(a<e?d:h)+(j+1)*slope-(7+9*m)*rise18(f,levels)/(9*levels),slope,(j+m)%3])
   }
  }
  return f.projection={p,levels,windows}
@@ -2385,7 +2474,7 @@ function cityWeather(local,W,H,ox,oy,night,sunset){
   if(night>.1)litBlocks.push(b)
   if(night>=1)continue
   if(f.r-f.l<12&&f.b-f.t<12)continue
-  let u=Math.round(sx*b.levels*9),v=Math.round(sy*b.levels*9)
+  let u=Math.round(sx*rise18(f,b.levels)),v=Math.round(sy*rise18(f,b.levels))
   for(let j=1;j<b.p.length;j++){
    let [x,y]=b.p[j-1],[a,d]=b.p[j],dx=a-x,dy=d-y,len=Math.hypot(dx,dy)
    if(len<3||inside((x+a)/2+u*.035,(y+d)/2+v*.035,b.p))continue
@@ -2673,7 +2762,7 @@ function cutaway(ox,oy){
  for(let f of candidates){
   if(!local&&f[0]!=='building'||x<f.l||x>f.r||y<f.t-99||y>f.b)continue
   let {p,levels}=projectBlock(f)
-  if(occludes(f.l,f.t,f.r,f.b,p,levels*9)){hidden=true;break}
+  if(occludes(f.l,f.t,f.r,f.b,p,rise18(f,levels))){hidden=true;break}
  }
  if(!hidden)return
  shade.save();shade.fillStyle='#b1c499';shade.fillRect(0,0,84,84);shade.translate(42-x,49-y)
@@ -2690,8 +2779,9 @@ function cutaway(ox,oy){
 
 // Delhi geometry is streamed in 4096-unit regions, retaining the original Dwarka tiles.
 const delhiOnline=typeof location!=='undefined'&&/^https?:$/.test(location.protocol)
+const buildKeys18=new Set(["-10_0", "-10_5", "-1_-1", "-1_-10", "-1_-11", "-1_-14", "-1_-15", "-1_-2", "-1_-3", "-1_-4", "-1_-5", "-1_-6", "-1_-7", "-1_-8", "-1_-9", "-1_3", "-1_4", "-2_-1", "-2_-10", "-2_-12", "-2_-14", "-2_-2", "-2_-3", "-2_-4", "-2_-5", "-2_-6", "-2_-7", "-2_-8", "-2_-9", "-2_1", "-2_2", "-2_4", "-3_-1", "-3_-10", "-3_-11", "-3_-12", "-3_-16", "-3_-2", "-3_-3", "-3_-4", "-3_-5", "-3_-6", "-3_-7", "-3_-8", "-3_-9", "-3_0", "-3_1", "-3_2", "-4_-1", "-4_-10", "-4_-11", "-4_-2", "-4_-3", "-4_-5", "-4_-6", "-4_-7", "-4_-8", "-4_-9", "-4_0", "-4_1", "-4_2", "-5_-1", "-5_-2", "-5_-3", "-5_-7", "-5_0", "-6_-1", "-6_-12", "-6_-8", "-6_3", "-7_-3", "-7_-4", "-7_4", "-8_-5", "-9_0", "-9_1", "0_-1", "0_-11", "0_-12", "0_-13", "0_-14", "0_-15", "0_-18", "0_-2", "0_-3", "0_-4", "0_-5", "0_-6", "0_-7", "0_-8", "0_-9", "0_0", "0_2", "0_3", "0_4", "0_5", "10_-1", "10_-2", "10_-3", "10_-4", "10_-5", "10_-6", "10_-7", "10_-8", "10_-9", "10_0", "10_1", "10_11", "10_2", "10_3", "10_4", "10_5", "10_6", "10_7", "11_-11", "11_-2", "11_-3", "11_-4", "11_-5", "11_-6", "11_-8", "11_-9", "11_0", "11_1", "11_2", "11_3", "11_4", "11_5", "11_6", "11_7", "12_-3", "12_-4", "12_-5", "12_-6", "12_-7", "12_-8", "12_-9", "12_1", "12_2", "12_3", "12_4", "12_5", "12_6", "13_-1", "13_-2", "13_-3", "13_-4", "13_-5", "13_-6", "13_-7", "13_-8", "13_-9", "13_1", "13_2", "13_3", "13_4", "13_5", "13_6", "14_-1", "14_-2", "14_-3", "14_-4", "14_-5", "14_-6", "14_-7", "14_0", "14_2", "14_3", "14_4", "14_5", "14_6", "14_7", "15_-1", "15_-2", "15_-3", "15_-4", "15_-5", "15_-6", "15_-7", "15_-8", "15_0", "15_4", "15_6", "15_7", "16_-1", "16_-2", "16_-3", "16_6", "1_-1", "1_-10", "1_-11", "1_-14", "1_-15", "1_-16", "1_-17", "1_-18", "1_-2", "1_-3", "1_-4", "1_-5", "1_-6", "1_-7", "1_-8", "1_-9", "1_0", "1_1", "1_2", "1_4", "1_5", "2_-1", "2_-10", "2_-11", "2_-12", "2_-14", "2_-16", "2_-17", "2_-2", "2_-3", "2_-4", "2_-5", "2_-6", "2_-7", "2_-8", "2_-9", "2_0", "2_1", "2_4", "2_5", "3_-1", "3_-10", "3_-11", "3_-12", "3_-13", "3_-2", "3_-3", "3_-4", "3_-5", "3_-6", "3_-7", "3_-8", "3_-9", "3_0", "3_1", "3_3", "3_4", "3_5", "3_7", "3_8", "4_-1", "4_-10", "4_-11", "4_-13", "4_-15", "4_-2", "4_-3", "4_-4", "4_-5", "4_-6", "4_-7", "4_-8", "4_-9", "4_0", "4_1", "4_10", "4_3", "4_4", "4_5", "4_6", "4_7", "4_8", "4_9", "5_-10", "5_-11", "5_-12", "5_-14", "5_-15", "5_-16", "5_-2", "5_-3", "5_-4", "5_-5", "5_-6", "5_-7", "5_-8", "5_-9", "5_1", "5_10", "5_2", "5_3", "5_4", "5_5", "5_6", "5_7", "5_8", "5_9", "6_-10", "6_-11", "6_-13", "6_-14", "6_-2", "6_-3", "6_-4", "6_-5", "6_-6", "6_-7", "6_-8", "6_-9", "6_0", "6_1", "6_2", "6_3", "6_4", "6_5", "6_6", "6_7", "6_8", "6_9", "7_-1", "7_-11", "7_-12", "7_-14", "7_-4", "7_-5", "7_-6", "7_-7", "7_-8", "7_-9", "7_0", "7_1", "7_10", "7_11", "7_2", "7_3", "7_4", "7_5", "7_6", "7_7", "7_8", "7_9", "8_-1", "8_-10", "8_-11", "8_-12", "8_-4", "8_-5", "8_-6", "8_-7", "8_-8", "8_-9", "8_0", "8_1", "8_10", "8_11", "8_2", "8_3", "8_4", "8_5", "8_6", "8_7", "8_8", "8_9", "9_-1", "9_-10", "9_-3", "9_-4", "9_-5", "9_-6", "9_-7", "9_-8", "9_-9", "9_0", "9_1", "9_10", "9_2", "9_3", "9_4", "9_5", "9_6", "9_8"])
 const detailKeys17=new Set(["6_0","7_0","11_3","12_2","12_3","-1_-1","-1_0","3_-6","-5_-1","11_2","8_3","8_4","9_4","5_4","4_-11","3_-10","3_-9","4_-10","2_-10","2_-9","13_-2","8_-1","8_-2","13_-1","11_0","9_-3","11_-3","11_-2","2_-8","10_2","7_4","9_1","9_2","4_8","8_2","10_1","12_-2","10_3","10_-2","14_-3","6_2","6_1","10_4","8_-4","7_5","9_3","10_-4","9_0","4_3","12_0","8_5","9_5","8_6","9_-7","5_-7","11_5","9_-6","6_-4","15_-1","5_1","5_2","13_-7","14_-7","4_0","8_0","7_3","10_5","13_-6","14_-6","9_-2","14_-1","11_4","6_5","9_-4","10_-3","12_4","14_7","7_1","4_-18","8_-8","9_-8","8_-6","-2_-1","15_-2","10_-1","14_-2","14_-4","4_-2","3_-2","9_-1","11_-4","6_-9","7_-9","7_-10","6_-10","8_-7","6_-8","7_-8","-2_-2","6_-11","5_-10","5_-11","10_-5","14_3","7_-11","10_-6","0_0","10_0","11_1","13_-3","12_-3","4_-6","5_-6","5_-5","7_-4","15_-6","15_-4","4_-7","2_-5","13_-5","3_0","8_-3","4_-1","12_1","4_-5","9_-5","5_0","3_7","3_-1","5_3","15_-3","14_-5","15_-5","8_1","-3_-1","-3_0","-2_0","3_-8","8_-5","7_-2","-3_-2","-1_2","16_-1","4_-8","7_2","4_-9","5_-9","1_0","3_3","5_-1","0_1","-2_-10","4_-4","4_1","6_-6","3_1","1_2","13_3","13_4","2_2","3_2","3_-7","0_-9","14_0","11_-1","6_-5","7_-6","6_3","6_4","1_-2","0_-2","8_7","9_7","5_-8","2_-6","13_5","14_5","11_-8","4_2","9_-9","1_-3","4_7","5_7","6_6","6_7","1_1","2_1","3_8","-4_0","-1_1","0_-1","-3_3","-2_3","0_-14","0_-13","1_-14","1_-13","16_0","15_0","16_-5","16_-4","16_-3","16_-2","12_-1","11_-5","5_-4","7_-5","12_-5","1_-6","1_-5","3_-5","6_-7","7_-7","3_-3","4_-3","5_-3","5_-2","6_-3","2_-1","2_0","3_-13","3_-12","3_-11","4_-13","4_-12","5_-13","5_-12","1_-9","12_-4","11_-6","13_2","13_6","14_6","15_3","-4_-2","-4_-1","12_6","12_7","13_7","11_6","12_5","-1_-2","2_-17","3_-17","7_12","8_12","7_6","7_13","8_13","9_11","9_12","8_11","14_2","14_4","2_-20","2_-19","3_-20","3_-19","-3_-6","-3_-5","-2_-6","-2_-5","-7_-7","-7_-6","-6_-7","-6_-6","-5_-7","-5_-6","-4_-7","-4_-6","-3_-7","-2_-7","-1_-7","-1_-6","0_-7","0_-6","1_-7","0_2","16_-6","2_-7","1_3","15_5","15_6","0_3","3_4","2_3","0_4","1_4","2_4","14_8","14_9","15_4","16_4","16_5","16_6","3_-16","2_-16","3_-15","4_-16","4_-15","4_4","5_5","-2_1","-2_2","-2_4","-2_5","-1_3","-1_4","-1_5","0_5","1_-1","1_5","2_5","3_5","-6_-1","-6_0","-6_1","-6_2","-6_3","-6_4","-6_5","-6_6","-6_7","-6_8","-6_9","-5_0","-5_1","-5_2","-5_3","-5_4","-5_5","-5_6","-5_7","-5_8","-5_9","-4_1","-4_2","-4_3","-4_4","-4_5","-4_6","-4_7","-4_8","-4_9","-3_1","-3_2","-3_4","-3_5","-3_6","-3_7","-3_8","-3_9","-2_6","-2_7","-2_8","-2_9","-1_6","-1_7","-1_8","-1_9","0_6","0_7","0_8","0_9","1_6","1_7","1_8","1_9","2_6","2_7","2_8","2_9","3_6","3_9","-8_-2","-8_-1","-7_-2","-7_-1","-5_-2","-8_1","-8_2","-7_1","-7_2","5_-14","3_-14","4_-14","7_-3","-6_-2","2_-2","-8_4","-7_4","7_-1","0_-3","1_-4","-7_-5","-6_-5","9_6","3_-18","4_-17","8_-14","8_-13","8_-12","8_-11","8_-10","8_-9","9_-14","9_-13","9_-12","9_-11","9_-10","10_-14","10_-13","10_-12","10_-11","10_-10","10_-9","2_-3","3_-4","-1_-5","-1_-4","2_-4","14_-8","7_7","17_-1","17_-2","10_6","10_-8","10_-7","9_8","-4_-3","2_-15","1_-18","-2_-14","5_10","2_-12","2_-14","2_-13","1_-17","0_-21","0_-20","0_-19","0_-18","0_-17","0_-16","0_-15","1_-21","1_-20","1_-19","1_-16","1_-15","2_-21","2_-18","15_-8","16_-8","13_-9","13_-8","2_-11","-1_-8","6_-1","10_11","11_11","6_-2","0_-5","14_1","13_0","13_1","4_6","0_-8","15_-7","16_-7","5_6","15_7","-1_-11","0_-11","12_-6","1_-11","1_-10","0_-10","-12_6","-11_6","11_-7","13_-4","-1_-14","5_-15","11_-14","11_-13","11_-12","11_7","4_-19","5_-19","5_-18","7_-12","-9_4","8_10","5_9","6_9","6_10","7_9","8_9","9_9","9_10","11_8","12_8","-1_-10","11_10","10_9","10_10","11_9","16_7","10_8","10_7","-6_-9","-7_-3","-13_0","-13_1","-9_-2","-9_-3","-8_-3","-13_2","-14_1","-13_3","-12_3","-12_2","-12_1","-11_1","-11_2","-4_-15","-3_-15","-4_-14","-3_-14","-2_-15","-3_-16","-2_-16","-1_-16","-1_-15","-4_-16","9_-16","9_-15","10_-16","10_-15","8_-16","8_-15","-10_4","-10_5","-10_6","-9_5","-9_6","-8_5","-8_6","-7_0","-8_0","-11_3","-10_1","-10_2","-1_-18","-7_-14","-6_-14","-7_-13","-6_-13","-6_-8","-5_-8","-5_-9","-7_5","-7_6","-9_3","-8_3","0_-12","-4_-8","4_10","-12_4","-11_4","-8_-4","-11_5","-4_-4","-4_-5","8_-17","9_-17","10_-17","6_8","5_8","-3_-4","-3_-3","-2_-3","-1_-3","0_-4","4_5","6_13","-1_-12","-6_-3","-1_-13"])
-const failed15=new Map(),chunks15=new Map(),known15=new Set([...delhiManifest[2],...detailKeys17]),baseGrid15=new Map(),regionSize=4096
+const failed15=new Map(),chunks15=new Map(),known15=new Set([...delhiManifest[2],...detailKeys17,...buildKeys18]),baseGrid15=new Map(),regionSize=4096
 let delhiPreview=null,delhiLoaded=false,locality15=[],railGraph=[],railLines=[],railPath=[],metro15=[],citySignals=[]
 function regionKey(x,y){return Math.floor(x/regionSize)+'_'+Math.floor(y/regionSize)}
 function oldTile(i,j){
@@ -2751,6 +2841,7 @@ function decodeRegion(name,rows){
    if(outsideClear(x,y)&&nearby(x,y).some(v=>roadSizes[v[0]]&&overLine(x,y,v,26))){f.entry=[x,y,(d-a)/len,(e-b)/len,k];break}
   }
  }
+ for(let f of rows)if(f[0]==='building')design18(f)
  invalidateChunk(cells.keys());return cells
 }
 async function requestRegion(name){
@@ -2762,7 +2853,7 @@ async function requestRegion(name){
  entry.promise=(async()=>{
   try{
    async function read17(url){let res=await fetch(url);if(!res.ok)throw new Error(res.status);return res.json()}
-   let [rows,extras]=await Promise.all([delhiManifest[2].includes(name)?read17('delhi16/'+name+'.json'):[],detailKeys17.has(name)?read17('detail17/'+name+'.json').catch(()=>[]):[]])
+   let [patch,rows,extras]=await Promise.all([buildKeys18.has(name)?read17('build18/'+name+'.json').catch(()=>[]):[],delhiManifest[2].includes(name)?read17('delhi16/'+name+'.json'):[],detailKeys17.has(name)?read17('detail17/'+name+'.json').catch(()=>[]):[]])
    for(let f of extras){
     if(f[0]==='void'){if(rows[f[1]])rows[f[1]].holes=f[2];continue}
     if(f[0]==='pitch17'){
@@ -2772,7 +2863,13 @@ async function requestRegion(name){
     }
     f.extra17=true;rows.push(f)
    }
-   entry.cells=decodeRegion(name,rows);entry.ready=true;failed15.delete(name)
+   for(let [i,v,score]of patch){
+    if(i===-1){rows.push(['building',v,'lot',0,'',0,{source:'ms',overlap:score}]);continue}
+    if(rows[i]?.[0]!=='building')continue
+    if(v==='duplicate'||v==='degenerate'||v==='underground')rows[i]=null
+    else rows[i].kind18=v
+   }
+   entry.cells=decodeRegion(name,rows.filter(Boolean));entry.ready=true;failed15.delete(name)
    while(chunks15.size>16){
     let victims=[...chunks15].filter(([k,v])=>v.ready&&k!==name).sort((a,b)=>a[1].used-b[1].used)
     if(!victims.length)break

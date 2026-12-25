@@ -1,0 +1,828 @@
+locality,latitude,longitude,mapped,source_candidates,matched,added,road_conflict,water_conflict,low_confidence,invalid_or_size,dwarka_review,review
+A Block,28.7263,77.166059,70,37,0,0,0,0,37,0,0,Review flagged candidates
+A Block,28.743383,77.162403,5,95,0,0,0,0,95,0,0,Review flagged candidates
+A Block,28.742856,77.159078,19,116,0,0,0,0,116,0,0,Review flagged candidates
+A Block DDA Market,28.728617,77.166526,5,48,0,0,0,0,48,0,0,Review flagged candidates
+A-2,28.751137,77.168423,36,61,0,0,0,0,61,0,0,Review flagged candidates
+A1 Jhuggi,28.727736,77.167188,4,24,0,0,0,0,24,0,0,Review flagged candidates
+Acharya Niketan,28.6083,77.294783,283,148,68,74,5,0,1,0,0,Review flagged candidates
+Adarsh Nagar,28.719852,77.173266,340,172,0,0,0,0,172,0,0,Review flagged candidates
+Adarsh Society,28.75652,77.179511,591,1404,0,33,2,0,1369,0,0,Review flagged candidates
+Adchini,28.538047,77.197622,170,255,108,136,2,0,9,0,0,Review flagged candidates
+Ajay Enclave,28.638141,77.106264,89,108,0,0,0,0,108,0,0,Review flagged candidates
+Ajay Enclave Extension,28.637108,77.106767,99,98,0,0,0,0,98,0,0,Review flagged candidates
+Ajit Nagar,28.666451,77.265961,17,65,0,0,0,0,65,0,0,Review flagged candidates
+Alaknanda,28.529336,77.251634,114,127,51,73,1,1,1,0,0,Review flagged candidates
+Alipur,28.79731,77.138669,77,5040,25,4820,37,0,156,2,0,Review flagged candidates
+Amar Colony,28.561538,77.243151,440,72,26,43,0,0,3,0,0,Review flagged candidates
+Amar Park,28.670394,77.162583,74,249,0,0,0,0,249,0,0,Review flagged candidates
+Ambedkar Nagar,28.519213,77.236211,38,752,47,605,79,0,21,0,0,Review flagged candidates
+Ambedkar Nagar,28.72544,77.149757,64,249,0,0,0,0,249,0,0,Review flagged candidates
+Ambedkar Nagar,28.669657,77.297078,23,137,0,0,0,0,137,0,0,Review flagged candidates
+Amberhai,28.578404,77.050018,414,0,0,0,0,0,0,0,0,No independent detections; check coverage
+Ambika Enclave,28.610762,77.029724,220,126,60,0,1,0,3,0,62,Review flagged candidates
+Anand Lok,28.557292,77.219123,107,128,83,32,1,2,10,0,0,Review flagged candidates
+Anand Lok,28.558704,77.218603,31,33,24,8,1,0,0,0,0,Review flagged candidates
+Anand Niketan,28.578545,77.163863,308,404,154,226,2,0,22,0,0,Review flagged candidates
+Anand Parbat,28.660231,77.170415,31,886,0,0,0,0,886,0,0,Review flagged candidates
+Anand Vihar,28.641116,77.312501,862,617,0,0,0,0,617,0,0,Review flagged candidates
+Andrews Ganj,28.565112,77.228014,143,155,97,42,0,0,16,0,0,Review flagged candidates
+Andrews Ganj Extension,28.560773,77.229973,169,105,62,35,1,0,7,0,0,Review flagged candidates
+Anuj Nayyar Vihar,28.600809,77.129773,40,242,33,194,4,0,11,0,0,Review flagged candidates
+Aradhna Enclave,28.57513,77.179082,145,139,98,31,0,0,10,0,0,Review flagged candidates
+Arakpur Bagh,28.586047,77.170117,159,117,64,41,1,1,10,0,0,Review flagged candidates
+Aram Bagh,28.643339,77.210751,491,418,0,0,0,0,418,0,0,Review flagged candidates
+Arjun Nagar,28.572729,77.227057,73,115,42,72,1,0,0,0,0,Review flagged candidates
+Arjun Nagar,28.561336,77.198256,213,176,60,110,1,0,5,0,0,Review flagged candidates
+Arjun Park,28.644014,77.278337,47,176,0,0,0,0,176,0,0,Review flagged candidates
+Arjun Vihar,28.592032,77.155049,88,1051,102,885,5,0,58,1,0,Review flagged candidates
+Aruna Nagar,28.69791,77.225908,4,88,0,0,0,0,88,0,0,Review flagged candidates
+Arya Nagar,28.645986,77.213524,21,147,0,0,0,0,147,0,0,Review flagged candidates
+Asalatpur Gaon,28.621567,77.077049,1360,363,0,0,0,0,363,0,0,Review flagged candidates
+Ashirwad Chowk,28.596639,77.050198,115,83,69,0,0,0,8,0,6,Review flagged candidates
+Ashok Nagar,28.636022,77.101822,77,292,0,0,0,0,292,0,0,Review flagged candidates
+Ashok Park,28.671986,77.156975,25,74,0,0,0,0,74,0,0,Review flagged candidates
+Ashok Place,28.626906,77.206656,356,508,0,0,0,0,508,0,0,Review flagged candidates
+Ashok Vihar,28.688516,77.173933,796,855,0,0,0,0,855,0,0,Review flagged candidates
+Asola,28.453054,77.184771,118,1131,51,1011,11,0,58,0,0,Review flagged candidates
+Auchandi,28.820343,76.995552,8,1527,7,1454,27,0,38,1,0,Review flagged candidates
+Azadpur,28.707657,77.175548,49,210,0,0,0,0,210,0,0,Review flagged candidates
+B Block,28.728025,77.168918,4,43,0,0,0,0,43,0,0,Review flagged candidates
+B Block,28.743509,77.16772,64,225,0,0,0,0,225,0,0,Review flagged candidates
+B Block,28.761643,77.176235,1067,1743,0,484,9,0,1250,0,0,Review flagged candidates
+B-6,28.753415,77.164292,12,37,0,0,0,0,37,0,0,Review flagged candidates
+B-7,28.753592,77.163307,9,18,0,0,0,0,18,0,0,Review flagged candidates
+Babarpur,28.68743,77.279757,396,509,0,0,0,0,509,0,0,Review flagged candidates
+Badarpur,28.494209,77.306865,2412,6155,381,5342,172,0,250,10,0,Review flagged candidates
+Badli,28.733747,77.144006,509,922,0,0,0,0,922,0,0,Review flagged candidates
+Badli Industrial Area Phase 2,28.746412,77.131266,1379,2590,0,0,0,0,2590,0,0,Review flagged candidates
+Bagrola,28.571942,77.072828,723,416,196,96,9,0,15,0,100,Review flagged candidates
+Bajaj Enclave,28.615845,77.030301,168,2,1,0,0,0,0,0,1,Review flagged candidates
+Bajitpur Thakran,28.805108,76.999294,0,1569,0,1490,31,0,48,0,0,Review flagged candidates
+Bakhtawar Pur,28.823458,77.173143,8,5362,6,5099,71,3,181,2,0,Review flagged candidates
+Balbir Nagar,28.683791,77.290755,135,269,0,0,0,0,269,0,0,Review flagged candidates
+Balbir Nagar Extension,28.68543,77.290632,95,243,0,0,0,0,243,0,0,Review flagged candidates
+Bali Nagar,28.654137,77.128178,377,436,0,0,0,0,436,0,0,Review flagged candidates
+Baljeet Nagar,28.656321,77.160517,90,2142,0,0,0,0,2142,0,0,Review flagged candidates
+Ballimaran,28.653159,77.225442,263,70,0,0,0,0,70,0,0,Review flagged candidates
+Bamnoli,28.544556,77.031802,219,206,120,4,9,0,2,0,71,Review flagged candidates
+Bana Singh Enclave,28.549314,77.136644,545,641,307,282,9,0,43,0,0,Review flagged candidates
+Banarsi Dass Estate,28.697989,77.21864,123,209,0,0,0,0,209,0,0,Review flagged candidates
+Bank Enclave,28.641635,77.12938,189,237,0,0,0,0,237,0,0,Review flagged candidates
+Bankner,28.852816,77.076722,8,4314,4,4064,146,1,98,1,0,Review flagged candidates
+Bapa Nagar,28.654271,77.180902,499,956,0,0,0,0,956,0,0,Review flagged candidates
+Bapu Park,28.574574,77.222636,25,76,9,63,0,0,4,0,0,Review flagged candidates
+Bara Hindu Rao,28.65952,77.205008,426,684,0,0,0,0,684,0,0,Review flagged candidates
+Barwala,28.761347,77.061883,1575,5481,4,2905,28,0,2543,1,0,Review flagged candidates
+Basant Dada Patil Nagar,28.740072,77.161658,14,40,0,0,0,0,40,0,0,Review flagged candidates
+Bawana,28.799661,77.032885,33,5626,35,5313,76,9,189,4,0,Review flagged candidates
+Begampur,28.726715,77.064935,3406,8651,0,0,0,0,8651,0,0,Review flagged candidates
+Begum Pur,28.725502,77.05837,4936,10574,0,0,0,0,10574,0,0,Review flagged candidates
+Bengali Colony,28.598065,77.078636,377,351,125,211,7,0,6,0,2,Review flagged candidates
+Ber Sarai,28.548451,77.181446,143,373,133,207,3,0,30,0,0,Review flagged candidates
+Beri Wala Bagh,28.663899,77.206117,133,422,0,0,0,0,422,0,0,Review flagged candidates
+Bhagat Colony A2 Block,28.744134,77.194861,3057,5981,0,21,2,0,5958,0,0,Review flagged candidates
+Bhagwan Das Nagar,28.670848,77.148039,182,128,0,0,0,0,128,0,0,Review flagged candidates
+Bhajanpura,28.700939,77.261781,4,751,0,0,0,0,751,0,0,Review flagged candidates
+Bhalaswa Dairy A Block,28.740632,77.164546,21,90,0,0,0,0,90,0,0,Review flagged candidates
+Bhalaswa Jhuggi,28.740783,77.161928,2,0,0,0,0,0,0,0,0,No independent detections; check coverage
+Bhalaswa JJ Colony,28.75444,77.162587,2,7,0,0,0,0,7,0,0,Review flagged candidates
+Bhalswa,28.745498,77.158828,4,119,0,0,0,0,119,0,0,Review flagged candidates
+Bharat Nagar,28.566004,77.269429,297,218,137,70,2,1,8,0,0,Review flagged candidates
+Bharat Vihar,28.608523,77.028611,238,169,73,0,2,0,5,0,89,Review flagged candidates
+Bharthal,28.543729,77.048947,1436,888,365,352,15,1,34,0,121,Review flagged candidates
+Bharti Artist Colony,28.637715,77.290669,1089,466,0,0,0,0,466,0,0,Review flagged candidates
+Bhati Kalan,28.427014,77.190562,110,658,47,581,4,0,26,0,0,Review flagged candidates
+Bhati Khurd,28.432863,77.19417,96,1016,50,905,4,0,56,1,0,Review flagged candidates
+Bhavishya Nidhi Enclave,28.540931,77.209675,179,124,30,85,4,0,5,0,0,Review flagged candidates
+Bhikaji Cama Place,28.56857,77.187683,25,81,30,43,3,0,5,0,0,Review flagged candidates
+Bihari Colony,28.671126,77.28271,105,391,0,0,0,0,391,0,0,Review flagged candidates
+Bindapur Village,28.614202,77.068182,1581,916,187,697,9,0,22,1,0,Review flagged candidates
+Block 4,28.637,77.113622,488,347,0,0,0,0,347,0,0,Review flagged candidates
+Block C-1 Yamuna Vihar,28.701581,77.273548,1,87,0,0,0,0,87,0,0,Review flagged candidates
+Block C-10 Yamuna Vihar,28.697375,77.274849,190,322,0,0,0,0,322,0,0,Review flagged candidates
+Block C-11 Yamuna Vihar,28.697325,77.277409,204,55,0,0,0,0,55,0,0,Review flagged candidates
+Block C-12 Yamuna Vihar,28.697065,77.279973,528,179,0,0,0,0,179,0,0,Review flagged candidates
+Block C-2 Yamuna Vihar,28.701339,77.27646,86,41,0,0,0,0,41,0,0,Review flagged candidates
+Block C-3 Yamuna Vihar,28.700791,77.27918,518,54,0,0,0,0,54,0,0,Review flagged candidates
+Block C-4 Yamuna Vihar,28.700776,77.282141,623,789,0,0,0,0,789,0,0,Review flagged candidates
+Block C-7 Yamuna Vihar,28.699245,77.277618,323,23,0,0,0,0,23,0,0,Review flagged candidates
+Block C-8 Yamuna vihar,28.69978,77.274796,65,25,0,0,0,0,25,0,0,Review flagged candidates
+Block C-9 Yamuna vihar,28.699964,77.272971,4,72,0,0,0,0,72,0,0,Review flagged candidates
+Block C5,28.695585,77.156346,1166,658,0,0,0,0,658,0,0,Review flagged candidates
+Bodh Nagar,28.677646,77.155994,1,9,0,0,0,0,9,0,0,Review flagged candidates
+Brijpuri,28.704747,77.275168,4,5330,0,0,0,0,5330,0,0,Review flagged candidates
+Budella,28.636899,77.069973,808,1383,0,0,0,0,1383,0,0,Review flagged candidates
+Budh Nagar,28.632542,77.144084,261,582,0,0,0,0,582,0,0,Review flagged candidates
+C Block,28.728852,77.170501,0,39,0,0,0,0,39,0,0,Review flagged candidates
+C Block,28.744357,77.15891,38,109,0,0,0,0,109,0,0,Review flagged candidates
+C Block,28.759653,77.177577,421,526,0,157,7,0,362,0,0,Review flagged candidates
+C Block,28.745058,77.165082,22,126,0,0,0,0,126,0,0,Review flagged candidates
+C Block Jhuggi,28.727105,77.170845,1,32,0,0,0,0,32,0,0,Review flagged candidates
+C Block Jhuggi,28.728357,77.171863,0,20,0,0,0,0,20,0,0,Review flagged candidates
+C Block Jhuggi,28.727195,77.171356,2,11,0,0,0,0,11,0,0,Review flagged candidates
+C Block Jhuggi,28.727884,77.17219,5,20,0,0,0,0,20,0,0,Review flagged candidates
+C-5,28.754444,77.163335,11,16,0,0,0,0,16,0,0,Review flagged candidates
+C-6,28.755542,77.162988,256,186,0,18,0,0,168,0,0,Review flagged candidates
+Cavalry Line,28.692982,77.216133,132,176,0,0,0,0,176,0,0,Review flagged candidates
+CB Block,28.621357,77.134755,109,33,4,5,1,0,23,0,0,Review flagged candidates
+CC Colony,28.689278,77.194722,83,70,0,0,0,0,70,0,0,Review flagged candidates
+CD Park,28.730365,77.171703,10,30,0,0,0,0,30,0,0,Review flagged candidates
+Central Vista,28.613448,77.218526,295,564,105,141,8,2,308,0,0,Review flagged candidates
+Chanakyapuri,28.594679,77.188521,453,723,385,302,6,3,27,0,0,Review flagged candidates
+Chanan Singh Park,28.606347,77.129127,150,806,128,634,1,0,43,0,0,Review flagged candidates
+Chandan Hola,28.468032,77.182301,278,1022,227,728,16,0,51,0,0,Review flagged candidates
+Chandni Chowk,28.655982,77.232194,192,384,0,0,0,0,384,0,0,Review flagged candidates
+Chandrawal,28.695105,77.223748,9,170,0,0,0,0,170,0,0,Review flagged candidates
+Chattarpur Enclave Phase 1,28.50069,77.192382,295,123,53,59,2,0,9,0,0,Review flagged candidates
+Chattarpur Farms,28.480509,77.167254,324,956,286,600,25,0,45,0,0,Review flagged candidates
+Chaukhandi,28.645137,77.096566,74,586,0,0,0,0,586,0,0,Review flagged candidates
+Chawri Bazaar,28.649928,77.229789,7,31,0,0,0,0,31,0,0,Review flagged candidates
+Chhatarpur Enclave Phase 2,28.501007,77.188104,830,282,68,204,7,0,2,1,0,Review flagged candidates
+Chhattarpur,28.503845,77.183033,1669,736,202,483,7,1,43,0,0,Review flagged candidates
+Chhawla,28.562303,77.003712,363,3547,232,3138,65,0,111,1,0,Review flagged candidates
+Chhota Hasanpur,28.633841,77.30698,419,340,0,0,0,0,340,0,0,Review flagged candidates
+Chirag Delhi,28.538141,77.228067,108,30,7,20,0,0,3,0,0,Review flagged candidates
+Chittaranjan Park,28.53769,77.251654,1815,573,284,262,3,0,23,1,0,Review flagged candidates
+Christian Colony,28.691852,77.206292,116,115,0,0,0,0,115,0,0,Review flagged candidates
+Chuni Lahri Basti,28.569581,77.224448,50,102,36,58,1,0,7,0,0,Review flagged candidates
+Civil Lines,28.680686,77.222599,371,851,0,0,0,0,851,0,0,Review flagged candidates
+Connaught Place,28.631769,77.21938,267,462,0,0,0,0,462,0,0,Review flagged candidates
+Cornwallis Colony,28.605303,77.234419,200,336,196,119,2,0,19,0,0,Review flagged candidates
+D Block,28.637119,77.295016,1037,512,0,0,0,0,512,0,0,Review flagged candidates
+D Block,28.730682,77.173646,26,73,0,0,0,0,73,0,0,Review flagged candidates
+D Block,28.748076,77.159045,53,117,0,0,0,0,117,0,0,Review flagged candidates
+D Block,28.744177,77.166775,26,150,0,0,0,0,150,0,0,Review flagged candidates
+D-1,28.753787,77.161908,43,94,0,0,0,0,94,0,0,Review flagged candidates
+D-2,28.751137,77.169045,106,174,0,0,0,0,174,0,0,Review flagged candidates
+Dabri Village,28.608339,77.08374,175,308,37,258,7,0,5,1,0,Review flagged candidates
+Dallupura Village,28.605866,77.318419,372,1184,267,846,18,1,52,0,0,Review flagged candidates
+Daryapur,28.552625,76.910632,3,890,1,837,23,0,29,0,0,Review flagged candidates
+Daryapur Kalan,28.813798,77.009454,5,1587,15,1504,29,0,39,0,0,Review flagged candidates
+Dayanand Colony,28.562199,77.247613,531,129,28,98,1,0,2,0,0,Review flagged candidates
+DDA Flats,28.52991,77.255883,158,122,23,85,4,0,10,0,0,Review flagged candidates
+DDA Flats,28.752798,77.166284,107,85,0,0,0,0,85,0,0,Review flagged candidates
+DDA Flats,28.726285,77.164162,3,8,0,0,0,0,8,0,0,Review flagged candidates
+DDA Flats A Block,28.726531,77.163233,5,88,0,0,0,0,88,0,0,Review flagged candidates
+DDA Flats B Block,28.726682,77.163883,0,6,0,0,0,0,6,0,0,Review flagged candidates
+DDA Flats C Block,28.726971,77.164387,1,24,0,0,0,0,24,0,0,Review flagged candidates
+DDA Flats D Block,28.725278,77.165646,250,33,0,0,0,0,33,0,0,Review flagged candidates
+DDA Flats E Block,28.724993,77.165143,0,7,0,0,0,0,7,0,0,Review flagged candidates
+DDA Flats F Block,28.724747,77.164771,49,151,0,0,0,0,151,0,0,Review flagged candidates
+DDA SFS Flats,28.670816,77.185573,398,401,0,0,0,0,401,0,0,Review flagged candidates
+Deepak Vihar,28.620516,76.990926,81,4003,35,3176,139,0,653,0,0,Review flagged candidates
+Defence Colony,28.571357,77.233041,638,554,328,209,1,0,16,0,0,Review flagged candidates
+Defence Colony Police Quarters,28.564307,77.232452,69,149,71,66,3,0,9,0,0,Review flagged candidates
+Delhi Milk Scheme Colony,28.621181,77.113331,215,84,0,0,0,0,84,0,0,Review flagged candidates
+Dena Ram Park,28.675116,77.165127,145,134,0,0,0,0,134,0,0,Review flagged candidates
+Dera,28.435747,77.1759,14,1542,10,1453,17,0,62,0,0,Review flagged candidates
+Derawal Nagar,28.699253,77.188685,131,118,0,0,0,0,118,0,0,Review flagged candidates
+Dhansa,28.556195,76.866448,2,1843,1,1744,34,0,64,0,0,Review flagged candidates
+Dharampur Lodge,28.676014,77.201315,78,181,0,0,0,0,181,0,0,Review flagged candidates
+Dharampura,28.653899,77.23181,38,14,0,0,0,0,14,0,0,Review flagged candidates
+Dhaula Kuan,28.594884,77.16226,83,391,71,293,3,1,22,1,0,Review flagged candidates
+Dhobi Ghat,28.7243,77.174505,53,59,0,0,0,0,59,0,0,Review flagged candidates
+Dilshad Garden,28.680682,77.322063,514,1469,0,0,0,0,1469,0,0,Review flagged candidates
+District Park,28.694783,77.144714,1327,456,0,0,0,0,456,0,0,Review flagged candidates
+DLF Capital Greens,28.666195,77.150914,21,22,0,0,0,0,22,0,0,Review flagged candidates
+DLF Farms,28.482365,77.172452,285,732,260,421,22,0,29,0,0,Review flagged candidates
+DLF Industrial Area,28.656668,77.14264,92,409,0,0,0,0,409,0,0,Review flagged candidates
+DLF Midtown,28.664401,77.1548,47,171,0,0,0,0,171,0,0,Review flagged candidates
+Double Storey,28.564191,77.245376,147,49,30,15,2,0,2,0,0,Review flagged candidates
+DTC Colony,28.651487,77.157078,10,222,0,0,0,0,222,0,0,Review flagged candidates
+Durga Chowk,28.741722,77.16316,16,55,0,0,0,0,55,0,0,Review flagged candidates
+Durga Park,28.602801,77.086186,169,1272,69,1131,38,0,34,0,0,Review flagged candidates
+DVB Colony,28.683769,77.191274,227,189,0,0,0,0,189,0,0,Review flagged candidates
+Dwarka,28.600726,77.042943,113,78,64,0,1,0,4,1,8,Review flagged candidates
+Dwarka Sector 1,28.597011,77.073566,135,115,49,22,7,0,3,0,34,Review flagged candidates
+Dwarka Sector 10,28.58431,77.057693,103,41,35,0,0,0,3,0,3,Review flagged candidates
+Dwarka Sector 11,28.589551,77.049997,16,22,9,0,0,1,1,0,11,Review flagged candidates
+Dwarka Sector 12,28.595606,77.043038,122,55,39,0,0,0,1,0,15,Review flagged candidates
+Dwarka Sector 13,28.599446,77.035002,70,56,41,0,0,0,2,0,13,Review flagged candidates
+Dwarka Sector 14,28.60415,77.028888,95,55,43,0,0,0,2,0,10,Review flagged candidates
+Dwarka Sector 17,28.592319,77.028613,118,80,59,0,0,0,5,0,16,Review flagged candidates
+Dwarka Sector 18,28.587094,77.035829,207,161,120,0,0,0,7,0,34,Review flagged candidates
+Dwarka Sector 19,28.575773,77.048713,96,10,6,0,0,0,1,0,3,Review flagged candidates
+Dwarka Sector 2,28.598762,77.067888,563,364,134,189,3,0,14,0,24,Review flagged candidates
+Dwarka Sector 20,28.571148,77.058654,158,86,40,0,0,0,6,0,40,Review flagged candidates
+Dwarka Sector 21,28.559273,77.066625,347,221,167,31,1,0,12,1,9,Review flagged candidates
+Dwarka Sector 22,28.556388,77.056336,135,97,65,0,5,0,7,0,20,Review flagged candidates
+Dwarka Sector 23,28.562727,77.048407,261,24,11,0,0,0,0,0,13,Review flagged candidates
+Dwarka Sector 24,28.565693,77.03415,42,43,26,2,0,0,2,0,13,Review flagged candidates
+Dwarka Sector 25,28.55041,77.03963,233,139,89,0,10,0,5,0,35,Review flagged candidates
+Dwarka Sector 26,28.54681,77.051124,325,252,105,118,1,0,16,0,12,Review flagged candidates
+Dwarka Sector 27,28.540547,77.040678,50,52,28,6,10,0,2,0,6,Review flagged candidates
+Dwarka Sector 28,28.545276,77.032603,320,236,143,0,5,0,8,0,80,Review flagged candidates
+Dwarka Sector 29,28.54707,77.022229,162,364,90,208,7,2,9,0,48,Review flagged candidates
+Dwarka Sector 3,28.607681,77.043856,721,492,150,310,3,0,8,0,21,Review flagged candidates
+Dwarka Sector 4,28.599298,77.049114,68,50,44,0,0,0,2,0,4,Review flagged candidates
+Dwarka Sector 5,28.597408,77.056694,20,24,14,0,0,0,0,0,10,Review flagged candidates
+Dwarka Sector 6,28.592543,77.064672,17,143,9,0,1,0,5,0,128,Review flagged candidates
+Dwarka Sector 7,28.587175,77.067164,42,43,15,0,1,0,0,0,27,Review flagged candidates
+Dwarka Sector 8,28.570944,77.073137,394,332,170,74,4,0,13,0,71,Review flagged candidates
+Dwarka Sector 9,28.579069,77.065417,101,97,78,0,1,0,9,0,9,Review flagged candidates
+Dwarka Sector-3,28.607708,77.04028,163,178,76,74,1,0,9,0,18,Review flagged candidates
+E Block,28.731664,77.175082,11,85,0,0,0,0,85,0,0,Review flagged candidates
+E Block,28.747798,77.156906,12,150,0,0,0,0,150,0,0,Review flagged candidates
+"E Block, Rajeev Nagar Extension",28.747513,77.16482,52,73,0,0,0,0,73,0,0,Review flagged candidates
+EA Pocket,28.619339,77.109757,35,1,0,0,0,0,1,0,0,Review flagged candidates
+East Block,28.566375,77.183004,37,78,22,50,0,0,6,0,0,Review flagged candidates
+East Patel Nagar,28.64565,77.172566,854,760,0,0,0,0,760,0,0,Review flagged candidates
+East School Block,28.630549,77.299147,232,251,0,0,0,0,251,0,0,Review flagged candidates
+East Vinod Nagar,28.622765,77.307503,169,85,0,0,0,0,85,0,0,Review flagged candidates
+EE Block,28.732653,77.175986,10,65,0,0,0,0,65,0,0,Review flagged candidates
+EE Block,28.746455,77.154186,38,307,0,0,0,0,307,0,0,Review flagged candidates
+EE Jhuggi,28.732538,77.1781,222,1062,0,0,0,0,1062,0,0,Review flagged candidates
+F Block,28.745866,77.161712,16,156,0,0,0,0,156,0,0,Review flagged candidates
+Fateh Nagar,28.631502,77.100599,415,910,0,0,0,0,910,0,0,Review flagged candidates
+Fatehpur Beri,28.457357,77.182501,387,1115,168,894,9,0,44,0,0,Review flagged candidates
+Freedom Fighters Enclave,28.509455,77.198652,668,237,125,101,1,0,10,0,0,Review flagged candidates
+Freedom Fighters Enclave,28.509856,77.198337,248,107,36,65,0,0,6,0,0,Review flagged candidates
+Friends Colony,28.566751,77.261916,138,226,161,53,0,0,12,0,0,Review flagged candidates
+G Block,28.726552,77.174669,4,67,0,0,0,0,67,0,0,Review flagged candidates
+G Block,28.749083,77.161761,23,78,0,0,0,0,78,0,0,Review flagged candidates
+Gaffar Manzil,28.556646,77.283237,15,85,7,60,2,9,7,0,0,Review flagged candidates
+Gamri Village,28.692621,77.256276,104,1198,0,0,0,0,1198,0,0,Review flagged candidates
+Gandhi Nagar,28.658791,77.271589,107,513,0,0,0,0,513,0,0,Review flagged candidates
+Gandhi Vihar,28.720708,77.214256,427,1056,0,0,0,0,1056,0,0,Review flagged candidates
+Ganesh Nagar,28.625069,77.285172,38,113,0,0,0,0,113,0,0,Review flagged candidates
+Ganesh Nagar,28.634769,77.087703,195,1041,0,0,0,0,1041,0,0,Review flagged candidates
+Ganeshpura,28.67761,77.163474,8,70,0,0,0,0,70,0,0,Review flagged candidates
+Gangotri Apartments,28.524412,77.2521,48,67,39,25,0,0,3,0,0,Review flagged candidates
+Gautam Nagar,28.562119,77.212452,92,128,48,66,5,0,9,0,0,Review flagged candidates
+Geeta Colony,28.65109,77.275,123,662,0,0,0,0,662,0,0,Review flagged candidates
+Geetanjali Enclave,28.529935,77.202297,257,145,61,79,1,0,4,0,0,Review flagged candidates
+Gemini Park,28.617603,77.007213,104,4155,72,441,40,0,3602,0,0,Review flagged candidates
+Ghalibpur,28.528646,76.879389,0,294,0,280,1,1,12,0,0,Review flagged candidates
+Gharoli,28.616585,77.33199,141,195,19,153,11,0,12,0,0,Review flagged candidates
+Gharwal Colony,28.522383,77.172481,463,33,5,25,0,0,3,0,0,Review flagged candidates
+Ghazipur,28.63026,77.320317,281,614,0,0,0,0,614,0,0,Review flagged candidates
+Ghumanhera,28.532567,76.925564,5,3190,4,2986,85,4,109,2,0,Review flagged candidates
+Gilahri Bagh,28.679307,77.197716,188,192,0,0,0,0,192,0,0,Review flagged candidates
+Giri Nagar,28.540137,77.26435,371,183,41,132,4,0,6,0,0,Review flagged candidates
+Godavari Apartments,28.526668,77.253266,40,74,16,52,0,0,6,0,0,Review flagged candidates
+Golf Links,28.595971,77.231164,219,254,196,49,1,0,8,0,0,Review flagged candidates
+Gopal Nagar,28.612144,76.969781,5,2707,3,2530,125,0,49,0,0,Review flagged candidates
+Gopal Nagar,28.711903,77.177834,131,270,0,0,0,0,270,0,0,Review flagged candidates
+Gopinath Bazar,28.596661,77.133683,328,809,80,687,3,0,39,0,0,Review flagged candidates
+Gorakh Park,28.684051,77.283761,62,162,0,0,0,0,162,0,0,Review flagged candidates
+Govind Mohalla,28.723199,77.146984,4,83,0,0,0,0,83,0,0,Review flagged candidates
+Govindpuri,28.535155,77.263793,78,30,6,23,0,0,1,0,0,Review flagged candidates
+Goyla Khurd,28.585715,77.010194,219,871,133,663,54,0,21,0,0,Review flagged candidates
+Greater Kailash,28.555852,77.243834,492,165,85,67,2,0,11,0,0,Review flagged candidates
+Greater Kailash I,28.551267,77.236018,1224,449,284,146,4,0,15,0,0,Review flagged candidates
+Greater Kailash II,28.533819,77.242468,1412,700,424,249,10,0,17,0,0,Review flagged candidates
+Green Park,28.55644,77.203871,700,265,162,89,2,0,12,0,0,Review flagged candidates
+Green Park Extension,28.560704,77.203658,285,130,50,75,0,0,5,0,0,Review flagged candidates
+Green View Apartments,28.624177,77.117233,419,243,0,0,0,0,243,0,0,Review flagged candidates
+GT Karnal Road Industrial Area,28.695079,77.185834,82,321,0,0,0,0,321,0,0,Review flagged candidates
+Gujranwalan Town,28.701314,77.188742,189,155,0,0,0,0,155,0,0,Review flagged candidates
+Gulmohar Enclave,28.558307,77.210436,83,71,38,29,1,0,3,0,0,Review flagged candidates
+Gulmohar Park,28.557101,77.213004,194,182,83,95,1,0,3,0,0,Review flagged candidates
+Gur Mandi,28.686108,77.196902,49,41,0,0,0,0,41,0,0,Review flagged candidates
+Guru Arjun Nagar,28.649599,77.160215,26,134,0,0,0,0,134,0,0,Review flagged candidates
+Guru Nanak Dev Colony,28.751812,77.175184,91,278,0,0,0,0,278,0,0,Review flagged candidates
+Guru Nanak Nagar,28.645899,77.159867,24,206,0,0,0,0,206,0,0,Review flagged candidates
+Guru Nanak Nagar,28.649292,77.086734,97,611,0,0,0,0,611,0,0,Review flagged candidates
+H Block,28.75231,77.162493,74,95,0,0,0,0,95,0,0,Review flagged candidates
+H-1 Block,28.724921,77.172902,3,39,0,0,0,0,39,0,0,Review flagged candidates
+H-2 Block,28.724444,77.171618,6,40,0,0,0,0,40,0,0,Review flagged candidates
+H-3 Block,28.723094,77.169818,31,32,0,0,0,0,32,0,0,Review flagged candidates
+H-4 Block,28.724,77.16916,7,50,0,0,0,0,50,0,0,Review flagged candidates
+H-4 Jhuggi,28.72217,77.170509,48,36,0,0,0,0,36,0,0,Review flagged candidates
+Haddu Mohalla,28.536079,77.299581,26,23,10,12,0,0,1,0,0,Review flagged candidates
+Haiderpur,28.722379,77.145613,1841,753,0,0,0,0,753,0,0,Review flagged candidates
+Hakikat Nagar,28.698715,77.20871,568,293,0,0,0,0,293,0,0,Review flagged candidates
+Hamidpur,28.828838,77.147781,19,3280,7,3097,38,0,138,0,0,Review flagged candidates
+Hansa Puri,28.677184,77.157352,0,12,0,0,0,0,12,0,0,Review flagged candidates
+Hari Nagar,28.62965,77.111933,468,380,0,0,0,0,380,0,0,Review flagged candidates
+Harkesh Nagar,28.546148,77.275225,41,194,28,134,3,8,21,0,0,Review flagged candidates
+Harswaroop Colony,28.454332,77.183033,15,434,17,383,12,0,22,0,0,Review flagged candidates
+Hastsal,28.635964,77.048763,2111,7156,0,0,0,0,7156,0,0,Review flagged candidates
+Hastsal Village,28.634195,77.055924,535,1019,0,0,0,0,1019,0,0,Review flagged candidates
+Hauz Khas,28.553603,77.194816,20,47,12,31,0,0,4,0,0,Review flagged candidates
+Hauz Khas Enclave,28.548805,77.201237,312,319,195,115,2,0,7,0,0,Review flagged candidates
+Hauz Rani,28.529181,77.211757,320,49,10,36,1,0,2,0,0,Review flagged candidates
+Hazrat Khwaja Mir Dard Colony,28.640155,77.229115,207,679,0,0,0,0,679,0,0,Review flagged candidates
+Hiran Kudna,28.672336,76.998411,27,6491,5,4004,187,0,2294,1,0,Review flagged candidates
+Hudco Place,28.562191,77.226476,48,77,44,25,1,2,5,0,0,Review flagged candidates
+Humayunpur,28.56126,77.194362,236,92,17,70,0,0,5,0,0,Review flagged candidates
+I Block,28.730466,77.162685,4,78,0,0,0,0,78,0,0,Review flagged candidates
+Ibrahimpur,28.775697,77.17662,5,5629,4,5346,165,0,113,1,0,Review flagged candidates
+IFS Apartments,28.605664,77.289822,57,406,49,331,6,0,19,1,0,Review flagged candidates
+INA Market,28.574188,77.210202,157,117,75,33,2,0,7,0,0,Review flagged candidates
+Indira Enclave,28.502773,77.202145,642,672,304,328,10,1,29,0,0,Review flagged candidates
+Indira Vikas Colony,28.713856,77.207847,488,548,0,0,0,0,548,0,0,Review flagged candidates
+Indra Nagar,28.716271,77.172452,182,166,0,0,0,0,166,0,0,Review flagged candidates
+Indraprastha Colony,28.75939,77.177712,144,129,0,0,0,0,129,0,0,Review flagged candidates
+Indraprastha Estate,28.627375,77.24383,625,919,0,0,0,0,919,0,0,Review flagged candidates
+Indraprastha Extension,28.630523,77.306759,392,245,0,0,0,0,245,0,0,Review flagged candidates
+Indrapuri,28.628682,77.147098,708,657,0,0,0,0,657,0,0,Review flagged candidates
+Institutional Area,28.610083,77.101969,441,1612,142,1397,35,0,38,0,0,Review flagged candidates
+Ishwar Colony,28.694448,77.195613,24,128,0,0,0,0,128,0,0,Review flagged candidates
+Ishwar Nagar,28.559155,77.269613,114,166,72,78,3,0,12,1,0,Review flagged candidates
+Issapur,28.576368,76.864955,1,2083,2,1963,36,0,82,0,0,Review flagged candidates
+ITI Jhuggi,28.733477,77.170517,11,56,0,0,0,0,56,0,0,Review flagged candidates
+J Block,28.731924,77.163744,16,129,0,0,0,0,129,0,0,Review flagged candidates
+Jaffarpur Kalan,28.589863,76.92093,41,1994,50,1835,37,1,70,1,0,Review flagged candidates
+Jagdamba Camp,28.536199,77.220714,185,154,15,124,2,1,12,0,0,Review flagged candidates
+Jahangir Puri,28.730166,77.167904,6,68,0,0,0,0,68,0,0,Review flagged candidates
+Jailer Wala Bagh,28.701798,77.177372,220,539,0,0,0,0,539,0,0,Review flagged candidates
+Jaipur Estate,28.587884,77.251928,463,667,158,454,7,1,47,0,0,Review flagged candidates
+Jaipuria Mill,28.677282,77.202681,36,75,0,0,0,0,75,0,0,Review flagged candidates
+Jal Vihar,28.575487,77.24837,632,649,344,267,7,0,31,0,0,Review flagged candidates
+Jamia Nagar,28.568729,77.284828,25,730,13,645,25,8,39,0,0,Review flagged candidates
+Janakpuri,28.621928,77.087474,974,523,0,0,0,0,523,0,0,Review flagged candidates
+Jasola,28.546856,77.291969,70,239,23,190,1,1,23,1,0,Review flagged candidates
+Jasola Vihar,28.542736,77.291335,180,167,40,107,1,10,8,1,0,Review flagged candidates
+Jaunpur,28.465603,77.15473,3578,5937,1139,4474,85,0,238,1,0,Review flagged candidates
+Jeevan Sarita,28.677751,77.317511,108,223,0,0,0,0,223,0,0,Review flagged candidates
+Jharoda Kalan,28.6533,76.952603,34,5651,30,5329,134,3,153,2,0,Review flagged candidates
+Jheemar Village,28.751022,77.179229,71,812,0,0,0,0,812,0,0,Review flagged candidates
+Jhilmil Colony,28.669816,77.307282,721,643,0,0,0,0,643,0,0,Review flagged candidates
+Jhuljhuli,28.536942,76.902305,0,548,0,514,10,0,24,0,0,Review flagged candidates
+Jia Sarai,28.546007,77.18954,98,124,61,50,2,0,11,0,0,Review flagged candidates
+JJ Colony,28.663245,77.013487,43,4139,0,0,0,0,4139,0,0,Review flagged candidates
+JJ Colony,28.626022,77.062485,375,609,0,0,0,0,609,0,0,Review flagged candidates
+Jor Bagh,28.676606,77.158693,1,60,0,0,0,0,60,0,0,Review flagged candidates
+Jor Bagh,28.587621,77.21435,353,276,166,94,0,1,15,0,0,Review flagged candidates
+Jwala Nagar,28.671708,77.296444,27,121,0,0,0,0,121,0,0,Review flagged candidates
+Jwala Nagar Extn,28.671928,77.298485,88,269,0,0,0,0,269,0,0,Review flagged candidates
+K Block,28.73256,77.169143,4,90,0,0,0,0,90,0,0,Review flagged candidates
+K Block DDA Flats,28.735614,77.169888,13,46,0,0,0,0,46,0,0,Review flagged candidates
+K Block Jhuggi,28.734924,77.168108,4,62,0,0,0,0,62,0,0,Review flagged candidates
+Kabir Basti,28.672657,77.208112,85,259,0,0,0,0,259,0,0,Review flagged candidates
+Kailash Colony,28.553051,77.242971,921,310,194,102,1,1,11,1,0,Review flagged candidates
+Kair,28.624599,76.917843,13,1138,12,1074,13,0,39,0,0,Review flagged candidates
+Kakrola,28.607617,77.016812,542,496,181,132,13,0,15,0,155,Review flagged candidates
+Kalander Colony,28.74078,77.162587,4,10,0,0,0,0,10,0,0,Review flagged candidates
+Kalindi Colony,28.576383,77.26592,85,131,71,48,4,0,8,0,0,Review flagged candidates
+Kalkaji,28.546946,77.2588,675,376,116,232,6,0,22,0,0,Review flagged candidates
+Kalkaji Extension,28.529365,77.263074,165,271,92,163,2,0,14,0,0,Review flagged candidates
+Kalu Sarai,28.541542,77.20374,73,112,47,60,3,0,2,0,0,Review flagged candidates
+Kalyan Puri,28.615928,77.317638,121,184,23,136,5,1,19,0,0,Review flagged candidates
+Kalyan Vihar,28.691787,77.197115,17,43,0,0,0,0,43,0,0,Review flagged candidates
+Kamla Nagar,28.680675,77.203949,124,78,0,0,0,0,78,0,0,Review flagged candidates
+Kammruddin Nagar,28.676679,77.053348,28,5000,0,0,0,0,5000,0,0,Review flagged candidates
+Kanhaiya Nagar,28.680065,77.164845,167,281,0,0,0,0,281,0,0,Review flagged candidates
+Kanjhawala,28.735816,77.004317,19,10823,13,4179,78,0,6552,1,0,Review flagged candidates
+Kanti Nagar Extension,28.670375,77.278297,67,323,0,0,0,0,323,0,0,Review flagged candidates
+Kapashera,28.527296,77.082305,3237,2194,579,1539,8,3,65,0,0,Review flagged candidates
+Kapil Vihar,28.699007,77.13662,2799,961,0,0,0,0,961,0,0,Review flagged candidates
+Karampura,28.66465,77.147233,26,99,0,0,0,0,99,0,0,Review flagged candidates
+Karampura West,28.666177,77.140914,253,166,0,0,0,0,166,0,0,Review flagged candidates
+Karkarduma,28.652148,77.301434,2054,1583,0,0,0,0,1583,0,0,Review flagged candidates
+Karol Bagh,28.653,77.189025,3075,2224,0,0,0,0,2224,0,0,Review flagged candidates
+Kashmere Gate,28.665567,77.22882,249,664,0,0,0,0,664,0,0,Review flagged candidates
+Kashmiri Market,28.633531,77.223626,274,368,0,0,0,0,368,0,0,Review flagged candidates
+Kasturba Nagar,28.57748,77.22563,101,197,53,128,4,0,12,0,0,Review flagged candidates
+Katewada,28.802668,76.974951,2,1527,3,1430,47,1,46,0,0,Review flagged candidates
+Katwaria Sarai,28.541895,77.186276,77,95,48,42,0,0,5,0,0,Review flagged candidates
+Kewal Park,28.71356,77.177119,140,87,0,0,0,0,87,0,0,Review flagged candidates
+Khaampur Gaon,28.648274,77.161806,6,159,0,0,0,0,159,0,0,Review flagged candidates
+Khaira,28.596419,76.968652,2,3442,1,3190,104,0,145,2,0,Review flagged candidates
+Khajan Basti,28.614989,77.114726,98,210,38,163,1,0,8,0,0,Review flagged candidates
+Khajuri,28.706776,77.259245,266,5332,0,0,0,0,5332,0,0,Review flagged candidates
+Khanpur,28.512798,77.232395,2024,991,393,540,26,0,31,1,0,Review flagged candidates
+Kharak,28.46887,77.205155,258,1658,273,1304,26,0,55,0,0,Review flagged candidates
+Khirki,28.532314,77.217969,187,93,22,62,2,0,7,0,0,Review flagged candidates
+Khizrabad,28.57248,77.273949,153,415,103,296,5,0,11,0,0,Review flagged candidates
+Khyala,28.656394,77.100902,621,973,0,0,0,0,973,0,0,Review flagged candidates
+Kidwai Nagar,28.572426,77.207859,96,99,49,44,0,0,6,0,0,Review flagged candidates
+Kidwai Nagar East,28.57161,77.213143,111,99,38,55,1,0,5,0,0,Review flagged candidates
+Kidwai Nagar West,28.5717,77.204595,152,202,88,102,0,0,12,0,0,Review flagged candidates
+Kilokri,28.578184,77.264354,108,297,70,214,4,0,9,0,0,Review flagged candidates
+Kirti Nagar,28.653282,77.141773,349,430,0,0,0,0,430,0,0,Review flagged candidates
+Kirti Nagar Industrial Area,28.650736,77.146665,116,354,0,0,0,0,354,0,0,Review flagged candidates
+Kishangarh,28.519426,77.166534,1026,1014,304,664,8,1,37,0,0,Review flagged candidates
+Kotla Mubarak,28.574675,77.223204,7,109,4,95,0,0,10,0,0,Review flagged candidates
+Krishna Park Extension,28.638632,77.083049,104,755,0,0,0,0,755,0,0,Review flagged candidates
+Lado Sarai,28.525433,77.192067,741,253,86,147,6,0,14,0,0,Review flagged candidates
+Lajpat Nagar,28.566094,77.243286,154,66,29,35,1,0,1,0,0,Review flagged candidates
+Lajpat Nagar II,28.570094,77.24318,469,458,207,241,2,0,8,0,0,Review flagged candidates
+Lajpat Nagar III,28.567877,77.240493,298,173,84,84,2,0,3,0,0,Review flagged candidates
+Lajpat Nagar IV,28.561184,77.239802,208,94,47,41,2,0,4,0,0,Review flagged candidates
+Lakhu Nagar,28.674437,77.164027,27,44,0,0,0,0,44,0,0,Review flagged candidates
+Lampur,28.851162,77.064448,56,2517,28,2367,59,0,63,0,0,Review flagged candidates
+Laxmi Bai Nagar,28.576794,77.206276,162,191,139,33,7,0,12,0,0,Review flagged candidates
+Laxmi Nagar,28.636025,77.275127,267,632,0,0,0,0,632,0,0,Review flagged candidates
+Libaspur,28.753426,77.142996,287,806,0,0,0,0,806,0,0,Review flagged candidates
+Lodhi Art District,28.584065,77.221327,258,312,218,82,0,0,12,0,0,Review flagged candidates
+Lodhi Colony,28.586202,77.226857,310,395,279,99,3,0,14,0,0,Review flagged candidates
+Lodhi Estate,28.595242,77.226292,69,194,98,88,3,0,5,0,0,Review flagged candidates
+Lohar Basti,28.62709,77.134411,49,136,0,0,0,0,136,0,0,Review flagged candidates
+Lok Nayak Puram,28.663166,77.011458,150,535,0,13,0,0,522,0,0,Review flagged candidates
+Madangir,28.524791,77.232791,154,391,96,253,21,1,19,1,0,Review flagged candidates
+Madanpur Khadar,28.534931,77.300517,88,2371,44,2127,63,0,135,2,0,Review flagged candidates
+Madhavpuram Village,28.566394,77.188178,121,28,11,9,0,0,8,0,0,Review flagged candidates
+Maharani Bagh,28.572,77.263372,211,245,191,50,1,0,3,0,0,Review flagged candidates
+Maharathi Colony,28.671011,77.299618,103,218,0,0,0,0,218,0,0,Review flagged candidates
+Mahavir Enclave,28.600032,77.07898,340,178,42,126,3,0,5,2,0,Review flagged candidates
+Mahavir Nagar,28.574217,77.227393,152,228,78,140,0,0,10,0,0,Review flagged candidates
+Mahendra Park,28.722841,77.167364,37,64,0,0,0,0,64,0,0,Review flagged candidates
+Mahendru Enclave,28.70243,77.185254,123,187,0,0,0,0,187,0,0,Review flagged candidates
+Mahipalpur,28.544484,77.125691,239,183,34,137,2,0,10,0,0,Review flagged candidates
+Mahipalpur,28.544538,77.127924,99,636,37,537,12,0,50,0,0,Review flagged candidates
+Maidan Garhi,28.498773,77.194448,797,286,108,160,3,1,13,1,0,Review flagged candidates
+Majlis Park,28.716971,77.17646,309,164,0,0,0,0,164,0,0,Review flagged candidates
+Majnu Ka Tila,28.698675,77.22601,10,95,0,0,0,0,95,0,0,Review flagged candidates
+Major Bhupinder Singh Nagar,28.646076,77.086722,123,283,0,0,0,0,283,0,0,Review flagged candidates
+Malcha,28.603935,77.183413,297,348,210,106,4,0,28,0,0,Review flagged candidates
+Malikpur,28.550892,76.900673,2,707,3,671,8,8,17,0,0,Review flagged candidates
+Malikpur,28.704495,77.197082,297,389,0,0,0,0,389,0,0,Review flagged candidates
+Malka Ganj,28.676419,77.208939,107,185,0,0,0,0,185,0,0,Review flagged candidates
+Malviya Nagar,28.533921,77.212448,331,109,45,59,1,0,4,0,0,Review flagged candidates
+Manak Vihar,28.633639,77.104656,1,173,0,0,0,0,173,0,0,Review flagged candidates
+Mandawali Fazalpur,28.628769,77.293953,53,197,0,0,0,0,197,0,0,Review flagged candidates
+Mandi,28.439751,77.143405,504,1840,183,1537,29,0,91,0,0,Review flagged candidates
+Manohar Park,28.670433,77.152738,85,38,0,0,0,0,38,0,0,Review flagged candidates
+Mansarovar Garden,28.643267,77.132256,297,300,0,0,0,0,300,0,0,Review flagged candidates
+Marble Market,28.642996,77.128108,131,150,0,0,0,0,150,0,0,Review flagged candidates
+Masihgarh,28.557708,77.27498,142,115,58,51,3,0,3,0,0,Review flagged candidates
+Maurice Nagar,28.686675,77.20498,140,173,0,0,0,0,173,0,0,Review flagged candidates
+Maya Enclave,28.6193,77.108771,224,68,0,3,0,0,65,0,0,Review flagged candidates
+Mayapuri,28.625282,77.120971,178,165,0,0,0,0,165,0,0,Review flagged candidates
+Mayapuri Industrial Area I,28.628581,77.125761,158,292,0,0,0,0,292,0,0,Review flagged candidates
+Mayapuri Industrial Area II,28.618744,77.11826,148,12,3,7,0,0,2,0,0,Review flagged candidates
+Mayfair Gardens,28.547126,77.208325,235,245,125,109,1,0,10,0,0,Review flagged candidates
+Mayur Vihar,28.609856,77.292632,111,134,18,106,5,0,5,0,0,Review flagged candidates
+Mayur Vihar II,28.618527,77.302656,139,0,0,0,0,0,0,0,0,No independent detections; check coverage
+Mayur Vihar Phase 1 Pocket 2,28.610199,77.300697,512,319,185,107,6,0,21,0,0,Review flagged candidates
+Mayur Vihar Phase 1 Pocket 5,28.611935,77.295924,72,49,11,33,1,0,4,0,0,Review flagged candidates
+MCD Flats,28.727917,77.17781,15,126,0,0,0,0,126,0,0,Review flagged candidates
+Meena Bazaar,28.651069,77.235744,285,525,0,0,0,0,525,0,0,Review flagged candidates
+Meenakshi Garden,28.639235,77.104845,189,112,0,0,0,0,112,0,0,Review flagged candidates
+Mehrauli,28.521827,77.178325,1173,233,67,147,1,1,17,0,0,Review flagged candidates
+Middle Shankar Vihar,28.563773,77.140067,184,559,168,354,6,0,31,0,0,Review flagged candidates
+Mitraon,28.607419,76.945307,1,2375,1,2175,83,13,103,0,0,Review flagged candidates
+Model Town,28.707336,77.188521,1255,517,0,0,0,0,517,0,0,Review flagged candidates
+Mohammadpur,28.56539,77.186918,110,49,25,20,2,0,2,0,0,Review flagged candidates
+Mohit Nagar,28.609051,77.033532,279,172,104,0,3,0,3,0,62,Review flagged candidates
+Mori Gate,28.664202,77.22374,33,205,0,0,0,0,205,0,0,Review flagged candidates
+Moti Bagh,28.581921,77.172796,166,148,87,40,5,0,16,0,0,Review flagged candidates
+Moti Bagh (East),28.667617,77.184227,494,608,0,0,0,0,608,0,0,Review flagged candidates
+Moti Nagar,28.661726,77.139605,117,223,0,0,0,0,223,0,0,Review flagged candidates
+Moti Nagar Industrial Area,28.659292,77.148656,60,264,0,0,0,0,264,0,0,Review flagged candidates
+Multani Dhanda,28.647278,77.210628,418,850,0,0,0,0,850,0,0,Review flagged candidates
+Mundhela Kalan,28.611791,76.895266,2,892,6,832,18,0,36,0,0,Review flagged candidates
+Mundhela Khurd,28.617755,76.89098,1,655,0,622,11,1,21,0,0,Review flagged candidates
+Mundka,28.680394,77.030427,3,429,0,0,0,0,429,0,0,Review flagged candidates
+Mundka,28.681928,77.030812,371,6204,0,0,0,0,6204,0,0,Review flagged candidates
+Mundka,28.679462,77.031307,17,1147,0,0,0,0,1147,0,0,Review flagged candidates
+Mungeshpur,28.818087,76.972546,5,1032,3,951,49,0,29,0,0,Review flagged candidates
+Nabi Karim,28.650722,77.215356,72,204,0,0,0,0,204,0,0,Review flagged candidates
+Najafgarh,28.612303,76.982391,157,3905,76,3566,161,3,99,0,0,Review flagged candidates
+Nanak Chand Basti,28.571931,77.225814,7,144,3,126,8,0,5,2,0,Review flagged candidates
+Nand Nagari,28.697516,77.3068,745,5596,0,0,0,0,5596,0,0,Review flagged candidates
+Nangal Raya,28.607007,77.11565,172,702,112,549,9,0,32,0,0,Review flagged candidates
+Nangloi,28.682783,77.067016,228,3380,0,0,0,0,3380,0,0,Review flagged candidates
+Nangloi Extension,28.678307,77.051352,192,2478,0,0,0,0,2478,0,0,Review flagged candidates
+Nankheri,28.520079,76.984824,72,2222,80,2033,37,2,70,0,0,Review flagged candidates
+Naraina,28.626455,77.134967,89,156,0,0,0,0,156,0,0,Review flagged candidates
+Naraina Industrial Area - I,28.632105,77.137065,328,632,0,0,0,0,632,0,0,Review flagged candidates
+Naraina Industrial Area - II,28.644372,77.145982,96,193,0,0,0,0,193,0,0,Review flagged candidates
+Naraina Loha Mandi,28.639736,77.141519,154,397,0,0,0,0,397,0,0,Review flagged candidates
+Naraina Vihar,28.627336,77.140317,170,268,0,0,0,0,268,0,0,Review flagged candidates
+Naraina Village,28.622054,77.138644,166,283,31,94,0,0,158,0,0,Review flagged candidates
+Narela,28.84261,77.091834,35,7979,34,7392,265,2,285,1,0,Review flagged candidates
+Naresh Colony,28.752032,77.170714,72,180,0,0,0,0,180,0,0,Review flagged candidates
+Narmada Apartments,28.526928,77.248063,145,160,44,111,1,0,4,0,0,Review flagged candidates
+Naveen Shahdara,28.677339,77.286014,116,201,0,0,0,0,201,0,0,Review flagged candidates
+Navjeevan Apartments,28.603224,77.083515,93,215,40,165,1,0,9,0,0,Review flagged candidates
+Navjeevan Camp,28.531664,77.259254,7,52,5,43,3,0,0,1,0,Review flagged candidates
+Navjeevan Vihar,28.533004,77.200783,172,143,42,91,2,0,8,0,0,Review flagged candidates
+Nawada,28.624347,77.041196,1661,2400,0,0,0,0,2400,0,0,Review flagged candidates
+Naya Bazaar,28.658173,77.219511,293,82,0,0,0,0,82,0,0,Review flagged candidates
+Neb Sarai,28.505502,77.201495,816,363,186,154,9,0,14,0,0,Review flagged candidates
+Neeti Bagh,28.559253,77.216166,88,94,65,26,0,0,3,0,0,Review flagged candidates
+Nehru Kutia,28.674144,77.207924,25,69,0,0,0,0,69,0,0,Review flagged candidates
+Nehru Nagar,28.568509,77.251384,26,228,17,199,3,0,9,0,0,Review flagged candidates
+Netaji Nagar,28.574029,77.18482,33,64,30,30,0,0,4,0,0,Review flagged candidates
+Netaji Nagar Market,28.575271,77.187851,219,354,154,171,7,0,22,0,0,Review flagged candidates
+Netaji Subhash Place,28.692451,77.150104,112,405,0,0,0,0,405,0,0,Review flagged candidates
+New Ashok Nagar,28.59356,77.308133,291,1712,165,1423,52,8,64,0,0,Review flagged candidates
+New Ashok Park,28.671458,77.152648,75,91,0,0,0,0,91,0,0,Review flagged candidates
+New Chandrawal,28.680264,77.205585,215,174,0,0,0,0,174,0,0,Review flagged candidates
+New Chandrawal,28.695643,77.225687,14,123,0,0,0,0,123,0,0,Review flagged candidates
+New Friends Colony,28.567101,77.269765,360,291,194,83,4,0,10,0,0,Review flagged candidates
+New Gupta Colony,28.692783,77.195732,0,53,0,0,0,0,53,0,0,Review flagged candidates
+New Lahore Mohalla,28.644184,77.273593,29,241,0,0,0,0,241,0,0,Review flagged candidates
+New Lines,28.680458,77.202419,182,73,0,0,0,0,73,0,0,Review flagged candidates
+New Moti Nagar,28.663722,77.142877,7,182,0,0,0,0,182,0,0,Review flagged candidates
+New Patel Nagar,28.652422,77.155368,6,113,0,0,0,0,113,0,0,Review flagged candidates
+New Ranjeet Nagar,28.646458,77.158939,13,190,0,0,0,0,190,0,0,Review flagged candidates
+Nilgiri Apartments,28.526264,77.250796,7,13,1,10,1,0,1,0,0,Review flagged candidates
+Nishat Park,28.618469,77.027818,240,2156,0,0,0,0,2156,0,0,Review flagged candidates
+Nizamuddin,28.590942,77.242333,59,346,67,261,3,0,15,0,0,Review flagged candidates
+Nizamuddin East,28.589668,77.250387,226,338,133,192,2,0,11,0,0,Review flagged candidates
+Nizamuddin West,28.588365,77.244955,645,430,295,117,1,0,17,0,0,Review flagged candidates
+Noor Nagar,28.557621,77.287344,133,323,45,255,6,0,17,0,0,Review flagged candidates
+North Campus,28.689097,77.21347,124,145,0,0,0,0,145,0,0,Review flagged candidates
+North Moti Bagh,28.581834,77.17693,358,502,258,194,6,0,44,0,0,Review flagged candidates
+Okhla,28.559718,77.27808,70,171,53,103,5,0,10,0,0,Review flagged candidates
+Okhla Phase II,28.536614,77.275622,1036,618,214,370,2,0,31,1,0,Review flagged candidates
+Okhla Phase III,28.551542,77.269417,102,227,78,134,2,0,13,0,0,Review flagged candidates
+Okhla Village,28.563661,77.289053,24,493,18,445,8,4,17,1,0,Review flagged candidates
+Old Delhi,28.659054,77.227589,166,87,0,0,0,0,87,0,0,Review flagged candidates
+Old Gupta Colony,28.692253,77.199303,16,95,0,0,0,0,95,0,0,Review flagged candidates
+Old Market,28.699809,77.221573,102,119,0,0,0,0,119,0,0,Review flagged candidates
+Old Selampur West,28.666989,77.268288,77,91,0,0,0,0,91,0,0,Review flagged candidates
+Onkar Nagar,28.674339,77.160628,7,83,0,0,0,0,83,0,0,Review flagged candidates
+"Outram Line, Guru Tegh Bahadur Nagar",28.702718,77.207883,316,386,0,0,0,0,386,0,0,Review flagged candidates
+Paharganj,28.641498,77.214059,206,629,0,0,0,0,629,0,0,Review flagged candidates
+Pahari Dhiraj,28.65861,77.209613,173,175,0,0,0,0,175,0,0,Review flagged candidates
+Pakistani Jhuggi,28.723354,77.178611,67,250,0,0,0,0,250,0,0,Review flagged candidates
+Palam,28.591892,77.082824,1513,916,233,622,19,0,25,0,17,Review flagged candidates
+Palam Extension,28.587718,77.070538,464,248,158,0,1,0,4,0,85,Review flagged candidates
+Palam Village,28.58844,77.078243,1382,509,261,22,4,0,20,2,200,Review flagged candidates
+Palika Niketan,28.636964,77.208816,497,623,0,0,0,0,623,0,0,Review flagged candidates
+Panchsheel Enclave,28.544051,77.229139,348,191,89,92,4,0,6,0,0,Review flagged candidates
+Panchsheel Park,28.543354,77.214076,214,170,120,47,0,0,3,0,0,Review flagged candidates
+Panchvati,28.71461,77.173507,119,154,0,0,0,0,154,0,0,Review flagged candidates
+Pandara Park,28.606773,77.229417,236,439,245,160,3,2,29,0,0,Review flagged candidates
+Pandav Nagar,28.619552,77.283037,513,11,0,8,0,0,3,0,0,Review flagged candidates
+Paprawat,28.588126,76.978178,4,3668,4,3431,102,0,131,0,0,Review flagged candidates
+Paschim Vihar,28.669578,77.095957,3097,2340,0,0,0,0,2340,0,0,Review flagged candidates
+Patel Garden,28.617697,77.030824,304,79,0,0,0,0,79,0,0,Review flagged candidates
+Patel Garden,28.617188,77.030935,223,0,0,0,0,0,0,0,0,No independent detections; check coverage
+Patel Nagar,28.649621,77.164362,31,336,0,0,0,0,336,0,0,Review flagged candidates
+Patparganj,28.611592,77.290562,80,211,61,136,2,0,12,0,0,Review flagged candidates
+Patrachar,28.705,77.221106,330,283,0,0,0,0,283,0,0,Review flagged candidates
+Phase 1,28.604646,77.036252,159,96,72,0,0,0,10,0,14,Review flagged candidates
+Pilanji,28.579011,77.200943,392,458,223,218,7,0,10,0,0,Review flagged candidates
+Pir Ganj,28.575318,77.22035,31,128,13,104,0,0,11,0,0,Review flagged candidates
+Pitampura,28.699513,77.130104,2193,1205,0,0,0,0,1205,0,0,Review flagged candidates
+Pochanpur,28.562614,77.046714,1008,662,432,0,5,0,13,0,212,Review flagged candidates
+"Pocket - 4, Mayur Vihar Phase 1",28.603072,77.292493,273,712,220,457,8,1,26,0,0,Review flagged candidates
+Pocket 3,28.603653,77.016947,178,424,111,241,37,0,10,0,25,Review flagged candidates
+"Pocket 3, Mayur Vihar Phase 1",28.605029,77.298718,222,356,83,228,15,0,30,0,0,Review flagged candidates
+Pocket 5,28.593321,77.046092,182,85,56,0,0,0,6,0,23,Review flagged candidates
+Pocket A,28.555671,77.278427,24,64,12,44,0,4,4,0,0,Review flagged candidates
+Pocket A,28.595567,77.034182,100,87,64,0,0,0,11,0,12,Review flagged candidates
+Pocket A2,28.587729,77.028031,149,79,59,0,0,0,1,0,19,Review flagged candidates
+"Pocket A2, Flat 1-40",28.610769,77.336321,472,742,244,448,12,0,38,0,0,Review flagged candidates
+Pocket B,28.554823,77.276513,33,63,6,51,0,0,6,0,0,Review flagged candidates
+Pocket B,28.58961,77.026787,20,22,12,0,0,0,1,0,9,Review flagged candidates
+Pocket M,28.53926,77.298423,128,141,41,90,4,0,6,0,0,Review flagged candidates
+Pocket N,28.537801,77.299061,19,83,7,71,0,0,5,0,0,Review flagged candidates
+Pocket-E,28.595451,77.026697,112,88,72,0,0,0,5,0,11,Review flagged candidates
+Prajapati Colony,28.522574,77.170202,289,260,65,173,1,0,21,0,0,Review flagged candidates
+Pratap Nagar,28.605917,77.293973,191,115,76,36,3,0,0,0,0,Review flagged candidates
+Preet Vihar,28.635383,77.289933,771,324,0,0,0,0,324,0,0,Review flagged candidates
+Prem Nagar,28.679668,77.19882,81,52,0,0,0,0,52,0,0,Review flagged candidates
+Prem Nagar,28.578516,77.219511,106,180,89,86,1,0,4,0,0,Review flagged candidates
+Prem Nagar,28.635375,77.095798,81,428,0,0,0,0,428,0,0,Review flagged candidates
+Prem Nagar,28.678588,77.1568,80,123,0,0,0,0,123,0,0,Review flagged candidates
+Press Colony,28.634206,77.123847,299,252,0,0,0,0,252,0,0,Review flagged candidates
+Press Enclave,28.52687,77.207393,552,132,34,91,1,0,5,1,0,Review flagged candidates
+Priyadarshini Vihar,28.691386,77.193524,16,88,0,0,0,0,88,0,0,Review flagged candidates
+Punjabi Bagh,28.671386,77.140718,873,857,0,0,0,0,857,0,0,Review flagged candidates
+Punjabi Bagh West,28.670321,77.142088,240,98,0,0,0,0,98,0,0,Review flagged candidates
+Punjabi Camp,28.725347,77.165209,0,5,0,0,0,0,5,0,0,Review flagged candidates
+Pushp Vihar,28.522711,77.223086,369,525,210,282,2,0,31,0,0,Review flagged candidates
+Pushpanjali Enclave,28.693877,77.112407,899,2068,0,0,0,0,2068,0,0,Review flagged candidates
+Qutab Institutional Area,28.539816,77.184055,147,243,116,109,1,0,16,1,0,Review flagged candidates
+Qutub Vihar,28.574874,77.027401,878,1726,316,1292,74,0,44,0,0,Review flagged candidates
+Qutubgarh,28.801014,76.959843,8,2595,2,2473,32,2,86,0,0,Review flagged candidates
+Rabindra Nagar,28.599004,77.223834,265,414,252,137,5,1,19,0,0,Review flagged candidates
+Raghu Nagar,28.610801,77.088591,251,508,45,440,9,0,13,1,0,Review flagged candidates
+Railway Colony,28.67209,77.144411,132,224,0,0,0,0,224,0,0,Review flagged candidates
+Raisina Hill,28.614152,77.204047,117,389,126,245,2,0,16,0,0,Review flagged candidates
+Raj Nagar II,28.581755,77.087294,2492,1758,481,1161,16,0,74,1,25,Review flagged candidates
+Raja Garden,28.652181,77.126305,243,314,0,0,0,0,314,0,0,Review flagged candidates
+Raja Vihar,28.751466,77.129213,522,2114,0,0,0,0,2114,0,0,Review flagged candidates
+Rajendar Parsad Colony,28.678386,77.316063,201,599,0,0,0,0,599,0,0,Review flagged candidates
+Rajendra Nagar,28.639733,77.183413,2922,2269,0,0,0,0,2269,0,0,Review flagged candidates
+Rajiv Nagar,28.744054,77.162423,4,74,0,0,0,0,74,0,0,Review flagged candidates
+Rajiv Nagar Extension,28.748227,77.165699,68,174,0,0,0,0,174,0,0,Review flagged candidates
+Rajouri Apartments,28.636924,77.125904,257,329,0,0,0,0,329,0,0,Review flagged candidates
+Rajouri Garden,28.645112,77.123933,968,606,0,0,0,0,606,0,0,Review flagged candidates
+Rajpura,28.687957,77.197401,64,57,0,0,0,0,57,0,0,Review flagged candidates
+Rakab Ganj,28.619661,77.203793,342,95,0,0,0,0,95,0,0,Review flagged candidates
+Ram Nagar,28.648245,77.215413,17,310,0,0,0,0,310,0,0,Review flagged candidates
+Ramakrishna Puram,28.565693,77.174644,60,129,45,74,2,0,8,0,0,Review flagged candidates
+Ramesh Nagar,28.650177,77.134333,562,502,0,0,0,0,502,0,0,Review flagged candidates
+Ramgarh,28.729588,77.161249,11,83,0,0,0,0,83,0,0,Review flagged candidates
+Ramphal Chowk,28.583455,77.071319,467,296,206,0,2,0,9,0,79,Review flagged candidates
+Rampura,28.676076,77.155086,35,99,0,0,0,0,99,0,0,Review flagged candidates
+Rampuri,28.535502,77.259961,218,134,25,104,1,0,4,0,0,Review flagged candidates
+Rana Pratap Bagh,28.686708,77.190783,382,242,0,0,0,0,242,0,0,Review flagged candidates
+Rangpuri,28.540036,77.119777,622,3410,376,2869,29,6,128,2,0,Review flagged candidates
+Ranjeet Nagar,28.645968,77.16293,29,381,0,0,0,0,381,0,0,Review flagged candidates
+Raota,28.524199,76.902133,3,1132,3,1052,24,2,51,0,0,Review flagged candidates
+Rattan Park,28.655664,77.134722,217,846,0,0,0,0,846,0,0,Review flagged candidates
+Ravi Nagar,28.648657,77.095843,57,372,0,0,0,0,372,0,0,Review flagged candidates
+Ravidas Camp,28.619953,77.286022,192,0,0,0,0,0,0,0,0,No independent detections; check coverage
+Ravidas Camp,28.625202,77.286022,541,149,0,0,0,0,149,0,0,Review flagged candidates
+Rawata Mor,28.599397,76.915998,12,1508,30,1381,55,0,42,0,0,Review flagged candidates
+Razapur,28.715903,77.125532,2284,1457,0,0,0,0,1457,0,0,Review flagged candidates
+Reids Line,28.693195,77.207818,205,128,0,0,0,0,128,0,0,Review flagged candidates
+Rohini,28.716209,77.117074,568,829,0,0,0,0,829,0,0,Review flagged candidates
+Rohit Kunj,28.691137,77.140391,1350,1216,0,0,0,0,1216,0,0,Review flagged candidates
+Roop Nagar,28.683726,77.19889,227,166,0,0,0,0,166,0,0,Review flagged candidates
+Sadar Bazar,28.659776,77.211634,42,77,0,0,0,0,77,0,0,Review flagged candidates
+Sadar Bazar,28.594758,77.122317,708,915,353,498,4,0,60,0,0,Review flagged candidates
+Sadhna Enclave,28.540079,77.215274,248,167,97,67,0,0,3,0,0,Review flagged candidates
+Sadiq Nagar,28.557448,77.226268,148,154,104,37,1,0,12,0,0,Review flagged candidates
+Safdarjung,28.592968,77.210902,470,851,438,363,5,5,40,0,0,Review flagged candidates
+Safdarjung Enclave,28.565022,77.192558,475,241,81,145,3,0,11,1,0,Review flagged candidates
+Safeda Basti,28.655383,77.264697,37,345,0,0,0,0,345,0,0,Review flagged candidates
+Said-ul-Ajaib,28.517336,77.202599,1621,439,208,214,7,0,9,1,0,Review flagged candidates
+Saidulajaib Extension,28.51331,77.195855,64,121,24,85,2,2,8,0,0,Review flagged candidates
+Sainik Farms,28.506776,77.218571,4339,3297,1742,1369,63,2,119,2,0,Review flagged candidates
+Saket,28.524412,77.213724,697,293,90,187,3,2,11,0,0,Review flagged candidates
+Samaipur Badli,28.746729,77.143789,79,489,0,0,0,0,489,0,0,Review flagged candidates
+Samalkha,28.53461,77.089487,1739,1599,453,1053,7,1,84,1,0,Review flagged candidates
+Samaspur,28.613758,77.284865,102,247,60,177,2,0,8,0,0,Review flagged candidates
+Samaspur Khalsa,28.580968,76.907282,2,2076,2,1983,29,0,62,0,0,Review flagged candidates
+Sangam Vihar,28.505711,77.248468,2182,2515,290,2018,128,1,77,1,0,Review flagged candidates
+Sanjay Basti,28.705686,77.223691,95,435,0,0,0,0,435,0,0,Review flagged candidates
+Sanjay Colony,28.432816,77.227937,32,2623,24,2392,122,0,84,1,0,Review flagged candidates
+Sanjay Colony,28.539578,77.274198,215,122,38,77,2,0,4,1,0,Review flagged candidates
+Sanjay Enclave,28.732628,77.158992,15,100,0,0,0,0,100,0,0,Review flagged candidates
+Sanjay Gandhi Transport Nagar,28.73913,77.149978,346,639,0,0,0,0,639,0,0,Review flagged candidates
+Sanjay Nagar,28.720769,77.168337,88,221,0,0,0,0,221,0,0,Review flagged candidates
+Sannaiyat Lines,28.588715,77.124971,40,481,31,429,3,0,18,0,0,Review flagged candidates
+Sant Nagar,28.554834,77.249519,683,293,100,176,6,0,10,1,0,Review flagged candidates
+Sant Nagar,28.646989,77.091209,1,87,0,0,0,0,87,0,0,Review flagged candidates
+Santgarh,28.647307,77.088775,0,48,0,0,0,0,48,0,0,Review flagged candidates
+Sanwal Nagar,28.559426,77.227695,37,67,35,28,0,0,4,0,0,Review flagged candidates
+Sarai Danish Mand Khan,28.679079,77.204791,87,49,0,0,0,0,49,0,0,Review flagged candidates
+Sarai Rohilla,28.667874,77.190268,490,786,0,0,0,0,786,0,0,Review flagged candidates
+Sarangpur,28.541769,76.886771,0,421,0,398,5,1,17,0,0,Review flagged candidates
+Saraswati Enclave,28.615917,76.96581,2,4532,2,4140,264,0,125,1,0,Review flagged candidates
+Saraswati Garden Extension,28.645444,77.137982,212,176,0,0,0,0,176,0,0,Review flagged candidates
+Sarita Vihar,28.53348,77.293524,619,890,417,429,10,0,32,2,0,Review flagged candidates
+Sarojini Nagar,28.574477,77.196313,381,284,67,183,6,1,27,0,0,Review flagged candidates
+Sarojini Park,28.645256,77.278783,155,478,0,0,0,0,478,0,0,Review flagged candidates
+Sarup Nagar,28.67831,77.156104,42,186,0,0,0,0,186,0,0,Review flagged candidates
+Sarvapriya Vihar,28.542235,77.207348,42,50,10,36,3,0,1,0,0,Review flagged candidates
+Sarvodaya Enclave,28.537408,77.201859,82,71,4,64,0,0,3,0,0,Review flagged candidates
+Satbari,28.482971,77.187323,428,1124,227,828,21,0,48,0,0,Review flagged candidates
+Satya Niketan,28.587462,77.168959,480,310,183,108,4,0,15,0,0,Review flagged candidates
+Savitri Nagar,28.534379,77.230211,341,225,79,136,7,0,3,0,0,Review flagged candidates
+Savitri Nagar,28.539549,77.218775,175,107,31,70,1,0,5,0,0,Review flagged candidates
+SBI Colony,28.694159,77.190947,54,164,0,0,0,0,164,0,0,Review flagged candidates
+Sector 1,28.562801,77.183912,111,167,115,39,2,1,10,0,0,Review flagged candidates
+Sector 1,28.596502,77.074325,239,179,100,34,1,0,4,0,40,Review flagged candidates
+Sector 10,28.570148,77.176047,51,100,35,58,5,0,2,0,0,Review flagged candidates
+Sector 10,28.718838,77.11381,1788,4868,0,0,0,0,4868,0,0,Review flagged candidates
+Sector 10,28.584314,77.057695,167,132,110,0,1,0,9,0,12,Review flagged candidates
+Sector 11,28.58948,77.049945,177,118,79,0,0,0,4,2,33,Review flagged candidates
+Sector 12,28.574437,77.175098,138,148,50,87,2,0,9,0,0,Review flagged candidates
+Sector 12,28.594653,77.042215,110,72,51,0,2,0,6,0,13,Review flagged candidates
+Sector 13,28.572563,77.182202,31,52,12,37,0,0,3,0,0,Review flagged candidates
+Sector 13,28.599458,77.035004,78,46,32,0,0,0,7,0,7,Review flagged candidates
+Sector 14,28.604047,77.028914,73,81,70,0,0,0,4,0,7,Review flagged candidates
+Sector 15,28.60635,77.025699,164,164,52,0,4,0,6,0,102,Review flagged candidates
+Sector 16,28.616361,77.024051,287,315,4,0,0,0,307,0,4,Review flagged candidates
+Sector 16A Dwarka,28.593982,77.023777,61,87,63,0,0,0,6,0,18,Review flagged candidates
+Sector 16B Dwarka,28.603,77.020346,144,141,119,0,2,0,2,0,18,Review flagged candidates
+Sector 16C,28.592144,77.020755,56,56,46,2,1,0,3,0,4,Review flagged candidates
+Sector 16D Dwarka,28.587415,77.023155,99,191,70,112,5,0,4,0,0,Review flagged candidates
+Sector 17,28.592635,77.027466,16,6,1,0,0,0,0,0,5,Review flagged candidates
+Sector 18,28.586361,77.034636,114,44,32,0,1,0,5,0,6,Review flagged candidates
+Sector 19,28.576069,77.046648,200,50,28,0,1,0,1,0,20,Review flagged candidates
+Sector 2,28.559134,77.184885,119,188,109,60,5,0,14,0,0,Review flagged candidates
+Sector 2,28.59874,77.068685,270,160,62,77,1,0,4,0,16,Review flagged candidates
+Sector 20,28.571162,77.058665,14,8,1,0,0,0,0,0,7,Review flagged candidates
+Sector 21,28.558195,77.063458,130,90,73,1,1,0,2,0,13,Review flagged candidates
+Sector 22,28.557755,77.057511,98,107,79,0,2,0,4,0,22,Review flagged candidates
+Sector 23,28.562758,77.049098,463,128,79,0,2,0,3,1,43,Review flagged candidates
+Sector 24,28.562978,77.033139,182,170,71,40,7,3,10,0,39,Review flagged candidates
+Sector 25,28.551451,77.040464,182,82,68,0,0,0,8,0,6,Review flagged candidates
+Sector 26,28.545296,77.049728,274,129,84,0,0,0,8,1,36,Review flagged candidates
+Sector 27,28.538419,77.042718,717,667,166,454,5,0,34,1,7,Review flagged candidates
+Sector 28,28.542372,77.033867,187,294,115,126,12,0,5,0,36,Review flagged candidates
+Sector 29,28.546711,77.022346,44,185,39,133,2,2,7,0,2,Review flagged candidates
+Sector 3,28.555314,77.181609,160,352,116,199,3,0,34,0,0,Review flagged candidates
+Sector 3,28.607513,77.043634,106,44,35,0,1,0,0,0,8,Review flagged candidates
+Sector 4,28.631209,77.208861,370,384,0,0,0,0,384,0,0,Review flagged candidates
+Sector 4,28.601736,77.049184,580,322,180,113,2,0,13,0,14,Review flagged candidates
+Sector 5,28.562025,77.174186,242,391,251,118,3,0,19,0,0,Review flagged candidates
+Sector 5,28.597469,77.056763,434,287,153,115,2,0,6,0,11,Review flagged candidates
+Sector 6,28.565924,77.171728,95,245,61,157,6,0,21,0,0,Review flagged candidates
+Sector 6,28.592502,77.06484,8,80,5,0,0,0,6,0,69,Review flagged candidates
+Sector 7,28.568935,77.169074,206,241,132,87,2,0,20,0,0,Review flagged candidates
+Sector 7,28.587173,77.067164,86,63,39,0,0,0,9,0,15,Review flagged candidates
+Sector 8,28.572177,77.166153,238,264,197,50,2,0,15,0,0,Review flagged candidates
+Sector 8,28.57109,77.07246,284,97,58,0,0,0,13,0,26,Review flagged candidates
+Sector 9,28.573823,77.171229,111,125,64,49,1,0,11,0,0,Review flagged candidates
+Sector 9,28.578798,77.065086,105,65,48,0,0,0,7,0,10,Review flagged candidates
+Seelampur,28.670653,77.264358,171,617,0,0,0,0,617,0,0,Review flagged candidates
+Shadipur,28.652603,77.153638,16,176,0,0,0,0,176,0,0,Review flagged candidates
+Shadipur,28.648516,77.160722,10,90,0,0,0,0,90,0,0,Review flagged candidates
+Shahbad Muhammadpur,28.557047,77.07208,528,587,160,400,4,1,22,0,0,Review flagged candidates
+Shahdara,28.677303,77.290346,139,389,0,0,0,0,389,0,0,Review flagged candidates
+Shaheen Bagh,28.546643,77.300812,313,419,89,293,15,0,22,0,0,Review flagged candidates
+Shahpur Jat,28.548329,77.214104,146,119,44,66,1,0,7,1,0,Review flagged candidates
+Shahpura,28.649282,77.089519,56,192,0,0,0,0,192,0,0,Review flagged candidates
+Shakarpur,28.628076,77.279376,667,676,0,0,0,0,676,0,0,Review flagged candidates
+Shalimar Bagh,28.70813,77.161188,2939,1399,0,0,0,0,1399,0,0,Review flagged candidates
+Shankar Market,28.633968,77.223744,89,180,0,0,0,0,180,0,0,Review flagged candidates
+Shankar Range Colony,28.56852,77.141323,555,1143,489,588,7,0,58,1,0,Review flagged candidates
+Shankar Vihar,28.55744,77.139667,50,137,42,86,1,0,8,0,0,Review flagged candidates
+Shanti Nagar,28.676585,77.166055,147,230,0,0,0,0,230,0,0,Review flagged candidates
+Shantiniketan,28.577072,77.169646,169,158,124,29,0,0,5,0,0,Review flagged candidates
+Sharda Puri,28.64656,77.129961,240,373,0,0,0,0,373,0,0,Review flagged candidates
+Shashi Garden,28.610581,77.294685,33,82,14,64,3,0,1,0,0,Review flagged candidates
+Shastri Nagar,28.643953,77.2761,33,99,0,0,0,0,99,0,0,Review flagged candidates
+Shiv Vatika,28.704704,77.223438,74,73,0,0,0,0,73,0,0,Review flagged candidates
+Shivaji Enclave,28.613303,77.025949,278,101,50,0,1,0,2,0,48,Review flagged candidates
+Shivaji Park,28.682166,77.286832,17,126,0,0,0,0,126,0,0,Review flagged candidates
+Shivaji Place,28.651657,77.121703,157,337,0,0,0,0,337,0,0,Review flagged candidates
+Shivalik,28.535375,77.208108,590,157,67,84,2,0,3,1,0,Review flagged candidates
+Shrinagar Colony,28.680433,77.186468,438,369,0,0,0,0,369,0,0,Review flagged candidates
+Shumran Lines,28.584545,77.121945,572,1959,394,1446,10,0,109,0,0,Review flagged candidates
+Shyam Vihar,28.591718,77.000096,1341,5307,651,4220,284,2,150,0,0,Review flagged candidates
+Siddharth Enclave,28.574119,77.259859,233,606,146,426,7,0,27,0,0,Review flagged candidates
+Siraspur,28.758054,77.129798,524,2674,19,1791,7,0,857,0,0,Review flagged candidates
+Siri,28.547845,77.218648,215,167,61,100,1,0,5,0,0,Review flagged candidates
+Sita Ram Bazaar,28.64757,77.227462,78,182,0,0,0,0,182,0,0,Review flagged candidates
+Soami Nagar,28.542588,77.224288,173,117,38,73,0,0,6,0,0,Review flagged candidates
+South Extension,28.568108,77.222194,128,120,69,46,0,0,5,0,0,Review flagged candidates
+South Extension I,28.570567,77.220382,442,203,117,78,4,0,4,0,0,Review flagged candidates
+South Extension II,28.566834,77.220084,231,139,51,84,0,0,4,0,0,Review flagged candidates
+South Moti Bagh,28.582679,77.169646,185,115,70,37,1,0,7,0,0,Review flagged candidates
+South Patel Nagar,28.64461,77.167732,213,619,0,0,0,0,619,0,0,Review flagged candidates
+Sriniwaspuri,28.56522,77.254706,78,127,28,90,2,0,7,0,0,Review flagged candidates
+Sriniwaspuri Extension,28.563375,77.260059,862,310,129,168,2,0,11,0,0,Review flagged candidates
+SSI Jhuggi,28.728592,77.157258,36,136,0,0,0,0,136,0,0,Review flagged candidates
+State Bank Nagar,28.660888,77.094174,651,366,0,0,0,0,366,0,0,Review flagged candidates
+Subash Park Extension,28.677863,77.277789,149,511,0,0,0,0,511,0,0,Review flagged candidates
+Subhash Nagar,28.636347,77.115213,436,327,0,0,0,0,327,0,0,Review flagged candidates
+Sudarshan Park,28.661498,77.133986,915,1665,0,0,0,0,1665,0,0,Review flagged candidates
+Sultanpur,28.495874,77.160644,1875,3415,841,2372,47,16,136,3,0,Review flagged candidates
+Sultanpuri,28.699657,77.066284,4255,10764,0,0,0,0,10764,0,0,Review flagged candidates
+Sunder Nagar,28.601646,77.242117,264,558,273,260,11,0,14,0,0,Review flagged candidates
+Sunder Vihar,28.663014,77.088399,1488,1742,0,0,0,0,1742,0,0,Review flagged candidates
+Suraj Vihar,28.612827,77.031834,313,96,52,0,0,0,5,0,39,Review flagged candidates
+Surakhpur,28.625653,76.942902,11,1231,18,1135,40,1,37,0,0,Review flagged candidates
+Surat Vihar Village,28.751087,77.180722,197,2164,0,0,0,0,2164,0,0,Review flagged candidates
+Swami Shraddhanand Colony,28.747585,77.158984,5,84,0,0,0,0,84,0,0,Review flagged candidates
+Swaroop Nagar,28.759643,77.151695,435,1470,2,972,12,0,483,1,0,Review flagged candidates
+Swaroop Nagar Extension,28.751224,77.155462,195,309,0,0,0,0,309,0,0,Review flagged candidates
+Swaroop Vihar Extension,28.759332,77.173266,85,491,0,115,0,0,376,0,0,Review flagged candidates
+Syndicate Enclave,28.61144,77.087389,153,115,6,104,2,0,3,0,0,Review flagged candidates
+Tagore Garden,28.647379,77.112288,664,445,0,0,0,0,445,0,0,Review flagged candidates
+Tagore Garden Extension,28.651805,77.115078,435,1596,0,0,0,0,1596,0,0,Review flagged candidates
+Taimur Nagar,28.571888,77.269376,108,247,69,164,3,0,11,0,0,Review flagged candidates
+Tajpur Khurd,28.576368,77.011998,313,939,137,749,34,0,19,0,0,Review flagged candidates
+Tara Market,28.498549,77.191012,357,405,56,321,11,0,17,0,0,Review flagged candidates
+Tartarpur,28.645419,77.113748,540,525,0,0,0,0,525,0,0,Review flagged candidates
+Teliwara,28.661527,77.214816,50,280,0,0,0,0,280,0,0,Review flagged candidates
+Tibetan Colony,28.701253,77.228456,136,192,0,0,0,0,192,0,0,Review flagged candidates
+Tigri,28.511718,77.240939,275,929,97,766,35,0,30,1,0,Review flagged candidates
+Tihar,28.634635,77.10711,124,343,0,0,0,0,343,0,0,Review flagged candidates
+Tilak Nagar,28.64043,77.091838,28,362,0,0,0,0,362,0,0,Review flagged candidates
+Tilak Nagar Industrial Area,28.641671,77.104791,350,454,0,0,0,0,454,0,0,Review flagged candidates
+Tis Hazari,28.666152,77.218117,136,549,0,0,0,0,549,0,0,Review flagged candidates
+Todapur,28.621729,77.15864,89,551,4,31,0,0,516,0,0,Review flagged candidates
+Transit Camp,28.609996,77.023753,279,318,115,0,8,0,16,0,179,Review flagged candidates
+Trilok Puri,28.606675,77.308775,307,836,158,564,40,1,70,3,0,Review flagged candidates
+Tughlakabad,28.512632,77.267033,1472,1310,293,937,13,0,66,1,0,Review flagged candidates
+Tughlakabad Extension,28.522834,77.259082,69,425,13,395,8,0,8,1,0,Review flagged candidates
+Tyagraj Nagar,28.577755,77.219393,18,41,20,21,0,0,0,0,0,Compared; not field verified
+Uday Park,28.560303,77.219519,36,117,16,94,2,0,5,0,0,Review flagged candidates
+Upper Shankar Vihar,28.558567,77.141724,30,79,27,49,1,0,2,0,0,Review flagged candidates
+Uttam Nagar,28.621523,77.061106,638,84,0,0,0,0,84,0,0,Review flagged candidates
+Uttam Nagar East,28.619715,77.065699,813,47,0,0,0,0,47,0,0,Review flagged candidates
+Uttam Nagar West,28.620014,77.055532,1472,483,49,156,2,0,276,0,0,Review flagged candidates
+Vakilpura,28.652144,77.232247,36,19,0,0,0,0,19,0,0,Review flagged candidates
+Valmiki Colony,28.666971,77.260873,154,477,0,0,0,0,477,0,0,Review flagged candidates
+Vasant Kunj,28.529249,77.154133,1912,2017,673,1226,23,2,93,0,0,Review flagged candidates
+Vasant Vihar,28.560292,77.162849,1089,1197,666,453,10,1,67,0,0,Review flagged candidates
+Victoria Gardens,28.705935,77.177413,28,134,0,0,0,0,134,0,0,Review flagged candidates
+Vidya Vihar,28.690679,77.098624,739,3748,0,0,0,0,3748,0,0,Review flagged candidates
+Vidyut Vihar,28.579986,77.265344,99,301,62,202,5,12,20,0,0,Review flagged candidates
+Vijay Colony,28.758704,77.172575,180,403,0,0,0,0,403,0,0,Review flagged candidates
+Vijay Enclave,28.606581,77.079875,650,529,132,372,8,0,16,1,0,Review flagged candidates
+Vijay Mandal Enclave Block 5,28.541137,77.204832,155,34,17,15,0,0,2,0,0,Review flagged candidates
+Vijay Nagar,28.691556,77.201691,41,138,0,0,0,0,138,0,0,Review flagged candidates
+Vikaspuri,28.638643,77.073139,1112,2091,0,0,0,0,2091,0,0,Review flagged candidates
+Vikram Vihar,28.564123,77.23727,253,110,39,70,0,0,1,0,0,Review flagged candidates
+Vikrant Enclave,28.631852,77.118301,419,280,0,0,0,0,280,0,0,Review flagged candidates
+Vinobapuri,28.566975,77.249192,402,143,72,68,0,0,3,0,0,Review flagged candidates
+Vir Nagar Jain Colony,28.685119,77.193789,149,86,0,0,0,0,86,0,0,Review flagged candidates
+Vishal Enclave,28.648874,77.118898,389,301,0,0,0,0,301,0,0,Review flagged candidates
+Vishnu Garden,28.652433,77.100059,179,807,0,0,0,0,807,0,0,Review flagged candidates
+Vishwakarma Colony,28.501036,77.28583,775,1525,308,1110,28,2,76,1,0,Review flagged candidates
+Vishwanath Puri,28.741043,77.161703,12,11,0,0,0,0,11,0,0,Review flagged candidates
+Vishwas Nagar,28.664437,77.294959,147,934,0,0,0,0,934,0,0,Review flagged candidates
+Vivek Vihar,28.668036,77.31947,1094,689,0,0,0,0,689,0,0,Review flagged candidates
+Vivekanand Puri,28.668354,77.186513,149,64,0,0,0,0,64,0,0,Review flagged candidates
+Ware Housing Scheme Block 2,28.642181,77.138436,106,198,0,0,0,0,198,0,0,Review flagged candidates
+Ware Housing Scheme Furniture Block,28.645798,77.14181,132,231,0,0,0,0,231,0,0,Review flagged candidates
+Wazir Nagar,28.570498,77.225519,72,110,43,63,1,0,3,0,0,Review flagged candidates
+Wazirabad,28.729762,77.221282,2062,5598,0,4,0,2,5592,0,0,Review flagged candidates
+West Block,28.567072,77.178051,29,80,33,37,2,0,8,0,0,Review flagged candidates
+West End,28.574762,77.163065,296,392,171,203,3,0,15,0,0,Review flagged candidates
+West Jyoti Nagar,28.690321,77.290252,124,646,0,0,0,0,646,0,0,Review flagged candidates
+West Patel Nagar,28.651928,77.162922,197,472,0,0,0,0,472,0,0,Review flagged candidates
+West Vinod Nagar,28.623134,77.296685,467,58,0,0,0,0,58,0,0,Review flagged candidates
+Widow Colony,28.642881,77.089622,23,164,0,0,0,0,164,0,0,Review flagged candidates
+Willingdon Crescent,28.609491,77.195303,343,598,311,249,2,0,36,0,0,Review flagged candidates
+Yamuna Apartments,28.52731,77.252456,15,9,6,2,0,0,1,0,0,Review flagged candidates
+Yamuna Vihar,28.700372,77.272771,3,110,0,0,0,0,110,0,0,Review flagged candidates
+Yogendar Vihar,28.564588,77.142988,159,225,111,103,0,0,11,0,0,Review flagged candidates
+Yusuf Sarai Market,28.561025,77.207282,79,186,79,100,0,0,7,0,0,Review flagged candidates

@@ -116,17 +116,17 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 }
 
 #compare{position:fixed;right:calc(max(14px,env(safe-area-inset-right)) + 290px);top:max(12px,env(safe-area-inset-top));height:44px;font:650 13px system-ui;background:#326656}
-:is(#travel,#inspect,#journey,#busMenu26){padding:18px;border:1px solid #7293a4;border-radius:18px;background:#163248;color:#fff6dc;font:500 14px/1.45 system-ui;width:min(94vw,430px);max-height:92dvh;overflow:auto}
-:is(#travel,#inspect,#journey,#busMenu26),:is(#travel,#inspect,#journey,#busMenu26) *{touch-action:pan-y}
-:is(#travel,#inspect,#journey,#busMenu26)::backdrop{background:#061b2baf}
-:is(#travel,#inspect,#journey,#busMenu26) button,#travel select,#earth14{font:600 14px system-ui;padding:9px 10px;min-height:40px;border-radius:10px;border:1px solid #63849a;background:#24465b;color:#fff5e3;box-shadow:none;text-decoration:none}
+:is(#travel,#inspect,#journey){padding:18px;border:1px solid #7293a4;border-radius:18px;background:#163248;color:#fff6dc;font:500 14px/1.45 system-ui;width:min(94vw,430px);max-height:92dvh;overflow:auto}
+:is(#travel,#inspect,#journey),:is(#travel,#inspect,#journey) *{touch-action:pan-y}
+:is(#travel,#inspect,#journey)::backdrop{background:#061b2baf}
+:is(#travel,#inspect,#journey) button,#travel select,#earth14{font:600 14px system-ui;padding:9px 10px;min-height:40px;border-radius:10px;border:1px solid #63849a;background:#24465b;color:#fff5e3;box-shadow:none;text-decoration:none}
 #travel label,.row14{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
 #travel select{width:72%;font-size:16px}
 #vehicles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #travel h3{margin:15px 0 4px;border-top:1px solid #517082;padding-top:12px}
 #travel p,#inspect p,#journey p{color:#d7e8eb;margin:8px 0 12px}
 #travel button.chosen,#travel #board,#journey #skip14,#inspect #report14{background:#ffd374;color:#172f40}
-#travel #board,#findBus,#progress14{width:100%}
+#travel #board,#progress14{width:100%}
 #travel button:disabled{opacity:.5}
 #carriage{width:100%;height:auto;border-radius:10px}
 #inspect{width:min(96vw,980px)}
@@ -188,20 +188,7 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
  #journey .row14 button{min-height:38px;font-size:12px}
  #journey #progress14{margin:6px 0}
 }
-#busMenu26 label{display:block;margin:12px 0;color:#c4e0df}
-#busMenu26 :is(select,input){width:100%;min-width:0;padding:10px;border:1px solid #628498;border-radius:10px;background:#0e2839;color:white;font:16px system-ui;user-select:text}
-#busMenu26 select{margin-top:4px}
-#busMenu26 #board26,#travel #busTravel26,#mapBus26{width:100%;background:#ffda80;color:#163248;border-radius:10px;padding:12px}
-#busMenu26 #board26:disabled{opacity:.5}
-body:has(#journey.bus26[open]) :is(header,footer,#roam,#pad,#radar,#scene,#creditsBtn){visibility:hidden}
-#journey.bus26:not(.overview26)::backdrop{background:transparent}
-#journey.bus26:not(.overview26)[open]{display:block;position:fixed;inset:auto 0 max(8px,env(safe-area-inset-bottom));margin:0 auto;width:min(96vw,580px);padding:10px 12px}
-#journey.bus26:not(.overview26) #carriage{display:none}
-#journey.bus26 h2,#journey.bus26 #rideTo24{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-@media(max-height:520px){
- #journey.bus26:not(.overview26)[open]{width:48vw;left:auto;right:6px}
- #journey.bus26 h2{font-size:16px}
-}
+#metroTrip[hidden]{display:none}
 #info #earth34{display:inline-flex;align-items:center;color:#ffdf92;flex-shrink:0}
 @media(max-width:720px),(pointer:coarse){#info #earth34{font-size:0}#info #earth34:before{content:'Earth ↗';font-size:12px}#info:has(#earth34:not([hidden])){flex-wrap:wrap}#info:has(#earth34:not([hidden])) #selection{flex:1 0 100%;max-width:100%}}
 </style>
@@ -219,7 +206,7 @@ body:has(#journey.bus26[open]) :is(header,footer,#roam,#pad,#radar,#scene,#credi
 <dialog id="settings">
  <form method="dialog"><button class="close" aria-label="Close settings">×</button></form>
  <h2>Street settings</h2>
- <label>Light<select id="sky"><option value="day">Day</option><option value="delhi">Delhi time · IST</option><option value="cycle">Day &amp; night · 8 min</option><option value="dusk">Sunset</option><option value="night">Night</option></select></label>
+ <label>Light<select id="sky"><option value="day">Day</option><option value="delhi" selected>Delhi time · IST</option><option value="cycle">Day &amp; night · 8 min</option><option value="dusk">Sunset</option><option value="night">Night</option></select></label>
  <label>Weather<select id="weather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog">Winter fog</option></select></label>
  <label>Pixel detail<select id="detail23"><option value="auto">Auto · adaptive</option><option value="high">High · 2×</option><option value="light">Light · 1×</option></select></label>
  <label>Street activity<select id="activity"><option value="normal">Normal</option><option value="light">Light</option><option value="off">Off</option></select></label>
@@ -231,27 +218,18 @@ body:has(#journey.bus26[open]) :is(header,footer,#roam,#pad,#radar,#scene,#credi
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2>Get around</h2>
  <div id="vehicles"></div>
- <p>Manual driving · Use arrow keys, WASD or the joystick. Vehicles pass through traffic and scenery.</p>
+ <p>Use arrow keys, WASD or the joystick. You can pass through traffic and pedestrians. Buildings block your path.</p>
  <label>Traffic<select id="density"><option value="auto">Delhi time</option><option value="peak">Rush hour</option><option value="quiet">Off-peak</option></select></label>
- <button id="busTravel26">Ride a bus</button><h3>Metro</h3>
- <label>Board at<select id="origin"></select></label>
+ <h3>Metro</h3>
+ <p id="stationHint"></p>
+ <div id="metroTrip" hidden>
+ <label>Board at<select id="origin" disabled></select></label>
  <label>Ride to<select id="destination"></select></label>
  <p id="itinerary"></p>
  <button id="board">Ride metro</button>
- <h3>Nearest bus stop</h3><p id="routes14"></p>
- <button id="findBus">Show stop on map</button>
+ </div>
 </dialog>
-<dialog id="routesPanel"><form method="dialog"><button class="close">×</button></form><h2 id="stopTitle"></h2><p id="routeList"></p><button id="mapBus26">Ride from this stop</button></dialog>
-<dialog id="busMenu26" aria-labelledby="busTitle26">
- <form method="dialog"><button class="close" aria-label="Close">×</button></form>
- <h2 id="busTitle26">Delhi buses</h2>
- <div class="row14"><input type="search" id="search26" aria-label="Bus number or terminus" placeholder="Number or terminus · 764"><button id="nearby26">Nearby</button></div>
- <p id="near26"></p>
- <label>Route<select id="route26"></select></label>
- <label>Board at<select id="from26"></select></label>
- <label>Get off at<select id="to26"></select></label>
- <p id="notes26" role="status"></p><button id="board26">Board bus</button>
-</dialog>
+
 <dialog id="journey" aria-labelledby="next14">
  <div class="head24"><strong id="line14"></strong><span id="count24"></span></div>
  <h2 id="next14" aria-live="polite"></h2>
@@ -1807,7 +1785,7 @@ function tileScale23(){
  const scale=map?z:1
  const count=(1+Math.ceil(logicalW/(cell*scale)))*(1+Math.ceil(logicalH/(cell*scale)))
  if(count>(touchUI()?10:18))return 1
- if(!map&&prefs.detail23==='auto'&&(journey?.bus||ride&&pace>=185))return 1
+ if(!map&&prefs.detail23==='auto'&&(ride&&pace>=185))return 1
  if(map)return z>=1.8&&prefs.detail23!=='light'?2:1
  return resolution23
 }
@@ -2235,7 +2213,7 @@ function restore(){
  let [x,y]=start
  try{
   let [a,b,s,n,r,k]=JSON.parse(localStorage.getItem(saveKey))
-  if(Number.isFinite(a)&&Number.isFinite(b)&&!(a===501&&b===2241)&&(r&&['car','auto','scooter'].includes(k)?driveBounds(a,b):allowed(a,b))){x=a;y=b}
+  if(Number.isFinite(a)&&Number.isFinite(b)&&!(a===501&&b===2241)&&allowed(a,b)){x=a;y=b}
   if(s>=.5&&s<=2.5)view=s
   namesOn=localStorage.getItem('delhi.labels19')!=='off';ride=!!r;drive=['car','auto','scooter'].includes(k)?k:'cycle'
  }catch{}
@@ -2262,8 +2240,7 @@ function nearest(){
 }
 function enter(){
  if(map)return
- if(!room&&(metro15.length?metro15:stations).some(p=>dist(p)<80)){openTravel();return}
- if(!room){let bus=nearbyStop26();if(bus){busMenu26(bus);return}}
+ if(!room&&nearStation()>=0){openTravel();return}
  if(room){
   room=null;[player.x,player.y]=returnTo;player.dir=0
  }else{
@@ -2486,7 +2463,7 @@ function flash30(ox,oy){
 
 function advance(dx,dy){
  let x=player.x,y=player.y
- if(allowed(x+dx,y+dy)){if(blocked30(dx,dy))return false;player.x+=dx;player.y+=dy;return true}
+ if(allowed(x+dx,y+dy)){if(!ride&&blocked30(dx,dy))return false;player.x+=dx;player.y+=dy;return true}
  let best=0,bx=0,by=0
  function trial(u,v){
   let score=u*dx+v*dy
@@ -2508,15 +2485,28 @@ function advance(dx,dy){
   }else for(let f of nearby(x,y))if(['building','water','pool'].includes(f[0])&&x>=f.l-3&&x<=f.r+3&&y>=f.t-3&&y<=f.b+3)rim(f[1])
  }
  if(!best){trial(dx,0);trial(0,dy)}
- if(best&&blocked30(bx,by))return false
+ if(best&&!ride&&blocked30(bx,by))return false
  player.x+=bx;player.y+=by
  return best>0
 }
 function manualDrive(){
  return ride&&!room&&drive!=='cycle'
 }
-function driveBounds(x,y){
- return inside(x,y,delhiOnline?cityLine:dwarkaLine)
+// Sample the nose, sides and rear as well as the centre on every short step.
+function vehicleStep(dx,dy){
+ const x=player.x,y=player.y
+ if(!allowed(x+dx,y+dy))return false
+ const length=Math.hypot(dx,dy)
+ if(!length)return false
+ const u=dx/length,v=dy/length,r=drive==='car'?9:drive==='auto'?8:5,w=drive==='scooter'?1.7:4
+ for(const along of [-r,0,r])for(const across of [-w,0,w]){
+  if(!along&&!across)continue
+  const a=x+u*along-v*across,b=y+v*along+u*across
+  // Allow an existing overlap at spawn or after turning to clear.
+  if(!allowed(a+dx,b+dy)&&allowed(a,b))return false
+ }
+ player.x+=dx;player.y+=dy
+ return true
 }
 function dismountPoint(){
  if(!manualDrive()||allowed(player.x,player.y))return
@@ -2551,14 +2541,8 @@ function update(dt){
   const carBoost=ride&&!room&&drive==='car'?1.35:1
   pace=Math.min(speed,pace+dt*acceleration*carBoost)
   let travel=Math.min(targetWalk?len:Infinity,pace*dt),steps=Math.ceil(travel/1.05)
-  if(manualDrive()){
-   const x=fromX+dx*travel,y=fromY+dy*travel
-   if(driveBounds(x,y)){player.x=x;player.y=y}
-   else if(driveBounds(fromX,fromY)){
-    if(driveBounds(x,fromY))player.x=x
-    else if(driveBounds(fromX,y))player.y=y
-   }
-  }else for(let j=0;j<steps;j++)if(!advance(dx*travel/steps,dy*travel/steps))break
+  const step=manualDrive()?vehicleStep:advance
+  for(let j=0;j<steps;j++)if(!step(dx*travel/steps,dy*travel/steps))break
   const u=player.x-fromX,v=player.y-fromY,moved=Math.hypot(u,v)
   if(moved>.001){
    trackDeck19(player.x,player.y,u,v)
@@ -2619,20 +2603,33 @@ function focusAt(x,y){
 }
 const [altNames,types]=[{"Connecting Block": "Block 8A", "Dwarka": "द्वारका", "HDFC Bank": "HDFC", "Bharthal": "Bharthal Village", "Bamnoli": "Bamnoli Village", "Amberhai": "Amberhai Village", "Pochanpur": "Pochanpur Village", "Punjab National Bank": "PNB", "IDBI Bank": "IDBI", "ICICI Bank": "ICICI", "New Ashiana Apartments": "नई आशियाना अपार्टमेंट्स", "Kakrola Crossing · Bus stop": "ककरोला मोड़", "Delhi Public School Matiyala · Bus stop": "DPS Matiyala", "ICICI Bank Dwarka Sec-5": "आई॰सी॰आई॰सी॰आई॰ बैंक", "Dwarka Mor Metro": "द्वारका मोड़", "Star Analytical Services": "स्टॉर ऐनलिटिकल सर्विसेज़", "DJA Apartments": "डीजेए अपार्टमेंट", "National Flag": "Tiranga", "State Bank of India": "SBI", "Sai Apartment": "साईं अपार्टमेंट", "Sulahkul Mandir": "सुलहाकुल मन्दिर", "PVR Cinemas": "PVR", "Jesus Christ House Of Prayer": "यीशु मसीह प्रार्थना भवन", "Gopal Ji Dairy": "गोपाल जी डेरी", "Ravi Nursing Home": "रवि नर्सिंग होम", "Trinity Delhi Cycle": "ट्रिनिटी दिल्ली सायकल", "yuma": "यूमा", "Amul Milk Booth": "अमूल", "Shoppers Stop": "Shoppers Stop", "Municipal Corporation Of Delhi Property Tax Department": "दिल्ली नगर निगम संपत्ति कर विभाग", "Haldiram's": "Haldiram", "Lakshmi Apartment": "लक्ष्मी अपार्टमेंट", "Canara Bank": "केनरा बैंक", "Punjab & Sind Bank": "पंजाब एण्ड सिंध बैंक", "Pharmizen Pharmacy and Chemist": "Pharmizen", "Dunkin'": "Dunkin' Donuts", "Anvaya Healthcare": "Anvaya Healthcare", "Pahadi Food": "Pahadi Food", "Dwarka Crossing · Bus stop": "Maharaja Agrasen Hospital;Dwarka Mor", "Dwarka Expressway": "Northern Peripheral Road", "Controller General of Patents Designs and Trademark": "Intellectual Property India", "National Law University": "NLU", "Dhul Siras": "Dhul Siras Village", "Indraprastha apartment": "इंद्रप्रस्थ अपार्टमेंट", "Shivam Apartments": "शिवम अपार्टमेंट", "Rehayasi apartments": "रिहायेशी अपार्टमेंट", "Dwarka Kunj Apartment": "द्वारका कुंज अपार्टमेंट", "Deen Dayal Upadhyay College": "DDUC", "Bagdola": "Bagdola Village", "Shivaji Marg": "Najafgarh Road", "Dwarka Sector 11 Station": "द्वारका सेक्टर 11", "Street no 5": "गली संख्या ५", "Street no 6": "गली संख्या ६", "Street no 8": "गली संख्या ८", "Street no 9": "गली संख्या ९", "Street no 7": "गली संख्या ७", "Street no 1": "गली नं १", "Yashobhoomi": "India International Convention & Expo Centre IICC", "Dwarka Sector 13": "Rosewood Apartments", "Smart Class": "S Block", "Fashion Technology Block": "Multi Purpose Centre", "Kaveri Hostel": "Type I Quarters", "Chandra Bhushan Singh Memorial Speech & Hearing Institute": "CBSM", "Jaata ki Dhani (Radhera)": "जाटा की ढ़ानी (राधेरा)", "Urban Extension Road-II": "UER-II", "Sulahkul Bridge": "सुलहाकुल सेतु", "Flight Lieutenant Sunit Mohanty Park": "फ्लाइट लेफ्टिनेंट सुनीत मोहंती पार्क", "Krishna Garden Apartments": "Block-B", "HP": "Hindustan Petroleum", "Baoli": "बावली"}, {"Soul Mall": "mall", "Ramanujan Hostel": "hostel", "Raman Hostel": "hostel", "Aryabhata Hostel": "hostel", "Bhaskara Hostel": "hostel", "Sarasvati Hostel": "hostel", "Nescii Lawn": "park", "New Arya Public School": "school", "CNG Fuel Station": "fuel", "Ayushman Hospital": "hospital", "Fire & Ice": "bar", "Apollo Pharmacy": "pharmacy", "Rai Medico": "pharmacy", "98.3": "pharmacy", "Golok Dham": "place of worship", "Govt Dispensory": "hospital", "Princess Park": "bus station", "Indian Oil": "fuel", "Indraprastha CNG gas station pump": "fuel", "Delhi Public School, Dwarka": "school", "IPU Fountain": "fountain", "Subway": "fast food", "Dwarka Police Station": "police", "Delhi International School": "school", "Paramount International School": "school", "Basava International School": "school", "The Indian Heights School": "school", "Sector 23 Mall": "convenience", "Mount Carmel School": "school", "Manish Global Mall": "supermarket", "HDFC Bank": "bank", "Kids Meadows": "kindergarten", "Sai Temple": "place of worship", "Cab Renting1": "car rental", "Punjab National Bank": "bank", "IDBI Bank": "bank", "ICICI Bank": "bank", "Hanuman Temple": "place of worship", "New Ashiana Apartments": "guest house", "Sector 6 Fire Station": "fire station", "Modern school": "school", "Venkateshwara international school": "school", "Adarsh World School": "school", "Government SChool": "school", "Modern Bazaar": "cafe", "hindi": "apartment", "Jobless Wanderers nest": "guest house", "ICICI Bank Dwarka Sec-5": "bank", "ICICI Bank Dwarka Sec-11": "bank", "Panchsheel Apartments": "apartment", "Vijay CGHS, Krishna Residency": "apartment", "Rose Apartments": "apartment", "Pink Apartments": "apartment", "Bensups Hospital Blood Bank": "blood bank", "DGD Bamnoli": "clinic", "DGD Sec 19 Dwarka": "clinic", "Delhi Government Dispensary": "pharmacy", "DGD Raj Nagar II": "clinic", "DGD Sec 17 Dwarka": "clinic", "Medeor Hospital": "hospital", "Health Centre Sec 12 Dwarka": "clinic", "DGD Sec 14 Dwarka": "clinic", "Aakash Healthcare Super Speciality Hospital": "hospital", "Tarak Hospital India Private Limited": "hospital", "Khushi Hospital": "hospital", "Shree Hospital": "hospital", "Manipal Hospitals": "hospital", "Delhi Government Clinic": "clinic", "Dwarka Heart Centre": "hospital", "Kalpavriksh Super Speciality Center": "hospital", "Dr Shalini Chaudhary's Mother Care Clinic": "clinic", "Swastik clinic": "clinic", "Dwarka Hospital": "hospital", "Lifeline Hospital": "hospital", "Organic Acre": "supermarket", "Oriental Bank of Commerce": "bank", "Max Fashion": "clothes", "Max": "clothes", "Fabindia": "clothes", "DJA Apartments": "apartment", "Central Fountain": "fountain", "State Bank of India": "bank", "Student Activity Centre": "sports centre", "Central Library": "library", "Union Bank of India": "atm", "Netaji Subhas Chandra Bose Statue": "artwork", "Auditorium": "theatre", "Mini Auditorium": "theatre", "Kotak Mahindra Bank": "atm", "Sai Dham Apartment": "apartment", "Sai Aashray Apartment": "apartment", "Sai Apartment": "apartment", "Singla General Store": "apartment", "Quirk Studio - A luxury Salon": "hairdresser", "SITE": "hospital", "Girl's Hostel 3": "hostel", "BAR OF BURGER": "cafe", "Sulahkul Mandir": "place of worship", "PVR Cinemas": "cinema", "Sri Ram Institute of Marine Studies": "college", "Pacific D21 Mall": "mall", "ITC Welcomhotel": "hotel", "MOTHER DAIRY": "supermarket", "rajmandir": "supermarket", "kisan mandi": "supermarket", "Mother Dairy": "dairy", "CGHS": "clinic", "Public park": "park", "Lawn tennis court": "playground", "Mission public school": "school", "Driving Park": "park", "Aakash Hospital": "hospital", "Sector 4 park": "park", "Football ground": "playground", "Quirky": "hairdresser", "Jogger's park": "park", "The kaafal": "restaurant", "Maruti Suzuki Arena": "car", "Goods store": "baby goods", "Hair craft salon": "hairdresser", "KAFF Appliance": "appliance", "Raj chauhan restraunt": "restaurant", "xtreme tennis academy": "school", "Meerabai cooperative": "yes", "sparkling spa": "resort", "Dolshyne Ventures": "yes", "balaji sweet shop": "yes", "Sector 3 Market": "marketplace", "Injury Centre": "hospital", "swimming pool": "swimming pool", "basketball academy": "pitch", "cosmetic store": "yes", "sahu palace": "hotel", "pnb": "bank", "mother dairy": "yes", "BSES Office": "yes", "Stationery": "stationery", "Stationery Shop": "stationery", "laundry store": "laundry", "Dairy shop": "dairy", "Genral store": "convenience", "Amul dairy": "dairy", "Genral shop": "convenience", "Stationery store": "stationery", "Jinwani public school": "school", "cafe": "cafe", "Dwarka Mor Sub Post Office": "post office", "OYO Hotel Royal Residency": "hotel", "Gupta Stationary": "stationery", "Jesus Christ House Of Prayer": "place of worship", "Goyal Store": "fixme", "Hair Experts": "hairdresser", "Bajaj Juice And Shakes": "fast food", "Ekart": "fixme", "Aananda": "dairy", "Royal Rajasthan": "butcher", "Maruti Suzuki Genuine Parts": "car parts", "Goyal Book Depot": "books", "Gopal Ji Dairy": "dairy", "The Kangra Co-operative Bank Limited": "bank", "K D banquet Hall": "events venue", "Bajaj": "motorcycle repair", "Raj Tailors": "tailor", "Vinod Medicos": "chemist", "Davik Salon": "hairdresser", "Dhour Men's Salon": "hairdresser", "New Zahid Gents Salon": "hairdresser", "राधा कृष्ण मंदिर": "place of worship", "Karuna Fashion Boutique": "tailor", "Navya General Store": "general", "Ravi Nursing Home": "hospital", "Shivam Medicos": "chemist", "The Anchor Dental Clinic": "clinic", "Goyal Medicos": "chemist", "Paint Shop": "paint", "Guruji Motors": "car", "Star Car Accessories": "car parts", "Royal Garden": "events venue", "Rahul Battery And Motors": "fixme", "RG Motors And Car Accessories": "car parts", "ABC Travels": "travel agency", "Somany Grandé;Supreme Field Developers;Road 2 Abroad": "fixme", "The Grand Castle": "events venue", "Boys Hostel": "hostel", "Nursery": "garden centre", "Agilus Diagnostics": "fixme", "Dental Paradise": "dentist", "प्राचीन शिव मंदिर": "place of worship", "Triumph Motorcycle Showroom": "motorcycle", "बाबा स्टोर": "general", "Deals On Wheels": "car", "Fortisvet": "veterinary", "Surya Green": "events venue", "Dance and Fitness Studio। Western Dance Academy": "dancing school", "Benison IVF & Healthcare Clinic": "clinic", "Ganesh Collection": "clothes", "Trinity Delhi Cycle": "bicycle", "Aquarium And Dog Products Home": "fixme", "yuma": "fixme", "Disha Technologies": "hardware", "AMUL PARLOUR": "cafe", "AMPHI THEATRE": "theatre", "University nursery": "garden centre", "Indian Bank": "bank", "IPU post office": "post office", "Medical room IPU": "clinic", "Safal": "greengrocer", "Gopal Dairy And General Store": "general", "Dev Disposal": "fixme", "Gas Cylinder Refill Station": "fixme", "Amul Milk Booth": "dairy", "Shoppers Stop": "department store", "Westside": "clothes", "Barista": "cafe", "Pantaloons": "clothes", "KD Bombay Bhel Puri": "kiosk", "The Urban Shoppe": "clothes", "MR.DIY": "doityourself", "Decathlon": "sports", "Smaaash": "bowling alley", "Zudio": "clothes", "Spring Coffee Shop": "restaurant", "The Atrium": "cafe", "Sugar Coat Nail Studio": "beauty", "Geetanjali Salon": "hairdresser", "R & D Enterprises": "repair", "Sewing Machine Repair Center": "repair", "Gupta General Store": "general", "Deen Dayal Upadhyaya": "artwork", "Krishna Dairy": "dairy", "अजहर ब्युटिक": "tailor", "Javed Saloon": "hairdresser", "ARLAVISH": "beauty", "गुप्ता जनरल स्टोर": "general", "श्री राधे राधे नर्सरी": "garden centre", "Shree Bankey Bihari": "jewelry", "American Tourister": "bag", "Jai Mala Collection": "clothes", "Sai Garments": "clothes", "Bombay Bazar": "supermarket", "Reliance Fresh": "supermarket", "पाल मेडिकल स्टोर": "chemist", "Rishabh Trading Company": "electronics", "Rajat Marbles": "tiles", "Durga Hardware Paints And Sanitary Store": "hardware", "Santosh Marbles And Tiles": "tiles", "Triumph Repair Shop": "motorcycle repair", "Raj Stationery": "stationery", "Om Sai Auto Electricals": "electrical", "Fiza Drycleaners": "dry cleaning", "Kalyan Jewellers": "jewelry", "GoodYear Autocare": "car repair", "Jagadamba Auto Sales": "car repair", "Chaudhary Bus Service": "travel agency", "Teaवानि": "cafe", "Cure Pharmacy": "pharmacy", "Zaika Chicken Biryani Corner": "restaurant", "Lucky Butter Momos": "fast food", "Aaradhya Book Depot": "books", "Chaurasia Junction": "general", "VI Mini Store": "mobile phone", "The Daily Dose Cafe": "cafe", "Sai Electricals": "electrical", "The Hunger's Door": "restaurant", "Lunch Ladies": "restaurant", "Mr. Southwala": "restaurant", "India Tech Instrumentation": "radiotechnics", "Pizza Yum": "restaurant", "Goyal Creation": "clothes", "Iconic Salon": "hairdresser", "Diamond Unisex Salon": "hairdresser", "Moon Star Imaging And Path Lab": "doctors", "Aqua Pure जल": "water filter", "Pankaj Store": "general", "New Chaurasia Paan Palace": "fixme", "A1 Chaap Junction": "restaurant", "Flavours Of Swiss": "ice cream", "Galaxy Food Hub": "fast food", "Angel Beauty Salon And Academy": "hairdresser", "Durga Cosmetics And Gift Shop": "cosmetics", "Harinder Medical Store": "pharmacy", "Nautiyal Stationary": "stationery", "New China Town": "restaurant", "Shivam Jewellers": "jewelry", "Ch. Amar Singh Gahlot Chowk": "fixme", "Radhey Fashion Readymade Garments": "clothes", "श्री Anand Artificial Jewellery And Cosmetics": "fashion accessories", "Momo Ghar": "fast food", "Yumiverse": "cafe", "Haldiram's": "fast food", "Looks Salon": "hairdresser", "Tanishq": "jewelry", "Indriya": "jewelry", "Dayal opticals": "optician", "Amit Pani Seva": "water", "मनPsyche Clinic": "doctors", "Verma Jewellers": "jewelry", "Club Viva": "fitness centre", "Grand Elysium": "events venue", "Skywalk Gym": "fitness centre", "Pabrai's Fresh And Naturelle": "ice cream", "Irfan Unisex Parlour": "hairdresser", "Keshav Medicos": "chemist", "Shiva Telecom": "electronics", "Lalaji Sweets": "confectionery", "Kake Da Hotel": "restaurant", "Chaurasiya Medicos": "pharmacy", "Raju Chur-Chur Naan": "restaurant", "Domino's": "fast food", "Mr. Kulchewala": "fast food", "Pizza Hut": "restaurant", "Wow! Momo": "fast food", "Unaav": "restaurant", "Giani's": "ice cream", "Rana's Haveli": "restaurant", "Aap ka Bazar": "supermarket", "Javed Salon": "hairdresser", "Khatu Shyam Emporium": "general", "Print Point Wedding Cards": "copyshop", "New Sharma Furniture": "furniture", "Vi Care Pharmacy": "pharmacy", "Hair Genius Salon": "hairdresser", "Sai Fish World": "pet", "House Of Paratha": "fast food", "The Happy Tummy": "fast food", "Walia Dental And Orthodontic Centre": "dentist", "Victor Safety Services & Fire Solutions": "wholesale", "Light Wale": "electrical", "Canara Bank": "bank", "Hari Om Atta Chakki": "grinding mill", "Bank of Baroda": "bank", "Apical Medicine And Health Care Products": "pharmacy", "Gruffin Cakes": "bakery", "Shri Shyam Jewelers": "jewelry", "Chaurasia Pan Shop": "betel quid", "Luxx Salon": "beauty", "Shri Ram Bakery": "bakery", "Naman Pharmaceuticals": "pharmacy", "Baba Auto Mobiles": "car repair", "Aryan Paan Center": "betel quid", "Ashoka Dry Fruit Mart": "convenience", "Om Pan Palace": "betel quid", "Ankit Store": "general", "Pannu Car Rentals Private Limited": "car rental", "MuziGal": "music school", "Punjab & Sind Bank": "bank", "Inlingua": "language school", "Icon Filler Academy": "dance", "Bandhan Bank": "bank", "Apollo Fertility": "hospital", "AU Small Finance Bank": "bank", "Hair Dreams": "hairdresser", "Pinaak Health Care": "clinic", "Green Lotus La Wisteria Inn": "hotel", "Mrignayani The Ethnic Store": "clothes", "Clove Dental": "dentist", "Wakefit": "furniture", "Unity Small Finance Bank": "bank", "Aroma Cafe": "cafe", "Cut & Style": "hairdresser", "Government Wine & Beer Shop": "alcohol", "Windborne Aviation Private Limited": "travel agency", "Diva Creations Designer Boutique": "clothes", "Pets Empire: Pet Store and Spa": "pet", "Blushh Ladies Salon": "beauty", "Kanha Medicos": "pharmacy", "A-One Meat Shop": "butcher", "Chaudhary Grocers And Atta Chakki": "convenience", "Meeru's Grill": "fast food", "Chaurasia Store": "general", "Genius": "fixme", "Pepperfry": "furniture", "QI Spine": "clinic", "Leheriya.com": "clothes", "Yes Bank": "bank", "Itsy Bitsy": "stationery", "IndusInd Bank": "bank", "cult.fit": "fitness centre", "Sai International": "hotel", "Mahi Lakra": "hairdresser", "IDFC First Bank": "bank", "Bank of India": "bank", "Furniture Studio": "furniture", "Axis Bank": "bank", "RBL Bank": "bank", "Home Stay Dwarka": "hotel", "Affluent Uniparels": "stationery", "3Monkeys's Gym": "fitness centre", "Sai Hardware And Electrical Shop": "hardware", "Punjab Chicken": "restaurant", "77 Cafe": "fast food", "Delhi NCR Taxi Solutions": "taxi", "Mehfil Restaurant": "restaurant", "Big Muscles Nutrition": "nutrition supplements", "After Hours": "cafe", "Archies": "gift", "Cafe Coffee Bar": "cafe", "Pharmizen Pharmacy and Chemist": "pharmacy", "Cafe After Hours": "cafe", "HealthKart": "nutrition supplements", "Burger King": "fast food", "Chaayos": "cafe", "Dunkin'": "fast food", "Keventers": "beverages", "Somya's Indigo": "fabric", "Kulchewala": "fast food", "DTDC": "post office", "Shri Shyam Printing": "copyshop", "Sunil's Pan Shop": "betel quid", "Southern Star Co-operative (Urban) Thrift & Credit Society Limited": "bank", "Chaddha Confectionery": "convenience", "Aggarwal Value Mart": "convenience", "Delhi Milk Scheme Milk Booth": "dairy", "Cycle Repair": "bicycle", "Anvaya Healthcare": "clinic", "IFB Point": "electronics", "Suchali's Bakehouse": "bakery", "Duke": "clothes", "Style on Unisex Salon": "beauty", "CashforGold": "bureau de change", "Gulab Paan Corner": "betel quid", "Pure Elegance Salon": "beauty", "DN Discount Pharmacy": "pharmacy", "Bank of Maharashtra": "atm", "Elegant Look Unisex Salon": "hairdresser", "Aastha medicos": "medical supply", "RS FITNESS": "fitness centre", "Devbhoomi optical": "optician", "Cantabil": "clothes", "Apollo pharmacy": "pharmacy", "Blue Tokai": "cafe", "Mishtanam": "fast food", "Janta Book Depot": "books", "Titan": "watches", "Ipsita Medicare": "clinic", "A.K. Vision Opticals": "clothes", "AK Vision Opticals": "optician", "Vertigo Rooftop Resto and Bar": "bar", "Narang Grocery and Provision": "convenience", "Cheesecake and Co.": "cafe", "All Well pharmacy": "pharmacy", "Koby's": "cafe", "Bonton Opticians": "optician", "Titan Eye+": "optician", "King Eyewear": "optician", "Cosco Fitness Gym": "fitness centre", "Malhotra Motors and Property": "car", "Doctor Sugeeta Mutreja's Diets and Nutrition Clinic": "clinic", "Cheffective": "restaurant", "Uclean": "laundry", "Goodwill Medicos": "medical supply", "DHL": "post office", "Royal Faces Wellness Centre": "beauty", "Dwarka Syd": "restaurant", "Punnu Biriyani": "restaurant", "Sankalp Electricals": "electrical", "Jai Mata Di": "stationery", "Frameskraft.com": "optician", "Subhash Paan": "betel quid", "Shubham Saree and Suits": "boutique", "Pratham Pan Place": "betel quid", "Tress Talk Unisex Salon": "hairdresser", "Cakes n Loaf": "bakery", "Room of Cakes": "bakery", "Laxmi Narayan Jewellers": "jewelry", "Honey & Dough": "cafe", "Gulab Paan Centre": "betel quid", "Fab Spin": "dry cleaning", "Government Wine and Beer Shop": "alcohol", "Ranjit Jewellery Mart": "jewelry", "Bee Kay": "dry cleaning", "Dental Health Clinic": "dentist", "Goyal Jewellers": "jewelry", "MK Divine": "beauty", "Align Dental Clinic": "dentist", "Liberty": "shoes", "Baba Collection": "toys", "Gianis": "ice cream", "Sandoz": "bar", "Leeford Balaji Medicine Shop": "pharmacy", "UNION Artisan Coffee": "cafe", "Sabharwal's Foto City": "photo", "Lenskart.com": "optician", "Tribe by Croma": "electronics", "Better Bottoms Mix & Match": "clothes", "Rajmandir": "general", "Garg Selection": "clothes", "Signora Ware": "houseware", "Dōugh & Cream": "cafe", "AARSON Watch Company": "watches", "Jockey": "clothes", "Baskin Robins": "ice cream", "Peter England": "clothes", "Raymond": "clothes", "Louis Philippe": "clothes", "Park Avenue": "clothes", "World of Opticals": "optician", "House of Desires": "clothes", "Karat by Keerti": "jewelry", "B.L. Jewellers": "jewelry", "Shivaji Atta Chakki": "grinding mill", "Parichay Dental Clinic": "dentist", "The Meat Wala": "restaurant", "Essence of Bake": "bakery", "Metro Paan Place": "betel quid", "Fashion Boutique": "boutique", "Janki Jewellers": "jewelry", "Dronacharya's Gym and Spa": "fitness centre", "Lanskar": "clothes", "Sanskriti": "clothes", "Prakash Watch Co.": "watches", "V.N. Medicos": "pharmacy", "Centre for Sight": "optician", "Sairam Sweets": "confectionery", "Vivo Gupta Enterprises": "mobile phone", "Thread Plus": "clothes", "Rasm": "clothes", "Siddharth": "optician", "Ibadat": "clothes", "Chhabra Selection": "clothes", "Jio": "mobile phone", "Dwarkadheesh jewellers": "jewelry", "Om Paan Place": "tobacco", "Elegant Look Ladies Parlor": "hairdresser", "Healthcare Chemist": "pharmacy", "Tarshee Jewellers": "jewelry", "Mint Family Restaurant": "restaurant", "IIHMR Delhi": "college", "Dazzles Beauty Salon": "beauty", "Max Beauty Studio": "beauty", "Doctor Dilish Malik": "clinic", "Bensups Hospital": "hospital", "DTC Bus Depot Sector 2": "bus station", "M.L. Khanna D.A.V. Public School": "school", "Modern Convent School": "school", "DDA Function Site": "public building", "Sector 4 Public Park": "park", "S.D.M.C. Primary School": "school", "Petrol Pump": "fuel", "Jinwani Public School": "school", "Nursery Play School": "school", "NK Bagrodia School": "school", "NK Bagrodia Play School": "kindergarten", "Commercial Area, Sec 4": "mall", "Public Park": "park", "Girls Hostel": "hostel", "Canteen": "cafe", "Dwarka Sector 11 Sports Complex": "sports centre", "Queens Valley School": "school", "Dwarka Bus Depot": "bus station", "Sector 9 Market": "marketplace", "WelcomHotel Dwarka": "hotel", "Radisson BLU Dwarka": "hotel", "Shiv Petrol Station": "fuel", "Taxi Stand": "taxi", "Main gate Kiosk": "kiosk", "Centre for Cultural Research and Training": "arts centre", "Sanchar Hatt": "public building", "Maxfort School": "school", "Bal Bharati School": "school", "Kargil Colony Park": "park", "Indraprashtha International Schoool": "school", "Bharat Vandana Park": "park", "Vandana International School": "school", "Venkteshwara International School": "school", "Park no 3, Sector 9 Dwarka": "park", "Delhi English Academy Public School": "school", "New Era Public School": "school", "Appatment Park": "park", "National Law University": "university", "S.D.M.C. Park": "park", "Sector - 23 Narrow Park": "park", "D.D.A. Park - 4, Sector - 23": "park", "CRPF Public School": "school", "Dwarka International School": "school", "Municipal Corporation Department Parking": "parking", "DDA Park": "park", "Herbal Park": "park", "Shaheed Major Sanjay Lohchub Park": "park", "Vegas Mall": "mall", "Dwarka Sector 17 Sports Complex": "sports centre", "Deen Dayal Upadhyay College": "college", "The Church of our Lady of Lourdes": "place of worship", "District Park": "park", "District Public Park": "park", "Shri Anandpur Satsang Ashram": "place of worship", "SPG COMPLEX": "park", "Central park": "park", "Usha Mata Mandir": "place of worship", "Pragati Public School": "school", "Iskcon Temple": "place of worship", "Park Sector 7": "park", "Chaudhary Ramkaran Solanki(Pradhan Palam 360) Memorial Park": "park", "Park": "park", "Vishwa Bharati Public School": "school", "Gov't. Co-Ed. Sr. Sec. School": "school", "Plaza-Park": "park", "Mount Carmel Junior Wing": "school", "Bharat Petroleum": "fuel", "Vivanta by TAJ": "hotel", "IPU Pool": "swimming pool", "Amberhai Community Hall": "community centre", "Godhuli": "social facility", "Government Co-Ed Secondary School": "school", "Park 3": "park", "Tennis Courts": "pitch", "Tennis Court": "pitch", "Main park": "park", "Sector 10 parking": "parking space", "Sector 11 Park": "park", "Park And Open Gym": "park", "GGSIPU Grounds": "park", "GGSIPU Library": "library", "Goldcroft Society Park": "park", "Reliance Mall": "mall", "Yashobhoomi": "convention centre", "Mahila Park": "park", "Vardhman Market": "marketplace", "Icon International School": "school", "Maharaja Agrasen Hospital": "hospital", "Bhaskaracharya College of Applied Sciences": "college", "Government Co-Ed Senior Secondary School": "school", "DDA Market": "marketplace", "MDH International School": "school", "Shiv Mandir": "place of worship", "IGL CNG Pump": "fuel", "B.G.S. International Public School": "school", "Great Mission Public School": "school", "Sneh Kunj Home for Spastics": "social facility", "Kendriya Vidyalaya": "school", "Central Nursery Park": "park", "Brain Kids School": "childcare", "SAM International School": "school", "Dr. Sahib Singh Verma Stadium": "stadium", "Shri Chander Singh Pradhan Memorial Park": "park", "Kakrola More Park": "park", "Temple": "place of worship", "Grey Gazebo": "shelter", "Society Park": "park", "Basketball court": "pitch", "Students' Centre": "cafe", "Alaknanda Hostel": "hostel", "Kaveri Hostel": "hostel", "Guest House": "guest house", "J. C. Bose Hostel": "hostel", "Parking for Faculty & Students": "parking", "MRV School": "school", "Chandra Bhushan Singh Memorial Speech & Hearing Institute": "college", "Parking for Staff & Students": "parking", "Lord Satish Cricket Park": "park", "Dwarka Park": "park", "Kabaddi Ground": "pitch", "Sports Complex": "sports centre", "Shaheed Ashfaq Ullah Fitness Park": "park", "SITE BOUNDARY": "hospital", "Shaheed Vatika": "garden", "Common park": "park", "badminton court": "park", "District Park, Sector 23": "park", "Garden": "garden", "श्री चंद्र सिंह प्रधान पार्क": "park", "IPU FOUNTAIN": "fountain", "Amphi theatre": "theatre", "Jhori Mal International School": "school", "Pacific Mall Sector 21 parking": "parking", "Surya Palace": "events venue", "royal palace party lawn": "events venue", "Flight Lieutenant Sunit Mohanty Park": "park", "MBD Arya Model School": "school", "Tile Villa": "tiles", "HP": "fuel", "Ram Mandir": "place of worship", "Amul Shop": "cafe", "Playground": "park", "Panache": "restaurant", "Chaudhary Brahma Prakash Park": "park", "Global Pratibha International School": "school", "National Institute of Malaria Research": "research institute", "Indira Gandhi Hospital": "hospital", "Children's Park": "park", "DDA Park Sector 20": "park", "Sector 9 Park": "park", "Football Park": "park", "Park Sitting Area": "shelter", "Children's Playground": "playground"}]
 const extra21=[[37455,-1330,'Lutyens’ Delhi','Akbar Road','landmark'],[7018,12111,'IGI Airport','Indira Gandhi International Airport · Terminal 3','landmark'],[47442,13690,'Nehru Place','District Centre','landmark'],[11000,8055,'IGI Airport · Runway view','Aircraft viewing point','landmark'],[15010,9440,'IGI Airport · Terminal 1','Departures','landmark'],[7534,11100,'IGI Airport · Terminal 2','Terminal building','landmark']]
-const delhiPicks=new Map(['India Gate','Connaught Place','Red Fort','Qutb Minar','Lotus Temple','Akshardham Temple','Chandni Chowk',"Humayun's Tomb",'Jama Masjid','Hauz Khas','Rajouri Garden','Rohini','Shahdara','Karol Bagh','Saket','Lajpat Nagar','Purana Qila','Raj Ghat','Janakpuri','Kashmere Gate','Narela','Najafgarh','Mayur Vihar','North Campus','Lutyens’ Delhi','IGI Airport','Nehru Place','IGI Airport · Runway view',maitName].map((n,i)=>[n,i]))
+const delhiPicks=new Map([
+ 'India Gate','Connaught Place','Red Fort','Qutb Minar','Lotus Temple','Akshardham Temple',
+ 'Chandni Chowk',"Humayun's Tomb",'Jama Masjid','IGI Airport','Gurdwara Bangla Sahib',
+ 'Jantar Mantar','Lodhi Gardens','Raj Ghat','Purana Qila','Hauz Khas','Khan Market',
+ 'National War Memorial','National Museum','National Zoological Park','Sunder Nursery',
+ 'Agrasen ki Baoli','Sarojini Nagar','Karol Bagh','Lajpat Nagar','Saket','Nehru Place',
+ 'Dwarka','Rajouri Garden','Rohini','Janakpuri','Kashmere Gate','Shahdara','Mayur Vihar',
+ 'North Campus','Vasant Kunj','Pitampura','Mehrauli','Paharganj','Najafgarh','Narela'
+].map((n,i)=>[n,i]))
+const highlights=new Set()
+function isHighlight(p){
+ return delhiPicks.has(p[2])&&['landmark','locality','park','poi'].includes(p[4])&&
+  (p[4]!=='poi'||p[2]==='Gurdwara Bangla Sahib')
+}
 const groups={
- All:['#37566e','•'], Highlights:['#99511e','★'],Areas:['#476b55','D'],Metro:['#1666ac','M'],Markets:['#b5542c','◆'],Parks:['#147254','♣'],Schools:['#655699','A'],Health:['#b6384d','+'],Homes:['#795846','H'],Food:['#ac561c','F'],Sports:['#32756e','S'],Bus:['#416b7c','B'],Sectors:['#34516c','S'],More:['#536273','•']
+ All:['#37566e','•'], Highlights:['#99511e','★'],Areas:['#476b55','D'],Metro:['#1666ac','M'],Markets:['#b5542c','◆'],Parks:['#147254','♣'],Schools:['#655699','A'],Health:['#b6384d','+'],Homes:['#795846','H'],Food:['#ac561c','F'],Sports:['#32756e','S'],Sectors:['#34516c','S'],More:['#536273','•']
 }
 const words=s=>s.toLowerCase().replace(/lutyens['’]?/g,'lutyens').replace(/\bst[. ]+stephen['’]?s/g,"saint stephen's").normalize('NFKC').replace(/([a-z])([0-9])/g,'$1 $2').replace(/[.,:()_·/–—-]+/g,' ').replace(/\bram phal\b/g,'ramphal').replace(/\bsec\b/g,'sector').replace(/\bapartments?\b|\bapts?\b/g,'apt').replace(/\b(parks|schools|markets|malls|hospitals|shops|sectors|societies)\b/g,w=>w==='societies'?'society':w.slice(0,-1)).replace(/\s+/g,' ').trim()
-const aliases=[['indraprastha university','ipu ggsipu ip university'],['delhi public school','dps'],['national law university','nlud nlu delhi'],['deen dayal','dduc'],['yashobhoomi','iicc yashobhumi yashobhoomi convention centre'],['pacific d','pacific mall d21'],['iskcon','iskon mandir temple'],['netaji subhas university','nsit nsut netaji subhash'],['dwarka mor metro','dwarka more metro'],['city centre','city center'],['soul mall','soul city mall'],['khanna d a v','dav'],['sports complex','dda sports stadium']]
-let landmarks=[],catalog=[],group='All',shown=[],hits=[],resultsCount=50
+const aliases=[['connaught place','cp rajiv chowk'],['qutb minar','qutub minar qutab minar'],['red fort','lal qila lal kila'],['gurdwara bangla sahib','gurudwara bangla sahib'],['lodhi gardens','lodi garden'],['igi airport','indira gandhi international airport'], ['indraprastha university','ipu ggsipu ip university'],['delhi public school','dps'],['national law university','nlud nlu delhi'],['deen dayal','dduc'],['yashobhoomi','iicc yashobhumi yashobhoomi convention centre'],['pacific d','pacific mall d21'],['iskcon','iskon mandir temple'],['netaji subhas university','nsit nsut netaji subhash'],['dwarka mor metro','dwarka more metro'],['city centre','city center'],['soul mall','soul city mall'],['khanna d a v','dav'],['sports complex','dda sports stadium']]
+let catalog=[],group='All',shown=[],hits=[],resultsCount=50
 function describe(p){
  let [x,y,name,note,k]=p,base=words(name),kind=words(types[name]||''),a=base+' '+kind
  let id=['street','avenue','lane','path','secondary','primary','footway'].includes(k)?'More':k==='sector'?'Sectors':k==='station'?'Metro':k==='bus'||/bus stop|bus depot/.test(a)?'Bus':/hospital|pharmacy|clinic|diagnostic|healthcare|medical|dentist|doctors/.test(a)?'Health':/school|institute|college|university|nsut|academy|education|kindergarten|tuition/.test(a)?'Schools':/restaurant|cafe|bakery|pizza|fast food|coffee|juice|ice cream/.test(a)?'Food':k==='housing'||/\bapt\b|cghs|society|enclave|residency|flats|appartments/.test(a)?'Homes':k==='market'||k==='shop'||/\bmall\b|market|bazaar|shopping|city centre|supermarket/.test(a)?'Markets':k==='park'||/\bpark\b|playground|sports|garden|outdoor gym/.test(a)?'Parks':'More'
  if(base==='park avenue'||base.includes('princess park apt'))id=k==='housing'?'Homes':'More'
  let zone=k==='sector'?name:areaName(x,y).replace('Dwarka · ','')
  if(k==='locality'||k==='landmark')id='Areas';else if(k==='school')id='Schools';else if(k==='ov')id=p[5];else if(/sports complex|sports ground|outdoor gym|cricket ground/.test(base))id='Sports'
- let landmark=name===maitName||(k==='locality'||k==='landmark')&&delhiPicks.has(name)
+ let landmark=isHighlight(p)
  let terms=words([name,name===maitName?'mait maharaja agrasen instituteof tech rohini sector 22':'',zone,note,kind,id,altNames[name],base.includes('venkateshwar super')?'venkateshwar hospital sector 18a':'',id==='Sports'?'sports fitness':'',id==='Homes'?'society apartments':id==='Metro'?'metro station':id==='Health'?'health':id==='Markets'?'shopping':'',...aliases.filter(([w])=>base.includes(w)).map(v=>v[1])].join(' '))
  return {p,id,base,terms,zone,kind,landmark}
 }
@@ -2651,14 +2648,14 @@ function visiblePlaces(W,H,ox,oy){
 const localAddresses=[[2279, 2381, "Param Puneet Apartments", "Plot 27"], [2183, 2548, "Prakriti Apartments", "Plot 26"], [-1678, -1294, "Green Heavens", "Plot 35"], [-237, 5451, "WelcomHotel Dwarka", "Plot 3"], [-5096, 740, "Radisson BLU Dwarka", "Plot 4"], [2988, 2726, "Evergreen Apartments", "Plot 9"], [3028, 2571, "Nayantara Apartments", "Plot 8B"], [3131, 2533, "St. Ann's Apartments", "Plot 8A"], [3190, 2638, "Arjun Apartments", "Plot 8C"], [-2346, -1422, "Sanchar Vihar CGHS", "Plot 15"], [-2124, -1444, "Hum Sub Apartments", "Plot 14"], [-2510, -1353, "DPS Apartments", "Plot 16"], [-1115, -1438, "Pushpanjali Apartments", "Plot 10"], [-916, -744, "The New Jai Bharat CGHS", "Plot 5"], [-1271, -1484, "PNB Apartments", "Plot 11"], [-738, -1294, "South Delhi Apartments", "Plot 8"], [-631, -1040, "Din Apartments", "Plot 7"], [-971, -1391, "IES Apartments", "Plot 9"], [-787, -892, "Aakriti Apartments", "Plot 6"], [-559, -552, "Palam Apartments", "Plot 7"], [161, -644, "JDM Apartments", "Plot 11"], [-1222, 320, "Vivekanand Apartments", "Plot 2"], [-128, -876, "Shree Krishna Apartments", "Plot 10"], [454, -430, "Navin Apartments", "Plot 13"], [-1125, 191, "Mansarovar Apartments", "Plot 3"], [-289, -976, "Jawahar Apartments", "Plot 9"], [302, -542, "Hind Apartments", "Plot 12"], [-900, 19, "Kesarwani Apartments", "Plot 4"], [1097, 570, "Jai Maa Apartments", "Plot 16"], [838, 820, "Shakti Apartments", "Plot 18"], [1216, 410, "Dhauladhar Apartments", "Plot 15"], [972, 737, "Management Apartments", "Plot 17"], [1331, 192, "Apoorva Apartments", "Plot 14"], [1235, 1030, "Shivlok Apartments", "Plot 6"], [1424, 764, "Katyayani Apartments", "Plot 8"], [1334, 901, "Gyan Shakti Society", "Plot 7"], [1123, 1120, "Swami Dayanand Apartments", "Plot 5"], [1540, 640, "United Friends CGHS", "Plot 9"], [954, 1546, "Kaveri Apartments", "Plot 4"], [774, 1644, "Badhwar Apartments", "Plot 3"], [1372, 2754, "Unique Apartments", "Plot 38"], [676, 1772, "Guru Apartments", "Plot 2"], [968, 2496, "Adarsh Arya Apartments", "Plot 39"], [1097, 2521, "Santosh CGHS", "Plot 39"], [1139, 2422, "Karor CGHS", "Plot 39"], [560, 1896, "Vrindavan Apartments", "Plot 1"], [2808, 4766, "Sarve Sanjhi Apartments", "Plot 8"], [1707, 3571, "Chandanwari Apartments", "Plot 8"], [2005, 1800, "Sabka Ghar Apartments", "Plot 23"], [2859, 1998, "Aastha Apartments", "Plot 19B"], [2456, 1236, "Diamond Square Apartments", "Plot 13A"], [2529, 2572, "Kalka Apartments", "Plot 31"], [2300, 1494, "Great India Apartments", "Plot 15"], [2123, 773, "Sahara Apartments", "Plot 11"], [2170, 1396, "Surya Apartments", "Plot 14"], [1523, 2871, "Shri Balaji CGHS", "Plot 37"], [2579, 2105, "True Friends Apartments", "Plot 29"], [2067, 2192, "Som Apartments", "Plot 24"], [1738, 1584, "Mayank Apartments", "Plot 21"], [2404, 2738, "Shivlik Apartments", "Plot 32"], [2280, 2900, "Princess Park Apartments", "Plot 33"], [1963, 683, "New Ashiana CGHS", "Plot 10"], [2561, 1690, "Akash Ganga CGHS", "Plot 17"], [2156, 3064, "Vidya Sagar Apartments", "Plot 34"], [1516, 1570, "RD Apartment", "Plot 20"], [2237, 903, "Rudra Apartments", "Plot 12"], [1888, 1688, "Anusandhan Apartments", "Plot 22"], [1894, 3114, "Skylark Apartments", "Plot 35"], [2477, 2236, "Kamakshi Apartments", "Plot 28"], [2468, 1056, "Subh Laxmi Apartments", "Plot 13B"], [2730, 2318, "Bahawalpur Apartments", "Plot 30"], [2555, 1002, "Youngsters Society", "Plot 13C"], [1968, 2290, "Manglik Apartments", "Plot 25"], [3200, 765, "Anmol Apartments", "Plot 3A"], [2617, 525, "Pragya Apartments", "Plot 1B"], [3406, 362, "NPSC Society", "Plot 5"], [-2408, -1126, "Shri Ram Apartments", "Plot 32"], [-135, 10929, "UDYOG VIHAR CGHS", "Plot 12"], [-1161, 10728, "Block H & J, Ranjit Vihar II", "Block"], [894, 2903, "Godrej Apartments", "Plot 14"], [2237, 436, "A Block", "Block"], [2088, 346, "D Block", "Block"], [2174, 260, "F Block", "Block"], [2127, 303, "E Block", "Block"], [2163, 389, "C Block", "Block"], [2334, 412, "B Block", "Block"], [2295, 248, "I Block", "Block"], [2386, 326, "G Block", "Block"], [2340, 288, "H Block", "Block"], [2774, 2254, "Block C and Block D", "Block"], [2705, 2408, "Block A", "Block"], [2635, 2360, "Block B", "Block"], [-9291, 1194, "C Block", "Block"], [-9282, 1008, "D Block", "Block"], [-9126, 1035, "E Block", "Block"], [949, 1853, "MDH International School", "Plot 3"], [-332, 3464, "Nuovo Apartments", "Plot 25"], [-3004, 7367, "Railway Line Staff C.G.H.S ltd", "Plot 11"], [-2974, 7216, "Krishna Garden Apartments", "Plot 10"], [2970, 659, "Joy Apartments", "Plot 2"], [-3033, 7220, "Krishna Garden Apartments", "Plot 10"], [-2944, 7224, "Krishna Garden Apartments", "Plot 10"]],busRows=[[-6728,-5581,"Kakrola Crossing (Najafgarh Road)",["546STL-GHD-II","628STL-GHD-I","764","764STL-DWS2","765","783","806","806A","809","817","817N","818","819","821","822","824","824LNKSTLUP2","825","825A","826","826A","827","827BSTL-KPD","828","829","829A","834","835","836","844A","845","848","850","850EXT","872","873","876","878","885","885ESTL-REWLA","887","942STL","AIRPORT-08","D-068STL","D-070STL","D-072STL","D-074","D-074STL-DWK","D-6606","D-9906(+)","GUBHANA MAJRI TO TILAK NAGAR ","U-SPL-02"]],[-6143,-5208,"Dwarka More Metro Station (Terminal)",["628STL-GHD-I","727","727STL","751","764","764STL-DWS2","765","806A","829","850","850EXT","872","AIRPORT-08","D-068","D-068STL","D-070STL","D-6606","D-9906(+)","DCS(+)","DCS(-)","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-75STL-DWS-22","RL-77B","U-SPL-02"]],[-5597,-3291,"Suraj Vihar Shani Mandir",["628STL-GHD-I","727","751","850","850EXT","AIRPORT-08","D-068","D-070STL","DCS(-)","DW-4","DW-4STL","RL-75STL-DWS-22"]],[-5380,-2576,"NSIT (Netaji Subhas Institute)",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS2","765","809","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-068","D-070STL","D-074","D-074STL-DWK","D-6606","D-9906(+)","D-9919","DCS(+)","DCS(-)","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-75STL-DWS-22","RL-77B","U-SPL-02"]],[-5024,-1860,"Dwarka Sec 13 / 14",["628STL-GHD-I","727","751","751A","764","765","827","827BSTL-KPD","848","850","850EXT","AIRPORT-08","D-068","D-9906(+)","D-9919","DS-4","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-75","RL-75STL-DWS-2","RL-77B","U-SPL-02"]],[-4392,-1381,"MRV School / Dwarka Sec-13",["628STL-GHD-I","727","727STL","751","764STL-DWS2","765","809","817N","822","825","825A","826A","829","829A","844A","845","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-068","D-074","D-074STL-DWK","D-6606","D-9906(+)","D-9919","DCS(+)","DW-3","DW-4","DW-4STL"]],[-3879,-990,"Dwarka Sec 13/3 Xing",["628STL-GHD-I","727","751","765","850","850EXT","AIRPORT-08","D-068","D-9906(+)","D-9919","DCS(+)","DS-4","RL-75","RL-75STL-DWS-2"]],[-3501,-933,"Dwarka Sec 3/4",["628STL-GHD-I","727STL","751A","764STL-DWS2","809","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","D-074","D-074STL-DWK","D-6606","DS-25","DS-4","DW-3","U-SPL-02","U-SPL-17"]],[-2651,-1561,"DPS Matiyala (Delhi Public School )",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS2","765","781","809","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","D-9919","DW-3","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-77B","U-SPL-02","U-SPL-17"]],[-1229,-1708,"Matiyala Crossing",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS2","765","781","825","825A","827BSTL-KPD","829","844A","845","848","850","850EXT","872","876","878","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","D-9919","DS-25","DW-3","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-77B","U-SPL-02","U-SPL-17"]],[-541,-1443,"Raja Puri",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS2","765","781","809","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","D-9919","DW-3","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-77B","U-SPL-02","U-SPL-17"]],[1052,-250,"Madhu Vihar",["628STL-GHD-I","715","727","727STL","751","751A","764","764BSTL","764STL-DWS2","765","770","770A","770ASTLDOWN2","770C","778","778STL-MPD","781","794ADOWN2","803","803STL","809","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","D-9919","DS-2","DS-24","DW-3","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-77B","U-SPL-02","U-SPL-17"]],[2040,483,"Dwarka Sec 2/6",["628STL-GHD-I","715","715STL-DWS-2","724EXT","727","727STL","751","751A","764","765","770","770A","770ASTLDOWN2","770C","778","778STL-MPD","781","794ADOWN2","803","809","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","D-9601","DS-2","DS-24","DW-3","DW-4","DW-4STL","RL-77B","RL-77EXT","U-SPL-02","U-SPL-17"]],[3000,864,"J M International School",["628STL-GHD-I","715","715STL-DWS-2","724EXT","727","751","751A","764","765","770","770A","770ASTLDOWN2","770C","778","778STL-MPD","781","794ADOWN2","803","809","817N","822","825","825A","826A","827","827BSTL-KPD","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-074STL-DWK","D-6606","DS-2","DS-24","DW-3","DW-4","DW-4STL","RL-77B","RL-77EXT","U-SPL-02","U-SPL-17"]],[3653,837,"Dwarka Sec 1/2",["628STL-GHD-I","718","721","724EXT","740A","751","751A","752","752A","761","775E","778","778STL-MPD","783EXT","794","794ADOWN2","803","809","813","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","833A","840","844A","845","848","850","872","876","878","885ESTL-REWLA","887","892","911","D-070","D-074","D-074STL-DWK","D-3902","D-6606","DS-24","DW-3","DW-4STL","DW-5","GURGAON TO UTTAM NAGAR (T) ","RL-75","RL-77B","RL-77EXT","RL-79","S1","U-SPL-17"]],[3521,-249,"SFS Flats Sec2 Power House",["628STL-GHD-I","718","721","724EXT","740A","751","751A","752","752A","761","761STL-MANG-PGD","775E","778","778STL-MPD","783EXT","794","794ADOWN2","803","809","813","817N","822","825","825A","826A","827","827BSTL-KPD","829","829A","833A","840","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","892","911","D-070","D-074","D-074STL-DWK","D-3902","D-6606","DW-3","DW-5","GURGAON TO UTTAM NAGAR (T) ","RL-75","RL-77B","RL-77EXT","RL-79","S1","U-SPL-17"]],[3541,-369,"SFS Flat Sec2 Power House",["628STL-GHD-I","718","721","724EXT","727B","740A","751","751A","752","752A","761","764B","775E","778","778STL-MPD","783EXT","794","794A","803","809","813","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","833A","840","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","892","911","D-070","D-074","D-3902","D-6606","D-9919","DW-3","DW-5","RL-75","RL-77B","RL-77EXT","RL-79","S1","U-SPL-17","UTTAM NAGAR (T) TO GURGAON "]],[3696,769,"Dwarka Sec1 /2   /  Mahalaxmi Apartment",["628STL-GHD-I","718","721","724EXT","740A","751","751A","752","752A","761","775E","778","778STL-MPD","783EXT","794","794A","803","809","813","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","833A","840","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","892","911","D-070","D-074","D-3902","D-6606","D-9919","DS-24","DW-3","DW-5","RL-75","RL-77B","RL-77EXT","RL-79","S1","U-SPL-17","UTTAM NAGAR (T) TO GURGAON "]],[3211,991,"J M International School",["628STL-GHD-I","715","715STL-DWS-2","724EXT","727","727B","751","751A","764","764B","765","770","770A","770ASTLUP2","770C","778","778STL-MPD","781","794A","803","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DS-2","DS-24","DW-3","DW-4","DW-4STL","RL-77B","RL-77EXT","U-SPL-02","U-SPL-17"]],[1942,461,"Dwarka Sec 2/6",["628STL-GHD-I","715","715STL-DWS-2","724EXT","727","727B","727STL","751","751A","764","764B","765","770","770A","770ASTLUP2","770C","778","778STL-MPD","781","794A","803","803STL","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DS-1","DS-2","DS-24","DW-3","DW-4","DW-4STL","RL-77B","RL-77EXT","U-SPL-02","U-SPL-17"]],[1019,-216,"Madhu Vihar",["628STL-GHD-I","724EXT","727","751","751A","764","764BSTL","764STL-DWS-2","765","770","770A","770ASTLUP2","770C","778","778STL-MPD","781","794A","803","803STL","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DS-2","DS-24","DW-3","DW-4","DW-4STL","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02","U-SPL-17"]],[-465,-1330,"Rajapuri",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS-2","765","781","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DW-3","DW-4","DW-4STL","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02","U-SPL-17"]],[-1341,-1669,"Matiyala Xing",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS-2","765","781","824STL-KD","825","825A","827BSTL-KPD","827EXT","829","844A","845","848","850","850EXT","872","878","AIRPORT-08","D-070","D-074","D-6606","D-9919","DS-25","DW-3","DW-4","DW-4STL","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02","U-SPL-17"]],[-2613,-1515,"DPS Matiyala (Delhi Public School )",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS-2","765","781","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DAF-9","DW-3","DW-4","DW-4STL","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02","U-SPL-17"]],[-3380,-1010,"Dwarka Sec 3/4",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS-2","765","781","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-070","D-074","D-6606","D-9919","DAF-9","DS-25","DS-4","DW-3","DW-4","DW-4STL","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02","U-SPL-17"]],[-3929,-984,"Dwarka Sec 13/3 Xing",["628STL-GHD-I","727","751","751A","764","764STL-DWS-2","765","827EXT","850","850EXT","AIRPORT-08","D-068","D-9906(-)","D-9919","DCS(-)","DS-4","RL-75","RL-75STL-DWS-2","TILAK NAGAR TO GUBHANA MAJRI "]],[-4431,-1382,"MRV School / Dwarka Sec- 13",["628STL-GHD-I","727","727STL","751","764","764STL-DWS-2","765","809","817N","822","824STL-KD","825","825A","826A","827","827EXT","829","844A","845","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-068","D-074","D-6606","D-9906(-)","D-9919","DCS(-)","DW-3","DW-4","DW-4STL"]],[-5068,-1851,"Dwarka Sec 13 / 14",["628STL-GHD-I","727","751","764","764STL-DWS-2","765","827BSTL-KPD","827EXT","829A","848","850","850EXT","D-068","D-9906(-)","D-9919","DS-4","DW-4","RL-75","RL-75STL-DWS-2","RL-77B","U-SPL-02"]],[-5355,-2331,"NSIT (Netaji Subhas Institute) / Sulahkul Mandir",["628STL-GHD-I","727","727STL","751","751A","764","764STL-DWS-2","765","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850","850EXT","872","876","878","885ESTL-REWLA","887","AIRPORT-08","D-068","D-070STL","D-074","D-6606","D-9906(-)","D-9919","DCS(+)","DW-4","DW-4STL","GW3","RL-75STL-DWS-22","RL-77B","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02"]],[-5616,-3247,"Shani Mandir / Suraj Vihar",["628STL-GHD-I","727","751","765","827EXT","850","850EXT","AIRPORT-08","D-068","D-070STL","DCS(+)","DCS(-)","DW-4","DW-4STL"]],[-6160,-5175,"Dwarka More Metro Station (Terminal)",["628STL-GHD-I","727","727STL","751","764STL-DWS-2","765","806A","809","817N","822","824STL-KD","825","825A","826A","827","827BSTL-KPD","827EXT","829","829A","844A","845","848","850EXT","872","876","878","887","D-068","D-068STL","D-070STL","D-074","D-6606","DW-4","DW-4STL","RL-75STL-DWS-22","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02"]],[-6703,-5520,"Kakrola More",["546STL-GHD-II","628STL-GHD-I","72","764","764STL-DWS-2","765","783","806","806A","809","817","817N","818","819","821","822","824","824LNKSTLDOWN2","824STL-KD","825","825A","826","826A","827","827BSTL-KPD","827E","827EXT","828","829","829A","834","835","836","844A","845","848","850","850EXT","872","873","876","878","885","885ESTL-REWLA","887","942STL","AIRPORT-08","D-068STL","D-070STL","D-072STL","D-074","D-6606","D-9906(-)","TILAK NAGAR TO GUBHANA MAJRI ","U-SPL-02"]],[2971,9834,"SPG Complex Dwarka Sector-8",["717","717C"]],[2351,8713,"Dwarka Sec8 Metro Station",["717C","717STLUP2","801-IND-IGI","801A","D-068","RL-79"]],[1513,9687,"Dwarka Sec 22 / 20/21 Crossing",["717C","717STLUP2","718","718STL-DWS-2","770ASTLDOWN2","801-IND-IGI","801A","801ASTL-DWS-22","892","892DSTL","D-068","DCS(+)","DS-21","DW-2STL-DWS-22","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[-33,10336,"DWARKA SEC 22-23 / CLASSICAPARTMENTS",["717C"]],[-278,10657,"ClassicApartments Dwarka Sec -22",["716","717","717C","D-068","D-9905","DCS(-)","RL-79"]],[-874,11473,"Keshav Kunj Apartments",["716","717","717C","D-068","RL-79"]],[-438,11982,"Govt CoEdu Sr Sec School Sec22 Dwarka",["717","717C","D-068","DCS(-)","RL-79"]],[-76,13106,"Dwarka Sec21 Metro Station",["717","717C","717STLUP2","718STL-DWS-2","743B","770ASTLDOWN2","801-IND-IGI","801A","892","892DSTL","D-068","D-9904","D-9905","D-9919","DCS(+)","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[-337,13378,"Dwarka Sec 25",["717","717C","718","UTTAM NAGAR (T) TO GURGAON "]],[-349,13826,"Dwarka Sec 21/ 22 /25 XING",["717","717C","718","850LTD"]],[-668,13710,"Dwarka Sec 21/22/25 XING",["717","717C","718","850LTD"]],[-371,13326,"Dwarka Sec-22/ 25 Crossing",["717","717C","D-9904","DW-2STL-DWS-22","GURGAON TO UTTAM NAGAR (T) "]],[-90,13041,"Dwarka Sec21 Metro Station",["717","717C","717STLDOWN2","718STL-DWS-2","743B","743STL-DWS-22","770ASTLUP2","801-IGI-IND","801A","801ASTL-DWS-22","892","D-068","D-9904","D-9905","D-9919","DW-2STL-DWS-22","DW-4STL","GURGAON TO UTTAM NAGAR (T) "]],[-463,12029,"Govt CoEdu Sr Sec School Sec22 Dwarka",["717","717C","743STL-DWS-22","D-068","DW-2STL-DWS-22","RL-79"]],[-919,11442,"Keshav Kunj Apartments",["716","717","717C","D-068","RL-79"]],[-311,10629,"Classic Apartments Dwarka Sec-22",["716","717","717C","D-068","D-9905","RL-79"]],[-67,10322,"DWARKA SEC 22-23 / CLASSICAPARTMENTS",["717C"]],[1404,9716,"Dwarka Sec 22/20/21 X-ing",["717","717C","717STLDOWN2","718","718STL-DWS-2","770ASTLUP2","801-IGI-IND","801A","801ASTL-DWS-22","892","D-068","DCS(-)","DS-21","DW-2STL-DWS-22","DW-4STL","RL-79"]],[2421,8726,"Dwarka Metro Station Sec-8",["717","717C","772","801-IGI-IND","801STL-DW-2"]],[-1107,12504,"Dwarka Sec 22 Depot",["356STL-DWS-22","706STL","717STLDOWN2","743LSTL","743STL-DWS-22","770ASTLUP2","773","775LINKSTL","792","792A","792STL-DWS-22","801ASTL-DWS-22","801STL-IGI-DWS-22","801STL-KAP-DWS-22","850LTD","892","D-9904","D-9916","DW-2STL-DWS-22","DW-3STL-DWS-22","DW-4STL","RL-75STL-DWS-22","RL-77EXTSTL-DWS-22"]],[386,12435,"Dwarka Sec21 Crossing",["717STLDOWN2","718","770ASTLUP2","892"]],[1203,11348,"Dwarka Sec 22 Vivanta Hotel",["717STLDOWN2","718","770ASTLUP2","801-IGI-IND","801A","801ASTL-DWS-22","D-9919","DCS(-)","DW-2STL-DWS-22","DW-4STL"]],[1547,10705,"SFS Flats Sec 22 Dwarka / DWARKA SECTOR-22 SPG",["717STLDOWN2","770ASTLUP2","892","D-9919","DCS(-)","DW-2STL-DWS-22","DW-4STL","GURGAON TO UTTAM NAGAR (T) "]],[2403,9125,"DWARKA SECTOR 8 METRO STATION",["717","717STLDOWN2","772","801-KAP-UTT","801-UTT-KAP","801A","801ASTL-DWS-22","801STL-DW-2"]],[3359,9989,"Shahbad Mohammad Pur School",["717STLDOWN2","772"]],[3355,10033,"Shahbad Mohammad Pur School",["717STLUP2","772"]],[1467,9997,"SFS Flats Sec 22 Dwarka /  Dwarka Sec 22/23 Crossing",["717STLUP2","770ASTLDOWN2","D-9919","DCS(+)","DW-2STL-DWS-22","DW-4STL"]],[1267,11324,"Dwarka Sec 22 Vivanta Hotel",["717STLUP2","718","770ASTLDOWN2","801-IND-IGI","801A","801ASTL-DWS-22","D-9919","DCS(+)","DW-2STL-DWS-22","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[382,12484,"Dwarka Sec21 Crossing",["717STLUP2","770ASTLDOWN2","892","892DSTL"]],[-1272,12544,"Dwarka sector 22 Cluster Depot",["356STL-DWS-22","717STLUP2","743LSTL","770ASTLDOWN2","773","775LINKSTL","792","792STL-DWS-22","801STL-IGI-DWS-22","850LTD","892","892DSTL","D-9916","RL-75STL-DWS-22"]],[4019,1255,"Dwarka Sector 1",["715","715A","715STL-DWS-2","716","721","727","727B","727BSTL","728A","740A","761","764","764B","765","770","770A","770ASTLDOWN2","770C","772","774","774B","775LINKSTL","781","794","801-IGI-IND","801-KAP-UTT","813","840","911","AIRPORT-08","D-1901","D-7901","D-9101","DS-1","DW-1","DW-4","U-SPL-02"]],[5511,1650,"Maharaja Agrasen Hospital Dwarka /  Dwarka Crossing",["715","715A","715STL-DWS-2","721","727B","728A","740A","761","764","764B","765","770","770A","770ASTLDOWN2","772","775LINKSTL","794","801-IGI-IND","801-KAP-UTT","813","840","911","D-1901","D-7901","D-9101","DW-1","DW-4","U-SPL-02"]],[5931,1975,"Palam Health Centre",["715","715A","715STL-DWS-2","721","723","727","727B","740A","741","761","761STL-MANG-PGD","764","764B","770","770A","770C","774","774B","781","794","813","840","911","947","947A","AIRPORT-05","AIRPORT-08","D-1901","D-7901","D-9101","DW-1","DW-4","RL-77","U-SPL-02"]],[5905,1988,"Palam Health Centre",["715STL-DWS-2","721","727B","740A","741","761","761STL-MANG-PGD","770","770A","775LINKSTL","781","794","813","840","911","947","AIRPORT-05","D-1901","D-7901","DW-4","RL-77"]],[5500,1718,"Dwarka Crossing / Maharaja Agrasen Hospital",["715","715STL-DWS-2","721","727","727B","728A","740A","761","761STL-MANG-PGD","764","764B","765","770","770A","770C","772","774","774B","775LINKSTL","781","794","801-IND-IGI","801-UTT-KAP","813","840","911","D-9101","DW-1","DW-4","U-SPL-02"]],[4124,1307,"Dwarka Sector 1",["715","715A","715STL-DWS-2","716","721","727","727B","728A","740A","761","761STL-MANG-PGD","764","764B","765","770","770A","770ASTLDOWN2","770C","772","774","774B","775LINKSTL","781","794","801-IND-IGI","801-UTT-KAP","813","840","911","AIRPORT-08","D-1901","D-7901","D-9101","DS-1","DW-1","DW-4","U-SPL-02"]],[-3499,-957,"Dwarka Sec 3/4",["727","751","764","765","781","817N","822","825","AIRPORT-08","D-070","D-9919","DW-4","DW-4STL","GUBHANA MAJRI TO TILAK NAGAR ","RL-77B"]],[-2050,7040,"St Marry School",["728A","833A","S1"]],[-685,5771,"Dwarka Sec19 Modern School",["728A","833A","S1"]],[539,5525,"District Court / Indira Gandhi Hospital/ NHAI Building / Dwarka Sec-10 Metro Station",["715A","716","728A","752","752A","774","774B","775E","775LINKSTL","794ADOWN2","833A","D-068","D-1901","D-9101","D-9918","D-9919","DS-3","DW-1","DW-2STL-DWS-22","DW-5","S1"]],[1291,4500,"President Cabinet Apartments",["715A","716","728A","752","752A","774","774B","775E","775LINKSTL","833A","D-068","D-1901","D-3902","D-7901","D-9101","D-9903(-)","D-9919","DW-1","DW-5","S1"]],[2355,3117,"Dwarka Sec - 6 ,7 Princess Park/ Dwarka Sec 6/10 Market",["715A","716","718","718STL-DWS-2","728A","752","770ASTLUP2","772","774","774B","775E","775LINKSTL","783EXT","801-IGI-IND","801STL-DW-2","833A","892","D-1901","D-3902","D-7901","D-9101","D-9905","DS-23","DW-1","DW-4STL","DW-5","GURGAON TO UTTAM NAGAR (T) ","RL-79","S1"]],[2963,2321,"Dwarka Sec 6/7 -  Dwarka Sec 6/7 Xing",["715A","716","718","718STL-DWS-2","728A","752","752A","770ASTLUP2","772","774","774B","775E","775LINKSTL","783EXT","801-IGI-IND","801-KAP-UTT","801STL-DW-2","833A","892","D-1901","D-3902","D-9101","D-9919","DS-1","DW-1","DW-4STL","DW-5","GURGAON TO UTTAM NAGAR (T) ","RL-75","RL-79","S1"]],[3435,1608,"Dwarka Sec6 Telephone Exchange",["715A","716","718","718STL-DWS-2","728A","752","752A","770ASTLUP2","772","774","774B","775E","775LINKSTL","783EXT","801-IGI-IND","801-KAP-UTT","801STL-DW-2","833A","892","D-1901","D-3902","D-7901","D-9101","D-9919","DS-1","DW-1","DW-4STL","DW-5","GURGAON TO UTTAM NAGAR (T) ","RL-75","RL-79","S1"]],[3472,1620,"Dwarka Sec 6 Telephone Exchange",["715A","716","718","728A","752","752A","770ASTLDOWN2","772","774","774B","775E","775LINKSTL","783EXT","801-IND-IGI","801-UTT-KAP","833A","892","D-1901","D-3902","D-7901","D-9101","D-9919","DS-1","DW-1","DW-4STL","DW-5","RL-75","RL-79","S1","UTTAM NAGAR (T) TO GURGAON "]],[2898,2450,"Dwarka Sec 6/7 - Dwarka Sec 6/7 Xing",["715A","716","718","718STL-DWS-2","728A","752","752A","770ASTLDOWN2","772","774","774B","775E","775LINKSTL","783EXT","801-IND-IGI","801-UTT-KAP","801STL-DW-2","833A","892","892DSTL","D-1901","D-3902","D-7901","D-9101","D-9919","DS-1","DW-1","DW-4STL","DW-5","RL-75","RL-79","S1","UTTAM NAGAR (T) TO GURGAON "]],[2387,3152,"Dwarka Princess Park sec 7  /  Dwarka sec 6/7- 9/10-Xing",["715A","716","718","718STL-DWS-2","728A","752","770ASTLDOWN2","772","774","774B","775E","775LINKSTL","783EXT","833A","892","892DSTL","D-1901","D-3902","D-7901","D-9101","DW-1","DW-4STL","RL-79","S1"]],[1389,4483,"President Cabinet Apartments",["715A","716","718","718STL-DWS-2","728A","752","752A","774","774B","775E","775LINKSTL","833A","D-068","D-1901","D-3902","D-7901","D-9101","D-9903(+)","D-9919","DW-1","DW-5","S1"]],[472,5704,"District Court / Indira Gandhi Hospital/ NHAI Building / Dwarka Sec-10 Metro Station",["715A","716","728A","752","752A","774","774B","775E","775LINKSTL","794A","833A","D-068","D-1901","D-7901","D-9101","D-9918","D-9919","DS-3","DW-1","DW-2STL-DWS-22","DW-5","S1"]],[-440,5604,"DCP Office Dwarka Sec-19 / Dwarka Sec19 Modern School",["728A","D-9903(+)","D-9904","DCS(+)"]],[-2098,7088,"St Marry School",["728A","833A","S1"]],[-1781,9391,"Pochan Pur Village Dwarka Sec 23",["716","743B","743LSTL","775E","D-9904","DCS(+)","RL-77EXTSTL-DWS-22","RL-79"]],[-1947,8921,"Radha Swami Satsang Sec23 Dwarka",["743B","775E","775LINKSTL","RL-77EXTSTL-DWS-22","RL-79"]],[-4045,9026,"Dwarka Sec23 Crossing",["743B","743LSTL","RL-77EXTSTL-DWS-22","RL-79"]],[-4269,9604,"Dwarka Sec23B Crossing",["743B","743LSTL","752","752A","DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22","RL-79"]],[-3271,11053,"Pochan Pur Village",["716","743B","743LSTL","743STL-DWS-22","850LTD","892","D-9904","D-9916","RL-75STL-DWS-22"]],[-904,11633,"Transport Department Dwarka",["743B"]],[202,12454,"Dwarka Sec21 Metro Station (Road Crossing)",["743B"]],[99,14172,"Bharthal Under Pass",["356STL-DWS-22","706STL","743B","773","792","792A","801-IND-IGI","801A","801STL-IGI-DWS-22","801STL-KAP-DWS-22","850LTD","UTTAM NAGAR (T) TO GURGAON "]],[1,14318,"Bharthal Under Pass",["356STL-DWS-22","706STL","743B","773","792","792A","801-IGI-IND","801A","801STL-IGI-DWS-22","801STL-KAP-DWS-22","850LTD"]],[211,12510,"Dwarka Sec21 Metro Station (Road Crossing)",["743B","DW-2STL-DWS-22"]],[-950,11658,"Transport Department Dwarka",["743B"]],[-3471,11138,"Pochan Pur Village",["716","743B","743LSTL","850LTD"]],[-4216,10854,"Dhool Siras Xing",["716","743B","743LSTL","743STL-DWS-22","850LTD"]],[-4312,9597,"Dwarka Sec23B Crossing",["743B","743LSTL","743STL-DWS-22","752A","DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-4107,8946,"Dwarka Sec23 Crossing",["743B","743LSTL","752","RL-77EXTSTL-DWS-22"]],[-1900,8899,"Radha Swami Satsang Sec23 Dwarka",["716","743B","743LSTL","775E","775LINKSTL"]],[-1752,9340,"Pochan Pur Village Dwarka Sec 23",["716","743B","743LSTL","775E","D-9904","DCS(-)","RL-77EXTSTL-DWS-22","RL-79"]],[-2159,8808,"Radha Swami Satsang Sec23 Dwarka",["743LSTL","752","752A"]],[-4194,10709,"Dhool Siras Xing",["716","743LSTL","743STL-DWS-22","850LTD","D-9904"]],[-5766,-3886,"Suraj Vihar",["751","765","D-9906(+)","D-9919","DCS(+)","DCS(-)"]],[-62,-1110,"DWARKA SEC 3 MADHU VIHAR",["751","764","848"]],[-122,-1096,"Dwarka Sector 4/5 crossing / \tDWARKA SEC 3 MAHAVIR VIHAR",["724EXT","751","770","770A","778","803","DW-4STL"]],[2526,4227,"Munirka Flats (Dwarka)",["770ASTLDOWN2","772","801-IND-IGI","801-UTT-KAP","801STL-DW-2","892","892DSTL","DCS(+)","DW-4STL"]],[3278,4806,"Royal Residency (Dwarka)",["770ASTLDOWN2","772","783EXT","801-IND-IGI","801-UTT-KAP","801STL-DW-2","892","892DSTL","D-9905","DCS(+)","DS-23","DW-4STL","RL-79","UTTAM NAGAR (T) TO GURGAON "]],[3086,6185,"Dwarka Sec 8 DTC Depot",["718STL-DWS-2","770ASTLDOWN2","772","801STL-DW-2","892","892DSTL","D-9905","DCS(+)","DS-23","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[2908,6420,"Apeejay School of Management",["718","770ASTLDOWN2","772","801STL-DW-2","892","D-9905","DCS(+)","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[2246,7299,"Dwarka Sec 9 Metro Station",["718","718STL-DWS-2","770ASTLDOWN2","801STL-DW-2","892","892DSTL","D-9905","DCS(+)","DW-4STL","UTTAM NAGAR (T) TO GURGAON "]],[2176,8781,"Shahbad Mohammad Pur More / Dwarka Sec 8 Metro Station",["718","718STL-DWS-2","770ASTLDOWN2","892","D-068","DCS(+)","DCS(-)","DS-21","DW-2STL-DWS-22","DW-4STL"]],[2152,8753,"Dwarka Sec 8 Metro Station",["718","718STL-DWS-2","770ASTLUP2","D-068","DS-21","DW-2STL-DWS-22","DW-4STL"]],[2187,7284,"Dwarka Sec 9 Metro Station / BSF Camp / Bagdola Village",["718","718STL-DWS-2","770ASTLUP2","772","801STL-DW-2","892","D-9905","DCS(-)","DW-4STL","GURGAON TO UTTAM NAGAR (T) ","RL-79"]],[2925,6347,"Apeejay School of Management",["770ASTLUP2","772","801STL-DW-2","892","D-9905","DCS(-)","DW-4STL","RL-79"]],[3150,6045,"Dwarka Sec 8 DTC Depot",["718","718STL-DWS-2","770ASTLUP2","772","801STL-DW-2","892","DCS(-)","DS-23","DW-4STL","GURGAON TO UTTAM NAGAR (T) ","RL-79"]],[3252,4848,"Royal Residency (Dwarka)",["718","718STL-DWS-2","770ASTLUP2","772","783EXT","801-IGI-IND","801-KAP-UTT","801STL-DW-2","892","D-9905","DCS(-)","DS-23","DW-4STL","GURGAON TO UTTAM NAGAR (T) ","RL-79"]],[2447,4246,"Munirka Flats (Dwarka)",["770ASTLUP2","772","801-IGI-IND","801-KAP-UTT","801STL-DW-2","892","DCS(-)","DW-4STL","GURGAON TO UTTAM NAGAR (T) "]],[4631,6233,"National Malariya Research Centre (Dwarka)",["772"]],[4910,5767,"Dada Dev Mandir",["772","801-IGI-IND"]],[4685,5606,"National Malariya Research Centre (Dwarka)",["772","783EXT","801-IGI-IND","801-KAP-UTT","801STL-DW-2","RL-79"]],[4780,5557,"National Malariya Research Centre (Dwarka)",["772","783EXT","801-IND-IGI","801-UTT-KAP","801STL-DW-2","RL-79"]],[4927,5883,"Dada Dev Mandir",["772","783EXT","801-IND-IGI","801-UTT-KAP","801STL-DW-2","RL-79"]],[4623,6285,"National Malariya Research Centre (Dwarka)",["772","801-UTT-KAP"]],[-1482,16285,"Bharthal Village",["773","792","792A","792STL-DWS-22"]],[-3268,15507,"Bharthal Village (Shyam Mandir)",["773","792","792A","792STL-DWS-22","D-9904"]],[-3332,15417,"Bharthal Village (Shyam Mandir)",["773","792","792STL-DWS-22"]],[-1058,7621,"DDA Booster Pump Station",["716","752","752A","775E","775LINKSTL","D-9904","D-9919","DCS(+)"]],[4,6238,"Dwarka Sector19 / 20 Crossing",["715A","716","752","752A","775E","775LINKSTL","D-9904","D-9918","D-9919","DCS(+)","DS-3"]],[55,6259,"Dwarka Sector 19 / 20 Crossing",["715A","716","752","752A","775E","775LINKSTL","D-9904","D-9918","D-9919","DCS(-)","DS-3"]],[-1001,7658,"DDA Booster Pump Station",["716","752","752A","775E","775LINKSTL","D-9904","D-9919","DCS(-)"]],[-8378,1725,"Dwarka Sec 16C/GGS IP University",["781","D-070","D-070STL","DS-25","DW-3","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-5758,1561,"Dwarka Sector 17/18 More",["781","D-070","D-9903(-)","DCS(-)","DS-25"]],[-5803,1537,"Dwarka Sector 17/18 More",["781","D-070","D-9903(+)","DCS(+)","DS-25"]],[-8322,1696,"Dwarka Sec 16C/GGS IP University",["781","D-070","D-070STL","DS-25","DW-3","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-6156,-5592,"Kakrola More",["783","819","824","885","D-072STL","GW3"]],[-5823,-5649,"Sewak Park Dwarka More Metro Station",["546STL-GHD-II","783","806","817","818","819","821","824","824LNKSTLUP2","826","828","834","835","836","873","885","942STL","D-072STL","GW3"]],[-5689,-5613,"Sewak Park Dwarka More Metro Station",["546STL-GHD-II","783","806","817","818","819","821","824","824LNKSTLDOWN2","826","827E","828","834","835","836","873","885","942STL","D-072STL"]],[-1702,12432,"Bharthal Chowk (Bharthal Road)",["792STL-DWS-22","D-9904"]],[-1612,12507,"Bharthal Chowk (Bharthal Road)",["792STL-DWS-22"]],[-1560,803,"Dwarka Sec 5/11 Xing",["794ADOWN2","D-068","D-9903(-)","RL-75","RL-75STL-DWS-2"]],[-1548,769,"Sec 5/11 Xing",["794A","D-068","RL-75","RL-75STL-DWS-2"]],[-1364,6708,"Amrohi More",["833A","S1"]],[-595,5735,"Dwarka Sec19 Modern School",["833A","S1"]],[-1430,6819,"Amrohi More",["833A","S1"]],[-6659,16451,"Bamnoli More",["850LTD","892"]],[-6652,15677,"Bamnoli Firni Road",["850LTD","892","892SPL","DW-3STL-GHD-I"]],[-5374,12671,"Dhool Siras village",["716","752","752A","850LTD","892","892SPL","DW-3STL-GHD-I"]],[-4806,11909,"DHOOL SIRAS PRACHIN MANDIR",["752","752A","850LTD"]],[-2416,11609,"AB BLOCK POCHAN PUR EXTN / POHCHAN PUR MANDIR",["850LTD"]],[-4751,11878,"DHOOL SIRAS PRACHIN MANDIR",["752","752A","850LTD"]],[-5299,12686,"DHOOL SIRAS VILLAGE",["752","752A","850LTD"]],[-6601,15705,"Bamnoli Firni Road",["850LTD","892","892SPL","D-9916","DW-3STL-GHD-I"]],[-4427,11027,"Pochhan Pur Village Crossing",["892"]],[-5334,12761,"Dhool Siras",["716","892","892SPL","DW-3STL-GHD-I"]],[-8353,-4997,"Dwarka Metro Station",["727STL","751ASTL-DWK","D-064","D-068STL","D-070STL","D-072STL","D-9906(+)","D-9906(-)"]],[-9043,-4493,"Azad Enclave",["D-064","D-9906(-)"]],[-9660,-3435,"ABlock Azad Enclave / Delhi Public School",["D-064","D-9906(-)"]],[-10380,-2762,"SurajMal Dwar kakrola Village / CRPF Quarters",["D-064","D-9906(-)"]],[-11037,-1923,"Kakrola Bridge",["D-064"]],[-10997,-1997,"Kakrola Bridge",["D-064"]],[-10503,-2710,"CRPF Complex Residency/Suraj Mal Dwar Kakrola Village",["D-064","D-9906(+)"]],[-9698,-3444,"ABlock Azad Enclave / Delhi Public School",["D-064","D-9906(+)"]],[-9097,-4495,"Azad Enclave",["D-064"]],[-8307,-5043,"DWARKA MAIN DEPOT",["727STL","751ASTL-DWK","D-064","D-068STL","D-070STL","D-072STL","D-074STL-DWK","D-9906(+)"]],[-2762,-174,"Dwarka International School",["D-068"]],[-2499,31,"Dwarka Sec 12 Ashoka Apartments",["D-068"]],[-1989,432,"Dwarka Sec 4/5/11/12 Crossing",["D-068","RL-75STL-DWS-2"]],[628,2405,"Dwarka Sec 6/10 Market",["D-068","D-9601","D-9903(+)","DCS(+)","RL-75"]],[1657,3191,"Dwarka Sec 6/10 Crossing Skylark Apartments",["D-068","RL-75"]],[196,6039,"Dwarka Sec19 Pkt.2.",["D-068"]],[865,9560,"Dwarka Sec 22/23 Crossing",["717","D-068","DS-21"]],[884,9531,"Dwarka Sec 8 Metro Station",["717","D-068","D-9905","DS-21"]],[2433,8118,"SPG Complex Dwarka",["718STL-DWS-2","D-068"]],[196,5983,"Dwarka Sec19 Pkt.2.",["D-068"]],[1695,3260,"Dwarka Sec 6/10 Crossing / Skylark Apartments",["D-068","RL-75"]],[599,2424,"Dwarka Sec 6 / 10 Market",["D-068","D-9601","D-9903(-)","DCS(-)","RL-75","RL-75STL-DWS-2"]],[-2024,452,"Dwarka Sec 4/5/11/12 Crossing",["D-068","RL-75","RL-75STL-DWS-2"]],[-2522,81,"Dwarka Sec 12 Ashoka Apartments",["D-068"]],[-2820,-142,"Dwarka International School",["D-068"]],[-4776,812,"Radisson BLU Hotel",["D-070","D-9906(+)"]],[-5167,1325,"Shivani Apartments/ Kunj Vihar Sector12 Dwarka",["D-070"]],[-7539,323,"Bodhik Sampda Bhawan",["D-070","D-070STL","DCS(+)"]],[-8170,175,"National Law University Delhi",["D-070","D-070STL"]],[-8516,1025,"GGS IP University",["D-070","D-070STL","D-9906(-)","DW-3","DW-3STL-DWS-22","RL-75STL-DWS-22"]],[-5560,-1569,"Dwarka Sec 13 Pkt 1",["D-070STL","RL-75STL-DWS-22"]],[-6264,-594,"SFS Flats Dwarka Sec 13",["D-070STL","DW-3","RL-75","RL-75STL-DWS-2","RL-75STL-DWS-22"]],[-8567,1047,"GGS IP University",["D-070","D-070STL","D-9906(+)","DW-3","DW-3STL-DWS-22","RL-75STL-DWS-22"]],[-8440,146,"National Law University Delhi",["D-070","D-070STL","DCS(-)"]],[-7588,268,"Bodhik Sampda Bhawan",["D-070","D-070STL","DCS(-)"]],[-6447,-489,"MIG DDA Flats Pkt B / SFS FLATS DWARKA SEC 13",["D-070STL","RL-75STL-DWS-22"]],[-5583,-1625,"DDA Flats Sec 14 Dwarka",["D-070STL","DS-4","RL-75","RL-75STL-DWS-2","RL-75STL-DWS-22"]],[-5228,1353,"Shivani Apartments/ Kunj Vihar Sector12 Dwarka",["D-070"]],[-4766,749,"Radisson Blue Hotel",["D-070","D-9906(-)"]],[-7833,2697,"DWARKA SPORT COMPLEX",["DW-3STL-GHD-I"]],[-7117,3506,"PINK APARTMENTS",["DW-3STL-DWS-22","DW-3STL-GHD-I"]],[-5625,4226,"DDA Flats Sec 18B Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-4676,4380,"Golf Link Residency Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-3857,6196,"Palm Court Sec 19B Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-3967,7079,"Dwarka Sec 19B",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22","RL-77EXTSTL-DWS-22"]],[-4217,9148,"RS Satsang Sec 23 Dwarka",["DW-3STL-GHD-I"]],[-4374,10536,"Dhool Siras Crossing",["752","752A","DW-3STL-DWS-22","DW-3STL-GHD-I"]],[-5790,14732,"BAMNOLI VILLAGE",["752","752A","DW-3STL-GHD-I"]],[-4412,10533,"RD SATSANG SEC-23 DWARAKA / Dhool Siras Crossing",["743STL-DWS-22","752","752A","DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-4229,8792,"RS Satsang Sec 23 Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22","RL-77EXTSTL-DWS-22"]],[-4041,7088,"Dwarka Sec 19B",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22","RL-77EXTSTL-DWS-22"]],[-3932,6172,"Palm Court Sec 19B Dwarka",["715A","DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-4862,4401,"Golf Link Residency Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-5918,4215,"DDA Flats Sec 18B Dwarka",["DW-3STL-DWS-22","DW-3STL-GHD-I","RL-75STL-DWS-22"]],[-7130,3566,"PINK APARTMENTS",["DW-3STL-DWS-22","DW-3STL-GHD-I"]],[-5844,-3994,"DWARKA CROSSING / Suraj Vihar",["764","D-9906(-)","D-9919","DCS(+)","DCS(-)","DW-4STL","GW3","RL-75STL-DWS-22"]],[-1392,12217,"DWARKA SEC 21 CROSSING BHARTHAL CHOWK",["DW-4STL","RL-77EXTSTL-DWS-22"]],[-7642,-1023,"Dwarka Sec 14 Metro Station",["DCS(+)","DW-3","DW-3STL-DWS-22","GW3","RL-75","RL-75STL-DWS-22"]],[-1125,1078,"Dwarka sec 4 / 5 Xing",["724EXT","D-9903(+)","DCS(+)","DS-2","RL-75"]],[2596,2792,"Dwarka Sector-7 Princess Park Apartment",["716","752A","801-KAP-UTT","D-3902","GURGAON TO UTTAM NAGAR (T) ","RL-75"]],[2627,2829,"Dwarka Sector-7 Princess Park Apartment",["715A","718","718STL-DWS-2","752A","783EXT","801-IND-IGI","801-UTT-KAP","801STL-DW-2","D-1901","D-3902","D-7901","DS-23","RL-75","UTTAM NAGAR (T) TO GURGAON "]],[-7695,-896,"Dwarka sec-14 metro station",["DCS(-)","DW-3","DW-3STL-DWS-22","RL-75","RL-75STL-DWS-22"]],[-3136,9761,"MAHADEV APARTMENTS SECTOR 23B, DWARKA A",["743STL-DWS-22","RL-79"]],[-549,9468,"Vardaman City Mall Sec 19 Dwarka / Dwarka Sec-23 Mall",["716","DCS(-)","RL-79"]],[7,9856,"DWARKA SEC 23 Harmony Apartments",["716","DS-21","RL-79"]],[-82,11717,"Bank Vihar Dwarka",["RL-79"]],[2349,8181,"SPG Complex Dwarka",["D-9905","RL-79"]],[4890,5817,"Dada Dev Mandir",["783EXT","801-KAP-UTT","801STL-DW-2","RL-79"]],[2283,3666,"Dwarka Sec 6/7, 9/10 Crossing   /   AMRAHI XING RAM PHAL CHOWK",["783EXT","DS-23","RL-79","UTTAM NAGAR (T) TO GURGAON "]],[3012,7313,"Baghdola Village",["801-IND-IGI","801-UTT-KAP","RL-79"]],[2742,8346,"SPG Complex / Dwarka Sec-8",["RL-79"]],[1822,9235,"Dwarka sec -22 SPG",["RL-79"]],[613,10677,"Mount Caramel School Dwarka",["RL-79"]],[-56,11767,"Bank Vihar Dwarka",["RL-79"]],[-622,9450,"Vardhman City Mall Sec19 Dwarka /  Dwarka Sec 23 Mall Market",["716","DCS(+)","RL-79"]],[-2931,8986,"Dwarka Sec-19 Pkt-2",["715A"]],[843,5122,"Dwarka Court / NHAI",["715A","716","D-1901","D-3902","D-7901","D-9101","D-9903(-)","DS-3"]],[1719,256,"Dwarka Sec-2 Depot",["715STL-DWS-2","718STL-DWS-2","727BSTL","764","764BSTL","764STL-DWS-2","764STL-DWS2","770","770A","801STL-DW-2","803","803STL","892DSTL","RL-75STL-DWS-2"]],[-1104,11652,"Transport Authority Dwarka Sec-22",["716","D-9904","DCS(+)"]],[123,10076,"Harmony Apartment",["716"]],[839,5201,"Dwarka Court / NHAI",["716","D-1901","D-3902","D-9101","D-9903(+)","DS-3"]],[-1076,11773,"Transport Authority Dwarka Sec-22",["716","801ASTL-DWS-22","D-9904"]],[3585,10099,"Shahbad Mohammad Pur",["717","801STL-DW-2"]],[2296,3739,"Dwarka Sec , 6/7, 9/10 Crossing",["718","718STL-DWS-2","783EXT","801-IGI-IND","DS-23","GURGAON TO UTTAM NAGAR (T) "]],[2013,5416,"R.D.Rajpal School",["718","718STL-DWS-2"]],[1287,4832,"Sector 8 DTC Bus Depot",["718"]],[-1848,859,"Dwarka sec 4/5 & 11/12 Xing /Dwarka Sector 12 / Ashirwad Chowk",["724EXT"]],[-3332,3384,"Dwarka Sector-11 SBI",["724EXT","RL-77EXT"]],[-2463,4030,"Dwarka Sec-19 Pkt. -3",["724EXT","D-9903(-)","DCS(-)","DS-22","RL-77EXT"]],[-2492,4055,"Dwarka Sec-19 Pkt-3",["724EXT","D-9903(+)","D-9904","DCS(+)","DS-22","RL-77EXT"]],[-3349,3408,"Dwarka Sector-11 SBI",["724EXT","D-9903(+)","RL-77EXT"]],[-1961,938,"Dwarka sec 4/5 & 11/12 Xing /Dwarka Sector 12 / Ashirwad Chowk",["724EXT","DS-2"]],[1324,531,"Dhauladhar Apartments Sec5",["724EXT"]],[1866,-137,"MADHU VIHAR ( TOWARDS NAJAFGARH)",["727BSTL","TILAK NAGAR TO GUBHANA MAJRI "]],[1814,-116,"MADHU VIHAR ( TOWARDS NAJAFGARH)",["727BSTL","778","GUBHANA MAJRI TO TILAK NAGAR "]],[-2427,13647,"Yashobhumi Dwarka Sec-25",["743STL-DWS-22","D-9904","D-9916","D-9919"]],[-6204,-5333,"DWARKA MOR / DWARKA CROSSING",["751A","885ESTL-REWLA","D-9906(-)","D-9919","DCS(+)","DCS(-)"]],[-7679,-4082,"Govt. Animal Hospital ( kakrola Village)",["751A","751ASTL-DWK"]],[-8212,-3397,"Sahib Singh Verma Park (Kakrola Village)",["751A","751ASTL-DWK"]],[-8936,-2849,"Kakrola Village (Mata Sahaj Kaur Barat Bhawan)",["751A","751ASTL-DWK"]],[-7797,-5572,"DELHI JAL BOARD",["751ASTL-DWK","D-074STL-DWK"]],[-7822,-5513,"DELHI JAL BOARD",["751ASTL-DWK"]],[-6160,-5343,"Dwarka Mor / DWARKA CROSSING",["751A","D-9919"]],[-2273,8785,"Radha Swami Satsang Sec23 Dwarka",["752","752A","RL-77EXTSTL-DWS-22"]],[3643,495,"MAHALAXMI APARTMENTS",["761STL-MANG-PGD","850EXT"]],[358,-767,"Dwarka Sec 5",["764"]],[3503,3784,"amrahi crossing (ramphal chowk)",["783EXT"]],[2635,3843,"SHIKSHA BHARTI PUBLIC SCHOOL",["783EXT"]],[2973,7335,"Baghdola Village",["801-IGI-IND","801-KAP-UTT"]],[3506,6426,"Dwarka Sec8 DTC Depot",["801-KAP-UTT","801-UTT-KAP"]],[-6237,13822,"Bamnoli Firni Road X-ing",["892SPL","D-9904"]],[-5636,13042,"Dhool Siras Crossing",["892SPL","D-9916"]],[-5616,13105,"Dhool Siras X-ing",["892SPL"]],[123,4890,"DWARKA SEC-10 METRO STATION",["D-9601"]],[513,4459,"VANDANA INT. SCHOOL",["D-9601"]],[753,3559,"Sanskriti Apartment",["D-9601"]],[819,3562,"Sanskriti Apartment",["D-9601"]],[467,4489,"VANDANA INT. SCHOOL",["D-9601"]],[-5665,495,"Dwarka Sec-13 Metro Station",["D-9903(+)","RL-75STL-DWS-2"]],[-3400,-625,"Dwarka Sector-12/4 X-ing",["D-9903(+)","DCS(+)","RL-75STL-DWS-2"]],[-3960,2947,"Dwarka Sector-18/18A",["D-9903(+)","DCS(+)","RL-77EXT"]],[-5840,633,"Dwarka Sec-13 Metro Station",["D-9903(+)","D-9903(-)","DAF-9","RL-75STL-DWS-2"]],[-3936,2897,"Dwarka Sector-18/18A",["D-9903(-)","DCS(-)","RL-77EXT"]],[-600,5450,"Dwarka Sec19 Modern School / DCP OFFICE",["D-9903(-)","D-9904","DCS(-)"]],[-1228,1050,"Dwarka sec 4 / 5 Xing",["D-9903(-)","DCS(-)"]],[-3443,-619,"Dwarka Sector-12/4 X-ing",["D-9903(-)","DCS(-)"]],[-5071,14912,"Dwarka Sec -28 (Bamnoli)",["D-9904","D-9916"]],[-1411,10474,"Ranjit Vihar II Dwarka",["D-9904","RL-77EXTSTL-DWS-22"]],[-1313,4939,"Dwarka Sector 10 / Max Hospital Gali no 1",["D-9904"]],[-1856,3368,"Dwarka Sector-11 Metro Station Gate No.2",["D-9904"]],[-1599,4491,"Dwarka Sector-10/11 / Max Hospital Gate No.1",["D-9904","DS-22"]],[-1337,10521,"Ranjit Vihar II Dwarka",["D-9904","RL-77EXTSTL-DWS-22"]],[-1864,12903,"Dwarka Sec 22/25",["D-9904"]],[5103,3451,"Shaheed Jai Prakash Chowk",["D-9905"]],[3522,3891,"Dwarka Sec-7 Ramphal Chowk",["D-9905"]],[-6074,2548,"Delhi International School",["D-9906(+)"]],[-6715,3404,"Pink Appartement Gate No.2",["D-9906(+)"]],[-9837,-830,"CISF Quarters",["D-9906(+)"]],[-9829,-861,"CISF Quarters",["D-9906(-)"]],[-6755,3395,"Pink Appartement",["D-9906(-)"]],[-6109,2525,"Delhi International School",["D-9906(-)"]],[-2913,5868,"Dwarka Sector 19 Pocket 2",["D-9918","RL-77EXTSTL-DWS-22"]],[-2943,5886,"DawarkaSec 19 pkt 2",["D-9918"]],[-4167,15576,"BAMNOLI CROSSING",["D-9919"]],[-2629,13573,"YASHOBHUMI DWARKA SEC-25",["D-9919"]],[-3169,14565,"BHARTHAL VILLAGE",["D-9919"]],[-1747,-1802,"DELHI ADMIN FLATS DWARKA SEC 3",["DAF-9"]],[-8452,-458,"Int Law University Sec 14 Dwarka",["DCS(+)","DW-3","DW-3STL-DWS-22","GW3","RL-75STL-DWS-22"]],[-6858,-338,"Dwarka Sector-14 Vegas Mall",["DCS(+)"]],[-6826,-191,"Dwarka Sector-14 Vegas Mall",["DCS(-)","DS-4"]],[-1589,9418,"Dwarka Sec23",["DS-21"]],[-1640,4472,"Dwarka Sector-10/11   /  Max Hospital Gate No.1",["DS-22"]],[-1118,3780,"RAJKIYA PRATIBHA VIKAS VIDYALAY",["DS-22","RL-77EXT"]],[276,1920,"Dwarka Sector-6/10- 5/11 Xing",["DS-22","RL-75STL-DWS-2","RL-77EXT"]],[298,1934,"Dwarka Sector-6/10- 5/11 Xing",["DS-22","RL-77EXT"]],[-1120,3830,"RAJKIYA PRATIBHA VIKAS VIDYALAY",["DS-22","RL-77EXT"]],[-3011,5582,"Dwarka Sec 19 Pocket B (T)",["DS-3","RL-77EXT"]],[-3047,5565,"Dwarka Sec 19 Pocket B (T)",["DS-3","RL-77EXT","RL-77EXTSTL-DWS-22"]],[-5845,-1211,"DWARKA LIG FLATS SEC-14",["DW-3"]],[-8475,-151,"Int Law University Sec 14 Dwarka",["DW-3","DW-3STL-DWS-22","RL-75STL-DWS-22"]],[-4148,8665,"RADHA SOAMI SATSANG SEC 23 DWARKA",["DW-3STL-DWS-22","RL-75STL-DWS-22","RL-77EXTSTL-DWS-22"]],[-5913,-1157,"DWARKA LIG FLATS SEC-14",["DW-3","GW3","RL-75STL-DWS-22"]],[-2370,11782,"POOCHANPUR MANDIR",["RL-75STL-DWS-22"]],[725,1313,"Kaveri Appartment Dwarka Sec-6",["RL-77EXT"]],[1429,376,"Dwarka Sec-5",["RL-77EXT"]],[-2775,6305,"SCHOOL OF EXCELLENCE DWARKA",["RL-77EXTSTL-DWS-22"]],[-3375,6515,"OPG WORLD SCHOOL DWARKA",["RL-77EXTSTL-DWS-22"]],[-1573,9916,"RADHA KRISHNA APARTMENTS DWARKA",["RL-77EXTSTL-DWS-22"]],[-1482,11209,"POCHANPUR VILLAGE CROSSING",["RL-77EXTSTL-DWS-22"]],[-1539,11203,"POCHANPUR VILLAGE CROSSING",["RL-77EXTSTL-DWS-22"]],[-1602,9937,"RADHA KRISHNA APARTMENTS DWARKA",["RL-77EXTSTL-DWS-22"]],[-3409,6480,"OPG WORLD SCHOOL DWARKA",["RL-77EXTSTL-DWS-22"]],[-2791,6376,"SCHOOL OF EXCELLENCE DWARKA",["RL-77EXTSTL-DWS-22"]],[1468,398,"Dwarka Sector-5",["RL-77EXT"]],[738,1362,"Kaveri Apartments",["RL-77EXT"]],[3128,2157,"Dwarka crossing",["UTTAM NAGAR (T) TO GURGAON "]],[2550,6890,"DWARKA SEC-9 SINGLA RESTAURANT",["UTTAM NAGAR (T) TO GURGAON "]]]
 
 function majorPlace(p,id){
- if(p===pin||p[2]===maitName||extra21.includes(p)||(['landmark','locality'].includes(p[4])&&delhiPicks.has(p[2]))||['college','university'].includes(p[3]))return true
+ if(p===pin||isHighlight(p))return true
  const n=p[2],k=p[4]
  if(['street','shop','bus','bus_stop','address','lane','path','avenue'].includes(k))return false
  if(/\b(clinics?|dental|dentist|doctor|dr\.?|pharmacy|chemist|diagnostics?|laboratory|labs?|salon|liquor|liqour|bakery|cafe|restaurant|store|tuition|coaching|atm|opticals?|dispensary|nursing home|pet care|near|opposite)\b/i.test(n))return false
  if(['Sectors','Metro'].includes(id)||['sector','station','housing','locality'].includes(k))return true
  return /\b(apartments?|appts?|flats|cghs|housing society|residency|college|university|polytechnic|iit|iiit|nsut|ggsipu|public school|vidyalaya|hospital|stadium|sports complex|mall|district park|central park|market|ramphal chowk|yashobhoomi|india gate|red fort|jantar mantar|qut[bu]|qutub|lotus temple|akshardham|jama masjid|museum|memorial|raj ghat|humayun|rashtrapati|railway station)\b/i.test(n)||k==='rail'
 }
-const stops14=busRows.map(([x,y,n,r])=>[x,y,n+' · Bus stop',r.join(', '),'bus'])
+
 function directory14(){
  const unique=new Set()
  for(let [x,y,n,plot]of localAddresses){
@@ -2668,12 +2665,9 @@ function directory14(){
   if(old){if(plot!=='Block')old[3]=plot;continue}
   places.push([x,y,n,plot,'address'])
  }
- for(let p of stops14){
-  let old=places.find(a=>a[4]==='bus'&&dist(a,p[0],p[1])<14&&!a[3])
-  if(old)old[3]=p[3];else places.push(p)
- }
+
 }
-let drive='cycle',heading=0,busNear=null,journey=null
+let drive='cycle',heading=0,journey=null
 const modes={walk:'Walk',cycle:'Cycle',car:'Car',scooter:'Scooter',auto:'E-rickshaw'}
 const railOrder=['Mor','Blue Line','14','13','12','11','10','9','8','21','25']
 const railStops=railOrder.map(n=>stations.find(p=>p[2].includes(n)))
@@ -2697,266 +2691,16 @@ function tripInfo(){
 function openTravel(){
  if(map||room||journey)return
  resetTouches()
- let nearest=railStops.reduce((i,p,j)=>dist(p)<dist(railStops[i])?j:i,0)
- if(!openMetroDelhi())for(let id of ['origin','destination']){
-  let field=$(id);field.replaceChildren()
-  railStops.forEach((p,i)=>{let op=document.createElement('option');op.value=i;op.textContent=stationLabel(i);field.append(op)})
-  field.value=id==='origin'?nearest:nearest===9?10:9;field.onchange=tripInfo
- }
- tripInfo()
+ configureMetro()
  $('vehicles').replaceChildren()
  for(let [k,n]of Object.entries(modes)){
   let b=document.createElement('button');b.textContent=n;b.className=k===(ride?drive:'walk')?'chosen':''
   b.onclick=()=>setRide(k);$('vehicles').append(b)
  }
- busNear=stops14.reduce((a,b)=>dist(a)<dist(b)?a:b)
- $('routes14').textContent=busNear[2]+' · '+Math.round(dist(busNear)/2.5)+' m · '+busNear[3]
+
  $('travel').showModal()
 }
-$('findBus').onclick=()=>{$('travel').close();toggle();selectPoint(busNear)}
-// Stop indices refer to the original GTFS rows in delhi16/catalog.json.
-let busPoints26=[],patterns26=[],departures26=[],busData26=null,source26=null,busChoice26=null
-const packs26=new Map()
-async function json26(path){
- const r=await fetch('buses26/'+path+'.json')
- if(!r.ok)throw Error('Bus route unavailable')
- return r.json()
-}
-function loadBuses26(){
- if(!busData26)busData26=json26('routes').then(rows=>{
-  patterns26=rows
-  departures26=busPoints26.map(()=>[])
-  rows.forEach(([,ids],route)=>{
-   for(let k=0;k<ids.length-1;k++)departures26[ids[k]].push([route,k])
-  })
- }).catch(e=>{busData26=null;throw e})
- return busData26
-}
-async function busShape26(id){
- const group=Math.floor(id/24)
- if(!packs26.has(group)){
-  if(packs26.size>=6)packs26.delete(packs26.keys().next().value)
-  packs26.set(group,json26(group).catch(e=>{packs26.delete(group);throw e}))
- }
- const [indices,flat]=(await packs26.get(group))[id%24]
- let p=[[flat[0],flat[1]]],d=[0]
- for(let i=2;i<flat.length;i+=2){
-  p.push([p.at(-1)[0]+flat[i],p.at(-1)[1]+flat[i+1]])
-  d.push(d.at(-1)+Math.hypot(flat[i],flat[i+1]))
- }
- const lane=laneInfo(['bus26',p])
- return {p,lane,offsets:indices.map(i=>d[i]),indices}
-}
-function name26(i){return busPoints26[i][2].replace(/ · Bus stop$/,'')}
-function option26(el,value,title){
- let o=document.createElement('option');o.value=value;o.textContent=title;el.append(o)
-}
-function nearest26(p){
- if(departures26[p.busId26]?.length)return p.busId26
- let best=Infinity,id=-1
- for(let i=0;i<busPoints26.length;i++)if(departures26[i]?.length){
-  let d=dist(busPoints26[i],p[0],p[1])
-  if(d<best){id=i;best=d}
- }
- return id
-}
-function nearbyStop26(){
- if(!departures26.length)return
- let pick,range=65
- for(const p of onScreen25(busPoints26,100,100,50-player.x,50-player.y)){
-  let d=dist(p)
-  if(d<range&&departures26[p.busId26]?.length){range=d;pick=p}
- }
- return pick
-}
-async function busMenu26(point){
- if(room||journey)return
- if($('routesPanel').open)$('routesPanel').close()
- if($('travel').open)$('travel').close()
- if(map)toggle()
- resetTouches()
- const dialog=$('busMenu26')
- source26=point||[player.x,player.y]
- $('search26').value='';$('route26').replaceChildren();$('from26').replaceChildren();$('to26').replaceChildren()
- $('board26').disabled=true;$('notes26').textContent='Loading bus routes…'
- if(!dialog.open)dialog.showModal()
- try{
-  if(!busPoints26.length)throw Error()
-  await loadBuses26()
-  if(dialog.open)busOptions26()
- }catch{ $('notes26').textContent='Bus routes are still loading. Close and reopen Buses to retry.' }
-}
-function busOptions26(){
- const el=$('route26'),q=words($('search26').value),near=nearest26(source26)
- if(near<0)return
- el.replaceChildren();busChoice26=null
- let options=[]
- if(!q){
-  for(let [id,k] of departures26[near])options.push([id,k])
-  if(passing26){
-   const {id,k}=passing26,idx=options.findIndex(([r,a])=>id===r&&a===k)
-   if(idx>0)options.unshift(...options.splice(idx,1))
-  }
- }else{
-  let matches=[]
-  for(let id=0;id<patterns26.length;id++){
-   const [code,ids]=patterns26[id],n=words(code)
-   let rank=n===q?0:n.startsWith(q)?1:n.includes(q)?2:-1
-   if(rank<0&&!/[0-9]/.test(q)&&words(name26(ids.at(-1))).includes(q))rank=3
-   if(rank<0)continue
-   let k=0,d=Infinity
-   for(let a=0;a<ids.length-1;a++){
-    let diff=dist(busPoints26[ids[a]],...source26.slice(0,2))
-    if(diff<d){d=diff;k=a}
-   }
-   matches.push([id,k,rank,d])
-  }
-  options=matches.sort((a,b)=>a[2]-b[2]||a[3]-b[3]).slice(0,90)
- }
- $('near26').textContent=q?'Search results · both directions':'Departures from '+name26(near)+' · '+Math.round(dist(busPoints26[near],...source26.slice(0,2))/2.5)+' m'
- for(let [id,k] of options){
-  const [n,ids]=patterns26[id]
-  option26(el,id+'-'+k,n+' · '+(q?name26(ids[0])+' → ':'To ')+name26(ids.at(-1)))
- }
- el.value=options.length?options[0][0]+'-'+options[0][1]:''
- choose26()
-}
-function choose26(){
- let value=$('route26').value
- $('from26').replaceChildren();$('to26').replaceChildren();$('board26').disabled=true
- if(!value){$('notes26').textContent='No route found. Try a number such as 764.';return}
- const [id,k]=value.split('-').map(Number)
- const [code,ids]=patterns26[id]
- busChoice26={id,code,ids}
- for(let a=0;a<ids.length-1;a++)option26($('from26'),a,name26(ids[a]))
- $('from26').value=k;chooseFrom26()
-}
-function chooseFrom26(){
- if(!busChoice26)return
- const {ids}=busChoice26,k=+$('from26').value
- $('to26').replaceChildren()
- for(let a=k+1;a<ids.length;a++)option26($('to26'),a,name26(ids[a]))
- $('to26').value=ids.length-1
- summary26()
-}
-function summary26(){
- if(!busChoice26)return
- const {ids,code}=busChoice26,k=+$('from26').value,end=+$('to26').value
- $('notes26').textContent='Bus '+code+' · '+(end-k)+(end-k===1?' stop':' stops')+' · Starts at '+name26(ids[k])
- $('board26').disabled=!(end>k&&end<ids.length)
-}
-$('route26').onchange=choose26;$('from26').onchange=chooseFrom26;$('to26').onchange=summary26
-$('search26').oninput=()=>{if(patterns26.length)busOptions26()}
-$('nearby26').onclick=()=>{$('search26').value='';if(patterns26.length)busOptions26()}
-$('busTravel26').onclick=()=>busMenu26()
-$('mapBus26').onclick=()=>busMenu26(pin)
-$('board26').onclick=async()=>{
- if(!busChoice26||$('board26').disabled||journey)return
- const choice=busChoice26,{id,code,ids}=choice,k=+$('from26').value,end=+$('to26').value
- const stops=ids.slice(k,end+1).map(i=>({point:busPoints26[i],name:name26(i),line:code}))
- const dest=stops.at(-1).point
- $('board26').disabled=true;$('notes26').textContent='Loading the route…'
- const active=()=>$('busMenu26').open&&choice===busChoice26&&k===+$('from26').value&&end===+$('to26').value
- try{
-  const [shape]=await Promise.all([busShape26(id),requestRegion(regionKey(...stops[0].point)),requestRegion(regionKey(...dest))])
-  if(!regionReady(...stops[0].point)||!regionReady(...dest))throw Error()
-  if(!active())return
-  const landing=streetPoint(dest[0],dest[1],450)||(allowed(...dest)?dest:null)||streetPoint(dest[0],dest[1],1400)
-  if(!landing)throw Error()
-  abandon();resetTouches()
-  journey={bus:true,shape,base:k,code,stops,dest,landing,k:0,last:performance.now(),elapsed:0,speed26:0,angle26:0,rate26:1}
-  $('busMenu26').close();$('journey').classList.add('bus26');$('carriage').setAttribute('aria-label','Bus route and current position')
-  $('journey').showModal()
-  $('rideTo24').textContent='To '+stops.at(-1).name
-  $('seat24').disabled=false;$('seat24').textContent='Speed 1×'
-  $('view24').textContent='Route map';$('pause24').textContent='Pause'
-  rideScene(journey.last)
- }catch(e){if(active()){$('board26').disabled=false;$('notes26').textContent='Unable to load this trip. Try another stop or retry.'}}
-}
-function busLeg26(j){
- const a=j.base+j.k,o=j.shape.offsets
- return Math.max(3200,Math.min(42000,(o[a+1]-o[a])*4.5||3200))
-}
-function busFrame26(j,t){
- const {shape,base,k,stops}=j,n=base+k
- const d=shape.offsets[n],distance=(shape.offsets[n+1]??d)-d
- const travel=k===stops.length-1?0:distance*t
- const [x,y,a]=along(shape.lane,d+travel)
- // Follow bends when preloading a bus, including in route-map view.
- if(!j.warmAt26||time>=j.warmAt26){
-  j.warmAt26=time+.35
-  for(let ahead of [0,800,2000,3400]){
-   const [u,v]=along(shape.lane,Math.min(shape.offsets[base+stops.length-1],d+travel+ahead))
-   warm15(u,v,650)
-  }
- }
- j.angle26=a;j.speed26=Math.max(120,Math.min(470,distance*1000/busLeg26(j)*j.rate26))
- const W=logicalW,H=logicalH,ox=Math.round(W*(innerHeight<=520?.25:.5)-x),oy=Math.round(H*(innerHeight<=520?.5:.32)-y)
- if(j.window){
-  const m=$('carriage').getContext('2d'),path=shape.p.slice(shape.indices[base],shape.indices[base+stops.length-1]+1)
-  const [l,u,r,b]=bounds(path),z=Math.min(744/Math.max(1,r-l),366/Math.max(1,b-u))
-  m.fillStyle='#193849';m.fillRect(0,0,840,456)
-  m.save();m.translate(420,228);m.scale(z,z);m.translate(-(l+r)/2,-(u+b)/2)
-  if(delhiPreview){m.globalAlpha=.45;m.drawImage(delhiPreview,west,north,spanX,spanY);m.globalAlpha=1}
-  m.lineWidth=6/z;m.strokeStyle='#ffd064';m.beginPath()
-  for(let p of path)m.lineTo(...p)
-  m.stroke()
-  for(let i=0;i<stops.length;i++){
-   let p=shape.p[shape.indices[base+i]]
-   m.beginPath();m.arc(...p,(i===0||i===stops.length-1?10:5)/z,0,Math.PI*2);m.fillStyle=i<=k?'#22755f':'#fff9db';m.fill()
-  }
-  m.beginPath();m.arc(x,y,12/z,0,Math.PI*2);m.fillStyle='#e55137';m.fill();m.strokeStyle='white';m.lineWidth=4/z;m.stroke()
-  m.restore();return
- }
- c=ctx;box(0,0,W,H,'#afc59b');cityView(W,H,ox,oy,1)
- c.save();c.translate(ox,oy)
- const local=localFeatures(W,H,ox,oy)
- for(let f of local)if(f[0]==='avenue'||f[0]==='street'){
-  const lane=laneInfo(f)
-  if(!lane.total)continue
-  const [a,b,angle]=along(lane,(time*34+f.id)%lane.total,4)
-  if(Math.abs(a-x)<W/2+15&&Math.abs(b-y)<H/2+15&&Math.hypot(x-a,y-b)>30)vehicle(a,b,angle,'car',f.id,0)
- }
- if(k<stops.length-1){
-  const line=shape.p.slice(shape.indices[n],shape.indices[n+1]+1)
-  stroke(line,5,'#204d64a6');stroke(line,2,'#ffdc6e')
-  const end=line.at(-1);oval(...end,7,7,ink);oval(...end,4,4,'#ffdc6e')
- }
- stopPosts((a,b)=>a+ox>-10&&b+oy>0&&a+ox<W+10&&b+oy<H+20,W,H,ox,oy)
- vehicle(x,y,a,'bus',j.base+1,0,{brake:t===0||t>.93})
- sign(x,y-23,'Bus '+j.code,'#14594b',Math.max(43,j.code.length*5+24),8)
- c.restore()
-}
-let passing26=null,check26=0
-function ambient26(visible,night){
- if(!departures26.length)return
- if(passing26){
-  if(passing26.stop30>time)passing26.start+=Math.min(.1,time-(passing26.last30??time))
-  passing26.last30=time
-  const {shape,k,start,id}=passing26
-  const elapsed=time-start,dock=shape.offsets[k],approach=Math.min(4,dock/24)
-  // Brake into this stop, wait for passengers, then ease back into traffic.
-  const t=elapsed-approach-4
-  const d=elapsed<approach?dock-24*(approach-elapsed)**2/approach:
-   dock+(t<=0?0:t<2?12*t*t:48*(t-1))
-  const [x,y,a]=along(shape.lane,Math.min(shape.lane.total,d))
-  if(elapsed<approach&&!visible(x,y))return
-  if(d<shape.lane.total&&visible(x,y)){
-   const braking=register30(x,y,a,'bus',0,passing26,true)
-   vehicle(x,y,a,'bus',id,night,{brake:t<=0||braking||passing26.stop30>time})
-   if(dist([x,y])<85)sign(x,y-21,patterns26[id][0],'#14594b',42,8)
-   return
-  }
-  passing26=null
- }
- if(time<check26||pace>150)return
- check26=time+.8
- const p=nearbyStop26()
- if(!p)return
- const list=departures26[p.busId26],[id,k]=list[Math.floor(time/14)%list.length]
- check26=time+14
- busShape26(id).then(shape=>{passing26={shape,k,id,start:time}}).catch(()=>{})
-}
+
 
 const underground24=new Set(["Mandi House", "Barakhambha Road", "Rajiv Chowk", "Dwarka Sector 21", "GTB Nagar", "Vishwa Vidyalaya", "Vidhan Sabha", "Civil Lines", "Kashmere Gate", "Chandni Chowk", "Chawri Bazaar", "New Delhi", "Patel Chowk", "Central Secretariat", "Seva Teerth", "Lok Kalyan Marg", "Jor Bagh", "Dilli Haat - INA", "A.I.I.M.S.", "Green Park", "Hauz Khas (Yellow Line)", "Malviya Nagar", "Saket", "Rohini East", "Lal Quila", "Jama Masjid", "Delhi Gate", "ITO", "Janpath", "Khan Market", "Jawaharlal Nehru Stadium", "Jangpura", "Yashobhoomi Dwarka Sector 25", "IGI Airport", "Delhi Aerocity", "Shivaji Stadium", "New Delhi Airport Express Terminal", "Najafgarh", "Dhansa Bus Stand", "Sarai Kale Khan - Nizamuddin", "Ashram", "Vinobapuri", "Lajpat Nagar (Pink Line)", "South Extension", "Sarojini Nagar", "Bhikaji Cama Place", "Naraina Vihar", "Netaji Subhash Place (Pink Line)", "Shalimar Bagh", "Azadpur (Pink Line)", "Nehru Enclave", "Greater Kailash", "Chirag Delhi", "Panchsheel Park", "Hauz Khas (Magenta Line)", "IIT Delhi", "R. K. Puram", "Munirka", "Vasant Vihar", "Terminal 1 IGI Airport", "Palam", "Dashrath Puri", "Dabri Mor - Janakpuri South", "Krishna Park Extension", "Anand Vihar"])
 const lineColors24={'1':'#cb4049','2':'#ffce38','3':'#2175be','4':'#2175be','5':'#369363','6':'#7855a8','7':'#ed84ae','8':'#bb387d','9':'#828c97',AEx:'#ea7638'}
@@ -2971,16 +2715,16 @@ function trainRoute24(a,b){
 function line24(ref){return lineName15(ref)+(/^[1-9]$/.test(ref)?' Line':'')}
 $('board').onclick=async()=>{
  const a=+$('origin').value,b=+$('destination').value
- if(a===b||journey||$('board').disabled)return
+ if(!canBoard(a)||a===b||journey||$('board').disabled)return
  const stops=trainRoute24(a,b)
  if(stops.length<2)return
  const dest=stops.at(-1).point
  $('board').disabled=$('origin').disabled=$('destination').disabled=true
  $('itinerary').textContent='Loading station exit…'
  await destination15(dest[0],dest[1])
- $('board').disabled=$('origin').disabled=$('destination').disabled=false
- if(!$('travel').open||a!==+$('origin').value||b!==+$('destination').value)return
- const landing=streetPoint(dest[0],dest[1],3000)||(allowed(...dest)?dest:null)
+ $('board').disabled=$('destination').disabled=false
+ if(!canBoard(a)||a!==+$('origin').value||b!==+$('destination').value)return
+ const landing=stationExit(dest)
  if(!landing){$('itinerary').textContent='No clear exit at this station.';return}
  abandon();resetTouches()
  journey={stops,landing,dest,b,k:0,elapsed:0,last:performance.now(),seat:1,request:false,window:false,paused:false}
@@ -2998,8 +2742,8 @@ function endRide(arrive){
   resetTouches();deck19=null;player.x=camX=landing[0];player.y=camY=landing[1]
   ride=running=false;pin=null;arrival=dest;arrivalAt=performance.now()/1000;buttons();save()
  }
- if(journey.bus)$('carriage').setAttribute('aria-label','Metro carriage. Tap the left or right bench to sit or the aisle to stand.')
- journey=null;c=ctx;$('journey').close();$('journey').classList.remove('bus26','overview26');dirty=true
+
+ journey=null;c=ctx;$('journey').close();dirty=true
 }
 $('skip14').onclick=()=>endRide(true)
 $('cancel14').onclick=$('journey').oncancel=()=>endRide(false)
@@ -3010,11 +2754,11 @@ $('pause24').onclick=()=>{
 }
 $('view24').onclick=()=>{
  const j=journey;if(!j)return
- if(j.bus){j.window=!j.window;$('journey').classList.toggle('overview26',j.window);$('view24').textContent=j.window?'Follow bus':'Route map';j.redraw=true;return}
+
  j.window=!j.window;$('view24').textContent=j.window?'Coach view':'Window view'
  $('seat24').disabled=j.window;j.redraw=true
 }
-$('seat24').onclick=()=>{let j=journey;if(j?.bus){j.rate26=j.rate26===1?2:1;$('seat24').textContent='Speed '+j.rate26+'×';return}if(journey){journey.seat=(journey.seat+1)%3;journey.redraw=true}}
+$('seat24').onclick=()=>{if(journey){journey.seat=(journey.seat+1)%3;journey.redraw=true}}
 $('carriage').onclick=e=>{
  const j=journey;if(!j||j.window)return
  const r=$('carriage').getBoundingClientRect()
@@ -3024,11 +2768,11 @@ async function exit24(j){
  if(!j||j!==journey||j.loading)return
  if(j.k===j.stops.length-1){endRide(true);return}
  j.loading=true
- $('next14').textContent=j.bus?'Finding the bus stop…':'Finding the station exit…';$('exit24').disabled=true
+ $('next14').textContent='Finding the station exit…';$('exit24').disabled=true
  const dest=j.stops[j.k].point
  await destination15(dest[0],dest[1])
  if(journey!==j)return
- let landing=streetPoint(dest[0],dest[1],3000)||(allowed(...dest)?dest:null)
+ let landing=stationExit(dest)
  if(landing){j.landing=landing;j.dest=dest;endRide(true);return}
  j.loading=j.request=false;j.error='Exit unavailable · continuing';j.last=performance.now();j.redraw=true
 }
@@ -3043,11 +2787,11 @@ function rideScene(now){
  const dt=Math.max(0,now-j.last)
  if(!j.redraw&&j.drawn&&(j.paused||dt<32))return
  j.last=now
- if(j.drawn&&!j.paused&&!document.hidden)j.elapsed+=Math.min(dt,200)*(j.bus?j.rate26:1)
+ if(j.drawn&&!j.paused&&!document.hidden)j.elapsed+=Math.min(dt,200)
  j.redraw=false;j.drawn=true
  const last=j.stops.length-1
  if(j.k===last&&j.elapsed>=2350){endRide(true);return}
- const length26=j.bus?busLeg26(j):5300
+ const length26=5300
  if(j.elapsed>=3000+length26){j.elapsed-=3000+length26;j.k++;j.error=''}
  const k=j.k,here=j.stops[k],next=j.stops[k+1],prev=j.stops[k-1]
  const ref=next?here.line:prev.line,col=lineColors24[ref]||'#d98850'
@@ -3056,14 +2800,14 @@ function rideScene(now){
  const open=Math.min(k?j.elapsed/420:1,Math.max(0,(3000-j.elapsed)/600))
  const msg=j.error||(stopped?(change?'Change at ':'At ')+here.name:'Next · '+next.name)
  const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t}
- put('line14',j.bus?'Bus '+j.code:line24(ref));put('next14',msg)
+ put('line14',line24(ref));put('next14',msg)
  put('count24',last===k?'Arrived':(last-k)+(last-k===1?' stop':' stops'))
  put('exit24',stopped?'Get off here':j.request?'Undo stop':'Get off next')
- if(!j.bus)put('seat24',j.seat===1?'Take a seat':j.seat===2?'Switch sides':'Stand up')
+ put('seat24',j.seat===1?'Take a seat':j.seat===2?'Switch sides':'Stand up')
  $('exit24').disabled=false
  $('progress14').value=(k+s)/last
- $('line14').style.borderColor=j.bus?"#5ad9a6":col
- if(j.bus)busFrame26(j,s);else paintCoach24(j,here,next,s,open,col,change)
+ $('line14').style.borderColor=col
+ paintCoach24(j,here,next,s,open,col,change)
  if(j.request&&stopped&&j.elapsed>950)return exit24(j)
 }
 function paintCoach24(j,here,next,s,open,col,change){
@@ -3215,7 +2959,7 @@ function fleet29(f,l,peak){
  const key=key29(f[1]),seed=hashName(key)
  l.speed29=speeds29[key]||0
  l.peak=peak;l.fleet=[];l.clock=time
- const mix=main?['car','auto','van','bus','hatch','scooter','suv','taxi','car','scooter']:['auto','scooter','erick','car','hatch','van','scooter','taxi','suv','car']
+ const mix=main?['car','auto','van','taxi','hatch','scooter','suv','taxi','car','scooter']:['auto','scooter','erick','car','hatch','van','scooter','taxi','suv','car']
  for(let j=0;j<Math.min(160,Math.ceil(l.total/gap));j++){
   const id=seed+j,dir=direction19(f)||(id%2?1:-1),type=mix[id%mix.length]
   l.fleet.push({id,dir,type,d:(seed%433+j*gap)%(l.total+40)-20,v:0})
@@ -3319,27 +3063,11 @@ function* onScreen25(points,W,H,ox,oy){
  for(let i=Math.floor((-ox-32)/cell);i<=Math.floor((W-ox+32)/cell);i++)
  yield* groups.get(j*1000+i)||empty
 }
-function stopPosts(visible,W,H,ox,oy){
- for(let stop of onScreen25(stops14,W,H,ox,oy)){
-  const [x,y]=stop
-  if(!visible(x,y))continue
-  box(x,y-13,2,14,ink);tile(x-4,y-17,10,9,'#226799')
-  box(x-2,y-15,6,4,'#eff7ef');box(x-1,y-14,4,2,ink)
-  if(!journey&&namesOn&&stop.busId26!=null&&dist(stop)<53&&nearbyStop26()===stop){
-   const name=name26(stop.busId26)
-   sign(x,y-24,name,'#165b50',Math.min(106,Math.max(43,name.length*4.4)),7)
-  }
- }
-}
+
 function setupPlaces(){
  directory14()
- catalog=places.map(describe)
- for(let v of catalog){
-  let key=keyAt(v.p[0],v.p[1])
-  if(!placeCells.has(key))placeCells.set(key,[])
-  placeCells.get(key).push(v)
- }
- landmarks=catalog.filter(v=>v.landmark&&majorPlace(v.p,v.id)&&v.id!=='Metro'&&v.id!=='Homes'&&!inside(v.p[0],v.p[1],boundary))
+ catalog=[];extendDirectory15(places,false)
+
  for(let id in groups){
   let b=document.createElement('button');b.textContent=id;b.className=id==='All'?'chosen':''
   b.onclick=()=>{group=id;for(let v of $('groups').children)v.className=v===b?'chosen':'';list();fit()}
@@ -3363,11 +3091,8 @@ function selectPoint(p){
    focusAt((l+r)/2,(t+b)/2)
   }else{z=.22;focusAt(...p)}
  }else{z=.87;focusAt(...p)}$('search').blur()
- let details=p[4]==='bus'&&p[3]
- $('selection').setAttribute('role',details?'button':'status');$('selection').tabIndex=details?0:-1
- $('selection').onclick=details?()=>{$('stopTitle').textContent=p[2];$('routeList').textContent=p[3];$('routesPanel').showModal()}:null
- $('selection').onkeydown=e=>{if(details&&e.key==='Enter')$('selection').click()}
- $('selection').textContent=p[2]+(p[4]==='bus'||p[4]==='station'&&p[3]||/^Plot /.test(p[3])?' · '+p[3]:'');$('selection').hidden=false
+ $('selection').setAttribute('role','status')
+ $('selection').textContent=p[2]+(p[4]==='station'&&p[3]||/^Plot /.test(p[3])?' · '+p[3]:'');$('selection').hidden=false
 }
 function list(){
  const dwarkaOnly=/^dwarka sector \d{1,2}$/.test(words($('search').value))
@@ -3390,12 +3115,13 @@ function list(){
  }
  function score(v){
   if(v.p[2]===maitName&&/^mait( rohini)?$/.test(q))return -8
+  if(q&&v.landmark&&aliases.some(([key,syn])=>v.base===key&&(' '+syn+' ').includes(' '+q+' ')))return -5.1
   if(q&&v.base.startsWith(q)&&v.landmark)return v.base===q?-6:-4.7
   if(q&&v.base===q&&v.p[4]==='school')return -5.5
   if(q&&v.base===q)return ['street','rail'].includes(v.p[4])?-4.95:-5
   if(q&&v.base.startsWith(q)&&v.p[4]==='sector')return -4.9
   if(sector&&v.landmark&&v.zone.startsWith('Sector '+sector+' vicinity'))return -4.2
-  if(q&&v.p[4]!=='ov'&&v.id!=='Bus'&&aliases.some(([key,syn])=>v.base.includes(key)&&(' '+syn+' ').includes(' '+q+' ')))return -4.8
+  if(q&&v.p[4]!=='ov'&&aliases.some(([key,syn])=>v.base.includes(key)&&(' '+syn+' ').includes(' '+q+' ')))return v.landmark?-4.9:-4.8
   if(q&&v.base.startsWith(q))return -4
   if(q&&v.base.includes(q))return -3.5
   if(!q&&v.landmark)return -100+delhiPicks.get(v.p[2])
@@ -3410,9 +3136,9 @@ function list(){
 function showRows(){
  let box=$('results');box.replaceChildren()
  $('total').textContent=shown.length?(!group||group==='All')&&!$('search').value.trim()&&delhiLoaded?'Explore Delhi':shown.length.toLocaleString('en-IN')+' places':'No matches · try All or a shorter name'
- for(let {p,id,zone,kind} of shown.slice(0,resultsCount)){
+ for(let {p,id,zone,kind,landmark} of shown.slice(0,resultsCount)){
   let btn=document.createElement('button'),icon=document.createElement('i'),label=document.createElement('span'),meta=document.createElement('small')
-  let star=p[2]===maitName||delhiPicks.has(p[2])&&nrPlace(p);icon.style.background=groups[star?'Highlights':id][0];icon.textContent=groups[star?'Highlights':id][1];label.textContent=p[2]===maitName?'MAIT · '+maitName:p[2]
+  let star=landmark;icon.style.background=groups[star?'Highlights':id][0];icon.textContent=groups[star?'Highlights':id][1];label.textContent=p[2]===maitName?'MAIT · '+maitName:p[2]
   let meters=Math.round(dist(p)/2.5)
   meta.textContent=[id==='Sectors'?'Dwarka':zone,p[3]||kind,meters<1000?meters+' m':(meters/1000).toFixed(1)+' km'].filter(Boolean).join(' · ')
   btn.append(icon,label,meta);btn.onclick=()=>selectPoint(p);box.append(btn)
@@ -3495,9 +3221,9 @@ function atlas(W,H,ox,oy,s){
    paint(region[1],'#f5bd3222');stroke(region[1],3/s,'#855124');stroke(region[1],1.5/s,'#ffd565');c.restore()
   }
  }
- let rows=(filtered?shown:catalog).filter(({p,id,landmark})=>(majorPlace(p,id)&&(filtered||id==='Sectors'&&s>.07||landmark||id==='Metro'&&s>.018||id==='Areas'&&(s>.011||p[4]==='locality')||s>.22||s>.07&&/college|university|apartments?|CGHS/i.test(p[2]))||filtered&&id==='Bus'&&(group==='Bus'||/bus|^\d{3}/i.test($('search').value)))&&p[0]*s+ox>0&&p[0]*s+ox<W&&p[1]*s+oy>0&&p[1]*s+oy<H)
+ let rows=(filtered?shown:catalog).filter(({p,id,landmark})=>(majorPlace(p,id)&&(filtered||id==='Sectors'&&s>.07||landmark||id==='Metro'&&s>.018||id==='Areas'&&s>.055||s>.22||s>.07&&/college|university|apartments?|CGHS/i.test(p[2])))&&p[0]*s+ox>0&&p[0]*s+ox<W&&p[1]*s+oy>0&&p[1]*s+oy<H)
  rows.sort((a,b)=>Number(b.landmark)-Number(a.landmark)||(a.landmark?delhiPicks.get(a.p[2])-delhiPicks.get(b.p[2]):0)||Number(b.id==='Metro')-Number(a.id==='Metro')||dist(a.p,cx,cy)-dist(b.p,cx,cy))
- if(s<.016&&!filtered)rows=rows.filter(v=>v.landmark||v.p[4]==='locality'&&/rohini|narela|bawana|najafgarh|dwarka|dilshad garden|shahdara|civil lines|karol bagh|connaught place|mehrauli|vasant kunj|saket|lajpat nagar|mayur vihar|janakpuri|burari|badarpur|okhla|mukherjee nagar|pitampura|paschim vihar|chhatarpur/i.test(v.p[2]))
+ if(s<.016&&!filtered)rows=rows.filter(v=>v.landmark)
  if(group==='Metro'&&s<.038&&rails28.length&&!$('search').value.trim())rows=[]
  if(touchUI()&&rows.length>120)rows.length=120
  if(pin){rows=rows.filter(v=>v.p!==pin);rows.unshift(describe(pin))}
@@ -3507,7 +3233,7 @@ function atlas(W,H,ox,oy,s){
  for(let {p,id,landmark} of rows){
   let x=Math.round(p[0]*s+ox),y=Math.round(p[1]*s+oy),sector=id==='Sectors',hot=p===pin,compact=sector&&s<.095&&!hot
   let name=p[2]===maitName?'MAIT':compact?p[2].slice(7):p[2].replace('Netaji Subhas University of Technology (NSUT)','NSUT').replace('Guru Gobind Singh Indraprastha University','GGSIPU').replace(' Metro','')
-  if(!hot&&named.has(name)&&id==='Metro')continue
+  if(!hot&&named.has(name)&&(id==='Metro'||!filtered))continue
   let col=hot?'#ffcb61':landmark?'#99511e':sector?'#23394e':groups[id][0],short=!hot&&!landmark&&!sector&&!filtered&&s<.075&&!(s<.016&&(p[4]==='locality'||landmark))
   let w=short?15:compact?23:Math.min(200,Math.ceil(c.measureText(name).width)+16),h=short?15:21
   if(!hot&&!filtered&&(x+w/2<0||x-w/2>W||y+h/2<0||y-h/2>H))continue
@@ -3558,7 +3284,7 @@ $('jump').onclick=async()=>{
  $('jump').disabled=false;$('jump').textContent='Go here'
  if(wanted!==pin)return
  if(!regionReady(pin[0],pin[1])){$('total').textContent='Map region could not load. Try again.';return}
- let target=maitLanding(pin)
+ let target=pin[4]==='station'?stationExit(pin):maitLanding(pin)
  const viewpoint=({'Hauz Khas':[33403,12550],'North Campus':[37720,-23920],'Chandni Chowk':[42750,-15585],'Connaught Place':[39780,-9675]})[pin[2]]
  if(pin===extra21[3]&&allowed(...pin)){target=pin;runwayStart21=time}
  else if(viewpoint&&nrPlace(pin))target=streetPoint(...viewpoint,450)
@@ -3675,7 +3401,7 @@ canvas.onpointerup=e=>{
  lift(e)
 }
 onkeydown=e=>{
- if(journey||$('busMenu26').open||$('routesPanel').open||$('travel').open||$('credits').open||$('settings').open)return
+ if(journey||$('travel').open||$('credits').open||$('settings').open)return
  let k=e.key.toLowerCase()
  if(k==='escape'&&map){toggle();return}
  if(e.target===$('search')){if(e.key==='Enter'&&shown.length)selectPoint(shown[0].p);return}
@@ -3716,8 +3442,11 @@ function labels(W,H,ox,oy,s){
  box(left-1,top-1,w+2,h+2,ink);box(left,top,w,h,col);c.fillStyle=p===pin||road?ink:'#fff9df';c.fillText(n,left+w/2,top+size+2,w-6)
  }
 }
-const prefs={detail23:'auto',density:'auto',sky:'day',weather:'clear',activity:'normal',miniOn:true}
-try{Object.assign(prefs,JSON.parse(localStorage.getItem('dwarka.scene.v1')||'{}'))}catch{}
+const prefs={detail23:'auto',density:'auto',sky:'delhi',weather:'clear',activity:'normal',miniOn:true}
+try{const saved=JSON.parse(localStorage.getItem('dwarka.scene.v1')||'{}')
+ if(saved.sky==='day'&&!saved.skyChosen)delete saved.sky
+ Object.assign(prefs,saved)
+}catch{}
 let audioBus=null,noiseGain=null,noiseFilter=null,nextBell=0
 function audioToggle(){
  if(!$('sounds').checked){audioBus?.suspend();return}
@@ -3757,7 +3486,7 @@ document.addEventListener('visibilitychange',()=>{
 for(let id of ['sky','weather','activity','miniOn','density','detail23']){
  let field=$(id),prop=id==='miniOn'?'checked':'value'
  field[prop]=prefs[id]
- field.onchange=()=>{prefs[id]=field[prop];if(id==='detail23')resize();dirty=true;try{localStorage.setItem('dwarka.scene.v1',JSON.stringify(prefs))}catch{}}
+ field.onchange=()=>{if(id==="sky")prefs.skyChosen=true;prefs[id]=field[prop];if(id==='detail23')resize();dirty=true;try{localStorage.setItem('dwarka.scene.v1',JSON.stringify(prefs))}catch{}}
 }
 $('scene').onclick=()=>{resetTouches();$('settings').showModal()}
 const trafficPaint=['#e6ece7','#4b8aab','#cc5746','#eece81','#79869a','#e9e0cf']
@@ -4144,7 +3873,7 @@ function streetLife(W,H,ox,oy){
  cityWeather(local,W,H,ox,oy,night,sunset)
  let peak=isPeak(),boards=[],trains=[],count=0,walkers=0,cap=prefs.activity==='light'?7:touchUI()?18:32
  const visible=(x,y)=>x+ox>-20&&y+oy>-10&&x+ox<W+20&&y+oy<H+30
- stopPosts(visible,W,H,ox,oy)
+
  for(let f of roads)if(roadSizes[f[0]]&&boards.length<2&&Object.keys(roadMeta(f)).some(k=>k.startsWith('destination'))){
   let l=laneInfo(f)
   for(let d=Math.min(65,l.total*.5);d<l.total&&boards.length<2;d+=420){
@@ -4199,7 +3928,7 @@ function streetLife(W,H,ox,oy){
    for(let d=(time*81)%gap;d<l.total+160;d+=gap)train(l,d,(a,b)=>a+ox>-30&&a+ox<W+30&&b+oy>-30&&b+oy<H+30)
   }
  }
- if(busy){flights21(W,H,ox,oy);ambient26(visible,night)}
+ if(busy){flights21(W,H,ox,oy)}
  c.restore()
  if(time>soundAt){ambience(count>0);soundAt=time+.6}
  cutaway(ox,oy)
@@ -4606,11 +4335,11 @@ function delhiView(W,H,ox,oy,s){
  if(far)neighbourhood27(W,H,ox,oy,s)
  if(!far){
   const radius=Math.max(W,H)/2/s+500,scale=tileScale23()
-  const bus=journey?.bus, moving=!map&&(walk||axisX||axisY||targetWalk||bus)
-  const speed=bus?journey.speed26:pace,ang=bus?journey.angle26:heading
+  const moving=!map&&(walk||axisX||axisY||targetWalk)
+  const speed=pace,ang=heading
   const dx=Math.cos(ang)*Math.max(110,speed),dy=Math.sin(ang)*Math.max(110,speed)
   warm15(x,y,radius)
-  if(moving&&!bus)prime26(x,y,dx,dy,radius)
+  if(moving)prime26(x,y,dx,dy,radius)
   let candidate=null,rank=Infinity
   for(let j=top;j<=bottom;j++)for(let i=left;i<=right;i++){
    const key=j*1000+i
@@ -4659,9 +4388,17 @@ function delhiView(W,H,ox,oy,s){
  c.restore()
 }
 function nrPlace(p){return p[4]==='locality'||p[4]==='landmark'}
-function extendDirectory15(rows){
+function extendDirectory15(rows,append=true){
  for(let p of rows){
-  places.push(p);let v=describe(p),key=keyAt(p[0],p[1])
+  if(p[4]==='bus'||p[4]==='bus_stop')continue
+  if(p[2]==='Jantar Mantar Astronomical Observatory, Delhi')p[2]='Jantar Mantar'
+  let v=describe(p),key=keyAt(p[0],p[1])
+  if(v.id==='Bus')continue
+  if(v.landmark){
+   if(highlights.has(p[2]))continue
+   highlights.add(p[2])
+  }
+  if(append)places.push(p)
   catalog.push(v);if(!placeCells.has(key))placeCells.set(key,[]);placeCells.get(key).push(v)
  }
 }
@@ -4672,7 +4409,7 @@ async function initDelhi(){
  warm15(player.x,player.y)
  try{
   let res=await fetch('delhi16/catalog.json');if(!res.ok)throw new Error(res.status)
-  let [poi,bus,rail,routes,lights]=await res.json()
+  let [poi,,rail,routes,lights]=await res.json()
   fetch('detail17/directory.json').then(r=>r.json()).then(rows=>{extendDirectory15(rows);dirty=true;if(map)list()}).catch(()=>{})
   for(let p of poi)if(p[2]==='Akshardham'&&p[4]==='poi'){p[2]='Akshardham Temple';p[4]='landmark'}
   for(let p of [[26298, 16297, "Jawaharlal Nehru University", "university", "school"], [31465, 16555, "Indian Statistical Institute, Delhi", "university", "school"], [37949, -10220, "Lady Hardinge Medical College", "college", "school"], [42924, -18143, "Indira Gandhi Delhi Technical University for Women", "college", "school"], [-4957, -54517, "Aditi Mahavidyalaya", "college", "school"], [30891, -24008, "Lakshmibai College", "college", "school"], [23383, -27292, "Sri Guru Gobind Singh College of Commerce", "college", "school"], [13476, -38344, "Bhagwan Parshuram Institute of Technology", "college", "school"], [42318, -11264, "Zakir Husain Delhi College", "college", "school"], [38732, -1032, "National Defence College", "college", "school"], [29693, 1284, "Jesus and Mary College", "college", "school"], [29395, 1898, "Maitreyi College", "college", "school"], [14493, -42053, "Delhi Technological University", "university", "school"], [34791, 9054, "National Disaster Management Authority", "college", "school"], [35294, -6928, "College of Nursing", "college", "school"], [36779, -7382, "Moraji Desai National Institute Of Yoga", "college", "school"], [32891, -11772, "Janki Devi Memorial College", "college", "school"], [15354, -24680, "Keshav Mahavidyalaya", "college", "school"], [-8003, -171, "National Law University", "university", "school"], [-4680, -1894, "Deen Dayal Upadhyay College", "college", "school"], [46175, -8697, "service road", "university", "school"], [53851, 11133, "Don Bosco Technical Institute", "college", "school"], [33506, -15588, "Ayurvedic and Unani Tibbia College", "college", "school"], [12847, -27060, "National Forensic Sciences University Delhi Campus", "university", "school"], [-30528, -5623, "Bhagini Nivedita College", "college", "school"], [3745, -8871, "Indira Gandhi Institute of Physical Education & Sports Sciences", "college", "school"], [48563, 16406, "Deshbandhu College", "college", "school"], [-35829, 1246, "ITI", "college", "school"], [-36249, 1236, "Netaji Subhash University of Technology West Campus", "college", "school"], [35213, 31584, "South Asian University", "university", "school"], [35967, 28632, "Indira Gandhi National Open University", "university", "school"], [11944, -5954, "ITI", "college", "school"], [51561, 6999, "Meera Polytechnic", "college", "school"], [9258, -10930, "ITI", "college", "school"], [50677, 16588, "Acharya Narendra Dev College", "college", "school"], [25392, 5981, "Moti Lal Nehru College", "college", "school"], [25479, 5642, "Ram Lal Anand College", "college", "school"], [25131, 6108, "Rao Tula Ram Polytechnic", "college", "school"], [36061, -17034, "Lady Reading Nursing School", "college", "school"], [36151, -17213, "Dispensary Lady Reading Nursing School", "college", "school"], [29712, -13984, "Kalindi College", "college", "school"], [55786, -8486, "Ambedkar Polytechnic", "college", "school"], [54560, 9732, "Jamia Millia Islamia", "university", "school"], [32311, 14959, "Indian Institute of Technology Delhi", "university", "school"], [64938, 174, "Shaheed Rajguru College of Applied Sciences for Women", "college", "school"], [64717, -1218, "Maharaja Agrasen College", "college", "school"], [44463, -10162, "Maulana Azad Medical College", "college", "school"], [46182, -8266, "School of Planning and Architecture", "university", "school"], [43268, -9494, "Mata Sundri College for Women", "college", "school"], [35696, -35200, "Sir C. V. Raman ITI", "college", "school"], [9486, -72572, "CPJ College", "college", "school"], [43171, 10090, "Rajkumari Amrit Kaur College of Nursing", "college", "school"], [41528, 18130, "College of Vocational Studies", "college", "school"], [41536, 17786, "Shaheed Bhagat Singh College", "college", "school"], [16158, -15624, "Shivaji College", "college", "school"], [47224, 23038, "Hamdard Nagar", "university", "school"], [27969, -37132, "Industrial Training Institute", "college", "school"], [37084, -26516, "Sri Guru Tegh Bahadur Khalsa College", "college", "school"], [36995, 11846, "National Institute of Fashion Technology", "college", "school"], [43184, -17826, "Kashmere Gate Campus", "university", "school"], [37423, -25931, "Miranda House", "college", "school"], [26885, 2191, "Atma Ram Sanatan Dharma College", "college", "school"], [8678, -6002, "Maharaja Surajmal College", "college", "school"], [26906, 2834, "Sri Venkateswara College", "college", "school"], [43974, -7641, "Lady Irwin College", "college", "school"], [41146, -22578, "Indraprastha College for Women", "college", "school"], [62996, -20013, "ITI Vivek Vihar", "college", "school"], [40873, 22706, "Delhi Institute of Pharmaceutical Sciences and Research", "university", "school"], [2709, -493, "Bhaskaracharya College of Applied Sciences", "college", "school"], [36329, -25284, "Shri Ram College of Commerce", "college", "school"], [-4858, -724, "Chandra Bhushan Singh Memorial Speech & Hearing Institute", "college", "school"], [36577, -23958, "Ramjas College", "college", "school"], [37565, -26369, "Central Institute of Education", "college", "school"], [36901, -23244, "Kirori Mal College", "college", "school"], [44280, -6862, "College of Art", "college", "school"], [31103, 17154, "Karmapa International Buddhist Institute", "college", "school"], [60232, -5894, "Shobhit University", "university", "school"], [20739, -54118, "Swami Shraddhanand College", "college", "school"], [-4534, -3310, "Netaji Subhas University of Technology", "university", "school"], [12624, -33202, "JIMS", "college", "school"], [12437, 22390, "DSEU Rajokari Campus", "college", "school"], [37699, -23492, "Hindu College", "college", "school"], [60369, -19364, "DELHI TECHNOLOGICAL UNIVERSITY, (East Delhi Campus)", "college", "school"], [62776, -18752, "Vivekananda College", "college", "school"], [20679, -33768, "Vivekananda Institute of Professional Studies - Technical Campus", "college", "school"], [37302, -22368, "Hansraj College", "college", "school"], [20057, -2678, "Army College Of Medical Sciences", "college", "school"], [37765, -24123, "Saint Stephen's College", "college", "school"], [39411, 12224, "Gargi College", "university", "school"], [38984, 11986, "Kamala Nehru College", "college", "school"], [33532, 14804, "Kusuma School of Biological Sciences", "college", "school"], [9009, -5975, "Bharati College", "college", "school"], [36195, -24832, "Daulat Ram College", "college", "school"], [37013, -23503, "Faculty of Management Studies", "college", "school"], [37226, -23712, "Department of Commerce", "college", "school"], [42691, 2262, "Dyal Singh College", "college", "school"], [37172, -25452, "Vallabhbhai Patel Chest Institute", "college", "school"], [37426, 8624, "Atria University", "university", "school"], [33321, -10328, "Central Police Radio Training Institute", "college", "school"], [36937, -23630, "Delhi School of Economics", "college", "school"], [37024, -23774, "Delhi School of Economics", "college", "school"], [37107, -23612, "Delhi School of Economics", "college", "school"], [15157, -37034, "Shaheed Sukhdev College of Business Studies", "college", "school"], [17089, -20402, "Shyama Prasad Mukherji College for Women", "college", "school"], [18475, -59524, "National Institute of Technology Delhi", "university", "school"], [54808, 11222, "Jamia Millia Islamia", "university", "school"], [54560, 9732, "Jamia Millia Islamia", "university", "school"], [56740, 11030, "Jamia Millia Islamia", "university", "school"], [44267, 10824, "Lady Shri Ram College", "college", "school"], [39758, 4958, "Ambedkar University Delhi Lodhi Road Campus", "college", "school"]]){let prev=poi.find(q=>q[2]===p[2]&&dist(q,p[0],p[1])<150);if(prev){prev[3]=p[3];prev[4]='school'}else poi.push(p)}
@@ -4684,10 +4421,7 @@ async function initDelhi(){
   poi.unshift(...extra21,...maitPoints)
   locality15=poi.filter(p=>p[4]==='locality')
   citySignals=lights;signals.push(...lights.filter(p=>!inside(...p,dwarkaLine)))
-  busPoints26=bus.map(([x,y,n,r],i)=>Object.assign([x,y,n+' · Bus stop',r.join(', '),'bus'],{busId26:i}))
-  stops14.push(...busPoints26)
-  loadBuses26().catch(()=>{})
-  extendDirectory15([...poi,...bus.map(([x,y,n,r])=>[x,y,n+' · Bus stop',r.join(', '),'bus'])])
+  extendDirectory15(poi)
   metro15=rail;railLines=routes;initRails28()
   railGraph=rail.map(()=>[])
   for(let [ref,name,path] of routes)for(let i=1;i<path.length;i++){
@@ -4707,12 +4441,13 @@ async function initDelhi(){
    if(station?.lines28.length){v.p[3]=station[3];v.terms+=' '+words(station[3])}
   }
   delhiLoaded=true;dirty=true
+  if($('travel').open)configureMetro()
   if(map)list()
   try{
    let [x,y]=JSON.parse(localStorage.getItem(saveKey))
    if(!inside(x,y,dwarkaLine)&&inside(x,y,cityLine)){
     await destination15(x,y)
-    if(manualDrive()?driveBounds(x,y):allowed(x,y)){player.x=camX=x;player.y=camY=y}
+    if(allowed(x,y)){player.x=camX=x;player.y=camY=y}
    }
   }catch{}
  }catch(e){console.warn('Delhi directory unavailable',e)}
@@ -4729,23 +4464,54 @@ function railRoute15(a,b){
  return path
 }
 function lineName15(ref){return ({'1':'Red','2':'Yellow','3':'Blue','4':'Blue branch','5':'Green','6':'Violet','7':'Pink','8':'Magenta','9':'Grey','AEx':'Airport Express'})[ref]||ref}
-function openMetroDelhi(){
- let list=metro15
- if(!list.length)return false
- let near=list.reduce((i,p,j)=>dist(p)<dist(list[i])?j:i,0)
- for(let id of ['origin','destination']){
-  let field=$(id);field.replaceChildren()
-  list.map((p,i)=>[p,i]).sort((a,b)=>a[0][2].localeCompare(b[0][2])).forEach(([p,i])=>{let o=document.createElement('option');o.value=i;o.textContent=p[2];field.append(o)})
-  field.value=id==='origin'?near:(railGraph[near]?.[0]?.[0]??(near+1)%list.length)
-  field.onchange=tripInfo
+const stationRange=80
+function stationExit([x,y]){
+ const street=streetPoint(x,y,stationRange)
+ if(street)return street
+ for(let r=0;r<stationRange;r+=5){
+  for(let i=0;i<24;i++){
+   const a=i*Math.PI/12,u=x+r*Math.cos(a),v=y+r*Math.sin(a)
+   if(allowed(u,v))return [u,v]
+  }
  }
- return true
+ return streetPoint(x,y,3000)
+}
+function nearStation(){
+ const stations=metro15.length?metro15:railStops
+ let nearest=-1,range=stationRange
+ for(let i=0;i<stations.length;i++){
+  const d=dist(stations[i])
+  if(d<range){nearest=i;range=d}
+ }
+ return nearest
+}
+let boardingStation=null
+function canBoard(i){
+ const stations=metro15.length?metro15:railStops
+ return !!boardingStation&&stations[i]===boardingStation&&nearStation()===i&&!map&&!room&&$('travel').open
+}
+function configureMetro(){
+ const stations=metro15.length?metro15:railStops,near=nearStation()
+ boardingStation=stations[near]
+ $('metroTrip').hidden=near<0
+ $('board').disabled=true
+ $('stationHint').textContent=near<0?'Go to a Metro station to board. Find stations under Map → Metro.':''
+ if(near<0)return
+ $('origin').replaceChildren(new Option(stationLabel(near),near))
+ const destination=$('destination')
+ destination.replaceChildren()
+ const sorted=stations.map((_,i)=>i).filter(i=>i!==near).sort((a,b)=>stationLabel(a).localeCompare(stationLabel(b)))
+ for(const i of sorted)destination.append(new Option(stationLabel(i),i))
+ destination.value=metro15.length?(railGraph[near]?.[0]?.[0]??sorted[0]):near===9?10:9
+ destination.disabled=false
+ destination.onchange=tripInfo
+ tripInfo()
 }
 
 function draw(t){
  let dt=Math.max(0,Math.min(.08,(t-last)/1000));last=t;time=t/1000;requestAnimationFrame(draw)
  if(journey){rideScene(t);return}
- if($('travel').open||$('busMenu26').open)return
+ if($('travel').open)return
  if(map&&!dirty)return
  if(!map&&!targetWalk&&!planner&&!axisX&&!axisY&&!walk&&!Object.values(keys).some(Boolean)&&Math.abs(camX-player.x)+Math.abs(camY-player.y)<.15){
   if(t<idleUntil&&!dirty)return
@@ -4790,7 +4556,7 @@ function draw(t){
  c.restore();if(below){oval(x,y,4,4,ink);oval(x,y,3,3,"#ffdb76")}
  if(!room){atmosphere(W,H);flash30(ox,oy)}
  radar()
- let atStation=!room&&(metro15.length?metro15:stations).some(p=>dist(p)<80),atBus=!room&&!atStation&&nearbyStop26(),shop=room||(atStation||atBus?true:nearest()),area=room?null:areas.find(([p,,,,name])=>name&&inside(player.x,player.y,p))
+ let atStation=!room&&nearStation()>=0,shop=room||(atStation?true:nearest()),area=room?null:areas.find(([p,,,,name])=>name&&inside(player.x,player.y,p))
  let title=room?room[2]:area?area[4]:areaName(player.x,player.y)
  if(!room&&!area){
   let street=streetHere(player.x,player.y)
@@ -4801,7 +4567,7 @@ function draw(t){
  if(time<noteUntil)title=routeNote
  if($('place').textContent!==title)$('place').textContent=title
  if($('enter').hidden===!!shop)$('enter').hidden=!shop
- if(shop){let name=(room?'Exit':atStation?'Ride metro':atBus?'Ride bus':'Enter shop')+(touchUI()?'':' [E]');if($('enter').textContent!==name)$('enter').textContent=name}
+ if(shop){let name=(room?'Exit':atStation?'Ride metro':'Enter shop')+(touchUI()?'':' [E]');if($('enter').textContent!==name)$('enter').textContent=name}
  const hideMsg=!pin||!!room||!!shop
  if($('msg').hidden!==hideMsg)$('msg').hidden=hideMsg
  if(!$('msg').hidden){

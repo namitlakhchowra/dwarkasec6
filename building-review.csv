@@ -1,0 +1,888 @@
+lat,lon,source,confidence,decision
+28.542939,77.03001,Microsoft ML Buildings,1.0,building clearance
+28.607406,77.015106,Microsoft ML Buildings,1.0,transport or stream clearance
+28.608881,77.018483,Microsoft ML Buildings,1.0,transport or stream clearance
+28.611738,77.024881,Microsoft ML Buildings,1.0,transport or stream clearance
+28.609895,77.024591,Microsoft ML Buildings,1.0,transport or stream clearance
+28.610081,77.025062,Microsoft ML Buildings,1.0,transport or stream clearance
+28.60759,77.024775,Microsoft ML Buildings,1.0,transport or stream clearance
+28.606684,77.024579,Microsoft ML Buildings,1.0,transport or stream clearance
+28.607612,77.023775,Microsoft ML Buildings,1.0,transport or stream clearance
+28.543919,77.03312,Microsoft ML Buildings,1.0,included estimate
+28.544076,77.033401,Microsoft ML Buildings,1.0,transport or stream clearance
+28.560872,77.036233,Microsoft ML Buildings,1.0,transport or stream clearance
+28.544152,77.047006,Microsoft ML Buildings,1.0,transport or stream clearance
+28.542249,77.05193,Microsoft ML Buildings,1.0,transport or stream clearance
+28.546357,77.047632,Microsoft ML Buildings,1.0,transport or stream clearance
+28.568482,77.056478,Microsoft ML Buildings,1.0,"water, parking or open space"
+28.578644,77.059585,OpenStreetMap,0,transport or stream clearance
+28.570675,77.072657,Microsoft ML Buildings,1.0,transport or stream clearance
+28.608265,77.049273,Microsoft ML Buildings,1.0,boundary
+28.595587,77.075158,Microsoft ML Buildings,1.0,boundary
+28.606903,77.020405,Microsoft ML Buildings,0.999,transport or stream clearance
+28.594778,77.074043,Microsoft ML Buildings,0.999,"water, parking or open space"
+28.609874,77.023715,Microsoft ML Buildings,0.999,transport or stream clearance
+28.608567,77.031196,Microsoft ML Buildings,0.999,transport or stream clearance
+28.571106,77.054732,Microsoft ML Buildings,0.999,"water, parking or open space"
+28.609998,77.022505,Microsoft ML Buildings,0.999,"water, parking or open space"
+28.568877,77.056131,Microsoft ML Buildings,0.999,"water, parking or open space"
+28.574162,77.07797,Microsoft ML Buildings,0.999,transport or stream clearance
+28.609181,77.033586,Microsoft ML Buildings,0.998,transport or stream clearance
+28.607937,77.01872,Microsoft ML Buildings,0.998,transport or stream clearance
+28.585457,77.081065,Microsoft ML Buildings,0.998,transport or stream clearance
+28.608264,77.026622,Microsoft ML Buildings,0.998,transport or stream clearance
+28.608081,77.017055,Microsoft ML Buildings,0.998,transport or stream clearance
+28.605018,77.024412,Microsoft ML Buildings,0.998,transport or stream clearance
+28.558975,77.044751,Microsoft ML Buildings,0.998,transport or stream clearance
+28.601747,77.056463,Microsoft ML Buildings,0.998,transport or stream clearance
+28.573032,77.040181,Microsoft ML Buildings,0.998,included estimate
+28.580413,77.075284,Microsoft ML Buildings,0.998,"water, parking or open space"
+28.579209,77.079076,Microsoft ML Buildings,0.998,transport or stream clearance
+28.586951,77.077572,Microsoft ML Buildings,0.998,transport or stream clearance
+28.571668,77.057299,Microsoft ML Buildings,0.998,"water, parking or open space"
+28.568229,77.053652,Microsoft ML Buildings,0.998,"water, parking or open space"
+28.568588,77.056434,Microsoft ML Buildings,0.997,"water, parking or open space"
+28.595605,77.068105,Microsoft ML Buildings,0.997,included estimate
+28.585509,77.035271,Microsoft ML Buildings,0.997,included estimate
+28.559215,77.059707,Microsoft ML Buildings,0.997,"water, parking or open space"
+28.586253,77.080518,Microsoft ML Buildings,0.997,transport or stream clearance
+28.601505,77.024803,Microsoft ML Buildings,0.997,transport or stream clearance
+28.606153,77.029722,Microsoft ML Buildings,0.997,transport or stream clearance
+28.562466,77.06032,Microsoft ML Buildings,0.997,included estimate
+28.607657,77.017865,Microsoft ML Buildings,0.997,transport or stream clearance
+28.542596,77.030057,Microsoft ML Buildings,0.997,building clearance
+28.607007,77.016401,Microsoft ML Buildings,0.996,transport or stream clearance
+28.609464,77.018656,Microsoft ML Buildings,0.996,transport or stream clearance
+28.611561,77.029907,Microsoft ML Buildings,0.996,transport or stream clearance
+28.611579,77.028792,Microsoft ML Buildings,0.996,transport or stream clearance
+28.568623,77.041217,Microsoft ML Buildings,0.996,"water, parking or open space"
+28.595047,77.022396,Microsoft ML Buildings,0.996,included estimate
+28.586516,77.080379,Microsoft ML Buildings,0.996,transport or stream clearance
+28.612462,77.039268,Microsoft ML Buildings,0.995,boundary
+28.588755,77.074577,Microsoft ML Buildings,0.995,transport or stream clearance
+28.546146,77.047601,Microsoft ML Buildings,0.995,transport or stream clearance
+28.606403,77.041679,Microsoft ML Buildings,0.995,"water, parking or open space"
+28.590135,77.06638,Microsoft ML Buildings,0.995,transport or stream clearance
+28.604067,77.017693,Microsoft ML Buildings,0.995,transport or stream clearance
+28.611827,77.023403,Microsoft ML Buildings,0.995,"water, parking or open space"
+28.54381,77.033113,Microsoft ML Buildings,0.995,included estimate
+28.566917,77.050663,Microsoft ML Buildings,0.995,"water, parking or open space"
+28.563319,77.046204,Microsoft ML Buildings,0.994,transport or stream clearance
+28.555892,77.03341,Microsoft ML Buildings,0.994,transport or stream clearance
+28.611744,77.024789,Microsoft ML Buildings,0.994,transport or stream clearance
+28.590796,77.056732,Microsoft ML Buildings,0.994,"water, parking or open space"
+28.605343,77.024325,Microsoft ML Buildings,0.994,transport or stream clearance
+28.605301,77.026188,Microsoft ML Buildings,0.993,transport or stream clearance
+28.552944,77.024912,Microsoft ML Buildings,0.993,transport or stream clearance
+28.609437,77.0211,Microsoft ML Buildings,0.993,"water, parking or open space"
+28.561958,77.043928,Microsoft ML Buildings,0.993,included estimate
+28.613247,77.031838,Microsoft ML Buildings,0.993,transport or stream clearance
+28.585449,77.08151,Microsoft ML Buildings,0.993,transport or stream clearance
+28.610236,77.032208,Microsoft ML Buildings,0.993,transport or stream clearance
+28.559821,77.052,Microsoft ML Buildings,0.993,included estimate
+28.608755,77.030213,Microsoft ML Buildings,0.992,transport or stream clearance
+28.608958,77.031617,Microsoft ML Buildings,0.992,transport or stream clearance
+28.561917,77.043424,Microsoft ML Buildings,0.992,included estimate
+28.606287,77.018594,Microsoft ML Buildings,0.992,included estimate
+28.573005,77.074245,Microsoft ML Buildings,0.992,transport or stream clearance
+28.587186,77.057147,Microsoft ML Buildings,0.992,"water, parking or open space"
+28.595587,77.075217,Microsoft ML Buildings,0.992,boundary
+28.561148,77.051563,Microsoft ML Buildings,0.992,transport or stream clearance
+28.606895,77.032949,Microsoft ML Buildings,0.992,transport or stream clearance
+28.597653,77.07399,Microsoft ML Buildings,0.992,transport or stream clearance
+28.61235,77.018792,Microsoft ML Buildings,0.991,transport or stream clearance
+28.605982,77.039867,Microsoft ML Buildings,0.991,included estimate
+28.554406,77.034299,Microsoft ML Buildings,0.991,transport or stream clearance
+28.554527,77.0315,Microsoft ML Buildings,0.991,transport or stream clearance
+28.605247,77.018574,Microsoft ML Buildings,0.99,transport or stream clearance
+28.605135,77.01854,Microsoft ML Buildings,0.99,included estimate
+28.562208,77.039789,Microsoft ML Buildings,0.99,building clearance
+28.607262,77.021431,Microsoft ML Buildings,0.99,transport or stream clearance
+28.563251,77.045934,Microsoft ML Buildings,0.99,transport or stream clearance
+28.567628,77.038366,Microsoft ML Buildings,0.989,included estimate
+28.611912,77.026461,Microsoft ML Buildings,0.989,transport or stream clearance
+28.588318,77.037191,Microsoft ML Buildings,0.989,"water, parking or open space"
+28.569605,77.038796,Microsoft ML Buildings,0.989,transport or stream clearance
+28.595738,77.07288,Microsoft ML Buildings,0.989,"water, parking or open space"
+28.607327,77.021201,Microsoft ML Buildings,0.989,transport or stream clearance
+28.60941,77.028482,Microsoft ML Buildings,0.988,transport or stream clearance
+28.575004,77.06317,Microsoft ML Buildings,0.988,"water, parking or open space"
+28.57174,77.069636,Microsoft ML Buildings,0.988,"water, parking or open space"
+28.587469,77.072237,Microsoft ML Buildings,0.988,transport or stream clearance
+28.569092,77.056162,Microsoft ML Buildings,0.988,"water, parking or open space"
+28.588036,77.062463,Microsoft ML Buildings,0.988,included estimate
+28.578357,77.07916,Microsoft ML Buildings,0.988,transport or stream clearance
+28.574599,77.078397,Microsoft ML Buildings,0.988,transport or stream clearance
+28.594486,77.06784,Microsoft ML Buildings,0.988,transport or stream clearance
+28.585583,77.075365,Microsoft ML Buildings,0.988,transport or stream clearance
+28.542626,77.035359,Microsoft ML Buildings,0.988,transport or stream clearance
+28.551899,77.032281,Microsoft ML Buildings,0.988,transport or stream clearance
+28.569097,77.05608,Microsoft ML Buildings,0.988,"water, parking or open space"
+28.584677,77.080286,Microsoft ML Buildings,0.988,transport or stream clearance
+28.60883,77.029301,Microsoft ML Buildings,0.987,transport or stream clearance
+28.571843,77.035284,Microsoft ML Buildings,0.987,included estimate
+28.552841,77.025812,Microsoft ML Buildings,0.987,transport or stream clearance
+28.591518,77.024137,Microsoft ML Buildings,0.987,"water, parking or open space"
+28.566233,77.033325,Microsoft ML Buildings,0.987,included estimate
+28.612801,77.039439,Microsoft ML Buildings,0.987,boundary
+28.545722,77.030943,Microsoft ML Buildings,0.987,building clearance
+28.589971,77.059544,Microsoft ML Buildings,0.986,transport or stream clearance
+28.612623,77.019045,Microsoft ML Buildings,0.986,transport or stream clearance
+28.608729,77.022779,Microsoft ML Buildings,0.986,transport or stream clearance
+28.610384,77.037164,Microsoft ML Buildings,0.986,"water, parking or open space"
+28.567807,77.039531,Microsoft ML Buildings,0.986,included estimate
+28.599776,77.033421,Microsoft ML Buildings,0.986,"water, parking or open space"
+28.543025,77.031244,Microsoft ML Buildings,0.986,transport or stream clearance
+28.545686,77.03012,Microsoft ML Buildings,0.986,included estimate
+28.542681,77.028767,Microsoft ML Buildings,0.985,transport or stream clearance
+28.565051,77.052928,Microsoft ML Buildings,0.985,"water, parking or open space"
+28.609874,77.023575,Microsoft ML Buildings,0.985,transport or stream clearance
+28.5867,77.032755,Microsoft ML Buildings,0.985,included estimate
+28.599565,77.033677,Microsoft ML Buildings,0.985,"water, parking or open space"
+28.593969,77.02777,Microsoft ML Buildings,0.985,"water, parking or open space"
+28.607736,77.0292,Microsoft ML Buildings,0.985,transport or stream clearance
+28.603913,77.055753,Microsoft ML Buildings,0.985,transport or stream clearance
+28.600695,77.032644,Microsoft ML Buildings,0.985,"water, parking or open space"
+28.594023,77.079113,Microsoft ML Buildings,0.985,included estimate
+28.60415,77.017974,Microsoft ML Buildings,0.985,transport or stream clearance
+28.591372,77.024386,Microsoft ML Buildings,0.985,"water, parking or open space"
+28.592085,77.022703,Microsoft ML Buildings,0.985,included estimate
+28.582922,77.075978,Microsoft ML Buildings,0.985,transport or stream clearance
+28.584995,77.08036,Microsoft ML Buildings,0.985,transport or stream clearance
+28.605809,77.018766,Microsoft ML Buildings,0.985,transport or stream clearance
+28.59776,77.035344,Microsoft ML Buildings,0.984,included estimate
+28.607679,77.039777,Microsoft ML Buildings,0.984,"water, parking or open space"
+28.611446,77.01872,Microsoft ML Buildings,0.984,transport or stream clearance
+28.608269,77.026384,Microsoft ML Buildings,0.984,transport or stream clearance
+28.587962,77.078467,Microsoft ML Buildings,0.984,transport or stream clearance
+28.601023,77.071445,Microsoft ML Buildings,0.984,boundary
+28.558912,77.047002,Microsoft ML Buildings,0.983,transport or stream clearance
+28.580466,77.080324,Microsoft ML Buildings,0.983,transport or stream clearance
+28.605762,77.025632,Microsoft ML Buildings,0.983,transport or stream clearance
+28.607249,77.021308,Microsoft ML Buildings,0.983,transport or stream clearance
+28.554919,77.027436,Microsoft ML Buildings,0.983,included estimate
+28.607327,77.020995,Microsoft ML Buildings,0.983,transport or stream clearance
+28.607327,77.021311,Microsoft ML Buildings,0.983,transport or stream clearance
+28.607787,77.023137,Microsoft ML Buildings,0.983,transport or stream clearance
+28.589184,77.058947,Microsoft ML Buildings,0.983,transport or stream clearance
+28.607798,77.022882,Microsoft ML Buildings,0.982,transport or stream clearance
+28.609957,77.043673,Microsoft ML Buildings,0.982,boundary
+28.593886,77.057914,Microsoft ML Buildings,0.982,"water, parking or open space"
+28.568722,77.056172,Microsoft ML Buildings,0.982,transport or stream clearance
+28.574184,77.076781,Microsoft ML Buildings,0.982,transport or stream clearance
+28.598493,77.075157,Microsoft ML Buildings,0.982,boundary
+28.543051,77.046888,Microsoft ML Buildings,0.982,transport or stream clearance
+28.59015,77.028082,Microsoft ML Buildings,0.982,"water, parking or open space"
+28.569112,77.055504,Microsoft ML Buildings,0.982,"water, parking or open space"
+28.568347,77.053655,Microsoft ML Buildings,0.982,"water, parking or open space"
+28.605993,77.016474,Microsoft ML Buildings,0.981,transport or stream clearance
+28.609444,77.027616,Microsoft ML Buildings,0.981,transport or stream clearance
+28.571949,77.075877,Microsoft ML Buildings,0.981,transport or stream clearance
+28.585466,77.080631,Microsoft ML Buildings,0.981,transport or stream clearance
+28.544211,77.033199,Microsoft ML Buildings,0.981,included estimate
+28.543511,77.045618,Microsoft ML Buildings,0.981,transport or stream clearance
+28.597401,77.06884,Microsoft ML Buildings,0.981,"water, parking or open space"
+28.597807,77.068947,Microsoft ML Buildings,0.98,transport or stream clearance
+28.583592,77.072297,Microsoft ML Buildings,0.98,transport or stream clearance
+28.544255,77.02982,Microsoft ML Buildings,0.98,transport or stream clearance
+28.601235,77.036328,Microsoft ML Buildings,0.98,"water, parking or open space"
+28.577058,77.078166,Microsoft ML Buildings,0.98,boundary
+28.594791,77.043898,Microsoft ML Buildings,0.98,"water, parking or open space"
+28.591509,77.024016,Microsoft ML Buildings,0.979,"water, parking or open space"
+28.608121,77.032382,Microsoft ML Buildings,0.979,transport or stream clearance
+28.562845,77.059468,Microsoft ML Buildings,0.979,transport or stream clearance
+28.580157,77.075315,Microsoft ML Buildings,0.979,"water, parking or open space"
+28.610791,77.019034,Microsoft ML Buildings,0.979,transport or stream clearance
+28.588563,77.082056,Microsoft ML Buildings,0.979,boundary
+28.545702,77.031129,Microsoft ML Buildings,0.978,included estimate
+28.542489,77.030624,Microsoft ML Buildings,0.978,transport or stream clearance
+28.609401,77.040456,Microsoft ML Buildings,0.978,"water, parking or open space"
+28.608061,77.01682,Microsoft ML Buildings,0.978,transport or stream clearance
+28.594872,77.073323,Microsoft ML Buildings,0.978,transport or stream clearance
+28.587051,77.032872,Microsoft ML Buildings,0.978,transport or stream clearance
+28.561007,77.044775,Microsoft ML Buildings,0.977,transport or stream clearance
+28.605226,77.024405,Microsoft ML Buildings,0.977,transport or stream clearance
+28.583099,77.059063,Microsoft ML Buildings,0.977,transport or stream clearance
+28.608803,77.022773,Microsoft ML Buildings,0.977,transport or stream clearance
+28.609166,77.051924,Microsoft ML Buildings,0.977,transport or stream clearance
+28.575653,77.078666,Microsoft ML Buildings,0.977,boundary
+28.589081,77.072635,Microsoft ML Buildings,0.977,transport or stream clearance
+28.583123,77.067562,Microsoft ML Buildings,0.976,transport or stream clearance
+28.60998,77.043429,Microsoft ML Buildings,0.976,boundary
+28.596359,77.018607,Microsoft ML Buildings,0.976,transport or stream clearance
+28.612318,77.039406,Microsoft ML Buildings,0.976,boundary
+28.605762,77.0186,Microsoft ML Buildings,0.976,transport or stream clearance
+28.545866,77.03203,Microsoft ML Buildings,0.975,transport or stream clearance
+28.612208,77.018892,Microsoft ML Buildings,0.975,transport or stream clearance
+28.584838,77.070186,Microsoft ML Buildings,0.975,transport or stream clearance
+28.604132,77.017758,Microsoft ML Buildings,0.975,transport or stream clearance
+28.544013,77.033401,Microsoft ML Buildings,0.974,transport or stream clearance
+28.59346,77.080517,Microsoft ML Buildings,0.974,boundary
+28.551921,77.031598,Microsoft ML Buildings,0.974,included estimate
+28.607202,77.022808,Microsoft ML Buildings,0.974,transport or stream clearance
+28.595561,77.027512,Microsoft ML Buildings,0.974,transport or stream clearance
+28.592377,77.079278,Microsoft ML Buildings,0.974,included estimate
+28.608211,77.030305,Microsoft ML Buildings,0.973,transport or stream clearance
+28.59261,77.01245,Microsoft ML Buildings,0.973,included estimate
+28.574617,77.077609,Microsoft ML Buildings,0.973,transport or stream clearance
+28.613016,77.03937,Microsoft ML Buildings,0.973,boundary
+28.611753,77.024672,Microsoft ML Buildings,0.972,transport or stream clearance
+28.542764,77.047894,Microsoft ML Buildings,0.972,transport or stream clearance
+28.569278,77.055327,Microsoft ML Buildings,0.972,"water, parking or open space"
+28.610296,77.022147,Microsoft ML Buildings,0.972,"water, parking or open space"
+28.597552,77.030947,Microsoft ML Buildings,0.972,"water, parking or open space"
+28.593352,77.080612,Microsoft ML Buildings,0.972,boundary
+28.560588,77.047249,Microsoft ML Buildings,0.972,transport or stream clearance
+28.611823,77.027307,Microsoft ML Buildings,0.971,transport or stream clearance
+28.610146,77.023388,Microsoft ML Buildings,0.971,transport or stream clearance
+28.573052,77.073556,Microsoft ML Buildings,0.971,"water, parking or open space"
+28.540632,77.037898,Microsoft ML Buildings,0.971,transport or stream clearance
+28.586973,77.035145,Microsoft ML Buildings,0.97,transport or stream clearance
+28.60504,77.024493,Microsoft ML Buildings,0.97,transport or stream clearance
+28.587209,77.077851,Microsoft ML Buildings,0.97,transport or stream clearance
+28.572608,77.071272,Microsoft ML Buildings,0.97,included estimate
+28.611374,77.028435,Microsoft ML Buildings,0.97,transport or stream clearance
+28.584617,77.072575,Microsoft ML Buildings,0.969,transport or stream clearance
+28.567558,77.032742,Microsoft ML Buildings,0.969,included estimate
+28.595874,77.03272,Microsoft ML Buildings,0.969,included estimate
+28.606319,77.012302,Microsoft ML Buildings,0.969,included estimate
+28.590484,77.073542,Microsoft ML Buildings,0.969,"water, parking or open space"
+28.585392,77.049544,Microsoft ML Buildings,0.969,"water, parking or open space"
+28.565872,77.051728,Microsoft ML Buildings,0.968,"water, parking or open space"
+28.595336,77.076168,Microsoft ML Buildings,0.968,boundary
+28.584982,77.059366,Microsoft ML Buildings,0.968,"water, parking or open space"
+28.573126,77.042599,Microsoft ML Buildings,0.968,transport or stream clearance
+28.567134,77.053673,Microsoft ML Buildings,0.968,"water, parking or open space"
+28.610653,77.023008,Microsoft ML Buildings,0.968,transport or stream clearance
+28.595588,77.071364,Microsoft ML Buildings,0.968,transport or stream clearance
+28.558903,77.054833,Microsoft ML Buildings,0.968,transport or stream clearance
+28.59356,77.076022,Microsoft ML Buildings,0.968,transport or stream clearance
+28.586007,77.035859,Microsoft ML Buildings,0.967,transport or stream clearance
+28.573583,77.056131,Microsoft ML Buildings,0.967,"water, parking or open space"
+28.603211,77.028695,Microsoft ML Buildings,0.967,transport or stream clearance
+28.588406,77.036951,Microsoft ML Buildings,0.967,"water, parking or open space"
+28.60611,77.012324,Microsoft ML Buildings,0.967,included estimate
+28.567431,77.031903,Microsoft ML Buildings,0.967,included estimate
+28.552478,77.045689,Google Open Buildings,0.967,"water, parking or open space"
+28.555536,77.027473,Microsoft ML Buildings,0.967,included estimate
+28.568993,77.051947,Microsoft ML Buildings,0.967,transport or stream clearance
+28.542572,77.031417,Microsoft ML Buildings,0.966,transport or stream clearance
+28.585792,77.048155,Microsoft ML Buildings,0.966,transport or stream clearance
+28.610139,77.022577,Microsoft ML Buildings,0.966,transport or stream clearance
+28.59002,77.055687,Microsoft ML Buildings,0.966,"water, parking or open space"
+28.606861,77.052076,Microsoft ML Buildings,0.966,included estimate
+28.605547,77.018583,Microsoft ML Buildings,0.965,transport or stream clearance
+28.560419,77.043824,Microsoft ML Buildings,0.965,included estimate
+28.593545,77.050131,Microsoft ML Buildings,0.965,"water, parking or open space"
+28.608085,77.046887,Microsoft ML Buildings,0.965,transport or stream clearance
+28.610637,77.024579,Microsoft ML Buildings,0.965,transport or stream clearance
+28.541973,77.039194,Microsoft ML Buildings,0.965,transport or stream clearance
+28.609502,77.021616,Microsoft ML Buildings,0.964,transport or stream clearance
+28.61202,77.018118,Microsoft ML Buildings,0.964,transport or stream clearance
+28.606946,77.018658,Microsoft ML Buildings,0.964,building clearance
+28.584634,77.072509,Microsoft ML Buildings,0.964,transport or stream clearance
+28.568847,77.051368,Microsoft ML Buildings,0.964,transport or stream clearance
+28.609569,77.024196,Microsoft ML Buildings,0.963,transport or stream clearance
+28.595818,77.02007,Microsoft ML Buildings,0.963,"water, parking or open space"
+28.590056,77.026696,Microsoft ML Buildings,0.963,"water, parking or open space"
+28.607727,77.026401,Microsoft ML Buildings,0.962,transport or stream clearance
+28.613395,77.021955,Microsoft ML Buildings,0.961,transport or stream clearance
+28.568634,77.057044,Microsoft ML Buildings,0.961,"water, parking or open space"
+28.561329,77.058182,Microsoft ML Buildings,0.961,included estimate
+28.568309,77.076972,Microsoft ML Buildings,0.961,"water, parking or open space"
+28.612403,77.02677,Microsoft ML Buildings,0.961,transport or stream clearance
+28.587357,77.057754,Microsoft ML Buildings,0.96,"water, parking or open space"
+28.536421,77.048321,Microsoft ML Buildings,0.96,boundary
+28.598841,77.031802,Microsoft ML Buildings,0.96,"water, parking or open space"
+28.587637,77.065258,Microsoft ML Buildings,0.959,included estimate
+28.606,77.025511,Microsoft ML Buildings,0.959,transport or stream clearance
+28.553047,77.05735,Microsoft ML Buildings,0.959,included estimate
+28.593998,77.067378,Microsoft ML Buildings,0.959,included estimate
+28.582922,77.075787,Microsoft ML Buildings,0.959,transport or stream clearance
+28.592798,77.055199,Microsoft ML Buildings,0.959,"water, parking or open space"
+28.607697,77.018646,Microsoft ML Buildings,0.959,included estimate
+28.558819,77.059154,Microsoft ML Buildings,0.959,transport or stream clearance
+28.590087,77.065673,Microsoft ML Buildings,0.958,transport or stream clearance
+28.589601,77.055283,Microsoft ML Buildings,0.957,"water, parking or open space"
+28.590108,77.082074,Microsoft ML Buildings,0.957,boundary
+28.607677,77.028816,Microsoft ML Buildings,0.956,transport or stream clearance
+28.61165,77.025896,Microsoft ML Buildings,0.956,transport or stream clearance
+28.609518,77.023576,Microsoft ML Buildings,0.956,transport or stream clearance
+28.58783,77.038658,Microsoft ML Buildings,0.956,transport or stream clearance
+28.607684,77.02284,Microsoft ML Buildings,0.955,transport or stream clearance
+28.613023,77.018623,Microsoft ML Buildings,0.955,transport or stream clearance
+28.543731,77.04389,Microsoft ML Buildings,0.955,"water, parking or open space"
+28.573426,77.039957,Microsoft ML Buildings,0.955,included estimate
+28.565913,77.070527,Microsoft ML Buildings,0.955,"water, parking or open space"
+28.588123,77.071987,Microsoft ML Buildings,0.955,transport or stream clearance
+28.568722,77.057249,Microsoft ML Buildings,0.954,"water, parking or open space"
+28.571794,77.041361,Microsoft ML Buildings,0.954,included estimate
+28.573975,77.055734,Google Open Buildings,0.954,"water, parking or open space"
+28.60346,77.046288,Microsoft ML Buildings,0.954,"water, parking or open space"
+28.59706,77.058886,Microsoft ML Buildings,0.954,transport or stream clearance
+28.609215,77.021355,Microsoft ML Buildings,0.953,"water, parking or open space"
+28.553097,77.028233,Microsoft ML Buildings,0.953,transport or stream clearance
+28.584661,77.050187,Microsoft ML Buildings,0.953,"water, parking or open space"
+28.59487,77.067519,Microsoft ML Buildings,0.953,transport or stream clearance
+28.571978,77.078881,Microsoft ML Buildings,0.953,boundary
+28.573982,77.042652,Microsoft ML Buildings,0.952,transport or stream clearance
+28.585251,77.049101,Microsoft ML Buildings,0.952,transport or stream clearance
+28.587917,77.057267,Microsoft ML Buildings,0.952,included estimate
+28.555152,77.027278,Microsoft ML Buildings,0.952,transport or stream clearance
+28.590079,77.050253,Microsoft ML Buildings,0.951,"water, parking or open space"
+28.592061,77.08097,Microsoft ML Buildings,0.951,transport or stream clearance
+28.589892,77.073771,Microsoft ML Buildings,0.951,"water, parking or open space"
+28.569706,77.055524,Google Open Buildings,0.951,"water, parking or open space"
+28.596271,77.018445,Google Open Buildings,0.95,transport or stream clearance
+28.589018,77.072632,Microsoft ML Buildings,0.95,transport or stream clearance
+28.552121,77.02956,Microsoft ML Buildings,0.95,transport or stream clearance
+28.565359,77.052727,Microsoft ML Buildings,0.949,"water, parking or open space"
+28.606933,77.027724,Microsoft ML Buildings,0.949,transport or stream clearance
+28.568484,77.057125,Microsoft ML Buildings,0.949,"water, parking or open space"
+28.608888,77.022766,Microsoft ML Buildings,0.949,transport or stream clearance
+28.606565,77.017112,Microsoft ML Buildings,0.948,transport or stream clearance
+28.589933,77.055186,Microsoft ML Buildings,0.948,"water, parking or open space"
+28.593343,77.041429,Microsoft ML Buildings,0.948,transport or stream clearance
+28.582473,77.068538,Microsoft ML Buildings,0.948,included estimate
+28.546247,77.047485,Microsoft ML Buildings,0.948,transport or stream clearance
+28.588565,77.066947,Microsoft ML Buildings,0.947,transport or stream clearance
+28.567906,77.053636,Microsoft ML Buildings,0.947,"water, parking or open space"
+28.590471,77.05535,Microsoft ML Buildings,0.947,"water, parking or open space"
+28.582731,77.06714,Microsoft ML Buildings,0.947,transport or stream clearance
+28.552442,77.025671,Microsoft ML Buildings,0.947,transport or stream clearance
+28.5923,77.078738,Microsoft ML Buildings,0.947,transport or stream clearance
+28.585099,77.067582,Microsoft ML Buildings,0.947,transport or stream clearance
+28.58141,77.073889,Microsoft ML Buildings,0.947,"water, parking or open space"
+28.594977,77.044301,Microsoft ML Buildings,0.946,"water, parking or open space"
+28.553173,77.027398,Microsoft ML Buildings,0.946,transport or stream clearance
+28.566173,77.072444,Microsoft ML Buildings,0.946,"water, parking or open space"
+28.540215,77.037575,Microsoft ML Buildings,0.946,transport or stream clearance
+28.603404,77.042199,Microsoft ML Buildings,0.945,transport or stream clearance
+28.598096,77.048233,Microsoft ML Buildings,0.945,transport or stream clearance
+28.559531,77.04854,Microsoft ML Buildings,0.944,transport or stream clearance
+28.580123,77.069211,Microsoft ML Buildings,0.944,"water, parking or open space"
+28.58157,77.06445,Microsoft ML Buildings,0.944,"water, parking or open space"
+28.573171,77.056142,Microsoft ML Buildings,0.944,"water, parking or open space"
+28.565839,77.070961,Microsoft ML Buildings,0.943,"water, parking or open space"
+28.610253,77.031879,Microsoft ML Buildings,0.942,transport or stream clearance
+28.588365,77.073433,Microsoft ML Buildings,0.942,transport or stream clearance
+28.571942,77.072258,Microsoft ML Buildings,0.942,transport or stream clearance
+28.571854,77.054522,Microsoft ML Buildings,0.942,"water, parking or open space"
+28.590426,77.063181,Microsoft ML Buildings,0.941,transport or stream clearance
+28.568682,77.041131,Microsoft ML Buildings,0.941,"water, parking or open space"
+28.594366,77.044763,Microsoft ML Buildings,0.941,"water, parking or open space"
+28.568606,77.04766,Microsoft ML Buildings,0.94,"water, parking or open space"
+28.607841,77.025058,Microsoft ML Buildings,0.94,transport or stream clearance
+28.572917,77.073601,Microsoft ML Buildings,0.939,transport or stream clearance
+28.565953,77.051995,Microsoft ML Buildings,0.939,"water, parking or open space"
+28.609957,77.022404,Microsoft ML Buildings,0.939,"water, parking or open space"
+28.593736,77.079225,Microsoft ML Buildings,0.939,included estimate
+28.600975,77.055387,Microsoft ML Buildings,0.938,included estimate
+28.611578,77.028249,Microsoft ML Buildings,0.938,transport or stream clearance
+28.565944,77.033136,Microsoft ML Buildings,0.937,included estimate
+28.601327,77.02501,Google Open Buildings,0.937,"water, parking or open space"
+28.554177,77.047491,Google Open Buildings,0.937,"water, parking or open space"
+28.555404,77.02747,Microsoft ML Buildings,0.937,included estimate
+28.609984,77.030954,Microsoft ML Buildings,0.936,transport or stream clearance
+28.57241,77.070969,Microsoft ML Buildings,0.936,transport or stream clearance
+28.590912,77.022344,Google Open Buildings,0.935,included estimate
+28.592823,77.057771,Microsoft ML Buildings,0.935,"water, parking or open space"
+28.59528,77.063683,Microsoft ML Buildings,0.934,included estimate
+28.596825,77.038553,Google Open Buildings,0.933,transport or stream clearance
+28.600903,77.037409,Microsoft ML Buildings,0.933,"water, parking or open space"
+28.589153,77.041105,Microsoft ML Buildings,0.932,"water, parking or open space"
+28.606958,77.041434,Microsoft ML Buildings,0.932,"water, parking or open space"
+28.573058,77.04227,Microsoft ML Buildings,0.932,transport or stream clearance
+28.557847,77.067173,Microsoft ML Buildings,0.93,transport or stream clearance
+28.616319,77.026708,Google Open Buildings,0.93,"water, parking or open space"
+28.605839,77.025054,Microsoft ML Buildings,0.929,transport or stream clearance
+28.542832,77.030013,Microsoft ML Buildings,0.929,included estimate
+28.552032,77.029644,Microsoft ML Buildings,0.928,transport or stream clearance
+28.594099,77.054189,Microsoft ML Buildings,0.928,"water, parking or open space"
+28.571884,77.07093,Microsoft ML Buildings,0.928,included estimate
+28.5535,77.045106,Google Open Buildings,0.928,"water, parking or open space"
+28.59706,77.058744,Google Open Buildings,0.928,transport or stream clearance
+28.573829,77.039613,Microsoft ML Buildings,0.927,included estimate
+28.567552,77.038442,Microsoft ML Buildings,0.926,included estimate
+28.590708,77.045331,Google Open Buildings,0.926,"water, parking or open space"
+28.554626,77.031593,Microsoft ML Buildings,0.926,transport or stream clearance
+28.569742,77.053933,Google Open Buildings,0.925,"water, parking or open space"
+28.587982,77.037637,Microsoft ML Buildings,0.925,"water, parking or open space"
+28.601769,77.071154,Microsoft ML Buildings,0.925,boundary
+28.582567,77.0654,Microsoft ML Buildings,0.925,"water, parking or open space"
+28.61454,77.0309,Google Open Buildings,0.925,transport or stream clearance
+28.59081,77.021948,Microsoft ML Buildings,0.924,included estimate
+28.596058,77.072519,Google Open Buildings,0.924,"water, parking or open space"
+28.609325,77.016259,Microsoft ML Buildings,0.924,transport or stream clearance
+28.613255,77.03823,Microsoft ML Buildings,0.924,included estimate
+28.612507,77.039477,Microsoft ML Buildings,0.924,boundary
+28.612336,77.023461,Google Open Buildings,0.924,"water, parking or open space"
+28.617801,77.027061,Google Open Buildings,0.924,transport or stream clearance
+28.552606,77.044395,Google Open Buildings,0.923,"water, parking or open space"
+28.595273,77.061372,Microsoft ML Buildings,0.923,transport or stream clearance
+28.582505,77.045272,Google Open Buildings,0.922,"water, parking or open space"
+28.608199,77.048385,Microsoft ML Buildings,0.922,boundary
+28.612883,77.018613,Microsoft ML Buildings,0.922,transport or stream clearance
+28.572215,77.071485,Microsoft ML Buildings,0.922,transport or stream clearance
+28.609857,77.023344,Microsoft ML Buildings,0.922,transport or stream clearance
+28.566495,77.033291,Google Open Buildings,0.92,included estimate
+28.569814,77.053817,Google Open Buildings,0.92,"water, parking or open space"
+28.601413,77.051762,Microsoft ML Buildings,0.92,"water, parking or open space"
+28.59217,77.070914,Microsoft ML Buildings,0.92,transport or stream clearance
+28.543783,77.033321,Microsoft ML Buildings,0.92,transport or stream clearance
+28.611984,77.023177,Google Open Buildings,0.92,"water, parking or open space"
+28.606791,77.052634,Google Open Buildings,0.92,boundary
+28.588525,77.026466,Google Open Buildings,0.92,"water, parking or open space"
+28.610105,77.020301,Google Open Buildings,0.919,"water, parking or open space"
+28.561673,77.043524,Microsoft ML Buildings,0.917,transport or stream clearance
+28.58687,77.045405,Microsoft ML Buildings,0.917,transport or stream clearance
+28.612052,77.028436,Google Open Buildings,0.917,transport or stream clearance
+28.553325,77.045458,Google Open Buildings,0.917,"water, parking or open space"
+28.560765,77.040669,Google Open Buildings,0.917,transport or stream clearance
+28.6002,77.068967,Google Open Buildings,0.916,"water, parking or open space"
+28.598211,77.067096,Microsoft ML Buildings,0.916,"water, parking or open space"
+28.575504,77.059362,Google Open Buildings,0.916,"water, parking or open space"
+28.607061,77.0258,Microsoft ML Buildings,0.915,transport or stream clearance
+28.574888,77.063153,Google Open Buildings,0.914,"water, parking or open space"
+28.612002,77.022781,Google Open Buildings,0.914,"water, parking or open space"
+28.595915,77.029087,Google Open Buildings,0.914,"water, parking or open space"
+28.570004,77.074231,Microsoft ML Buildings,0.914,included estimate
+28.575209,77.058425,Google Open Buildings,0.913,"water, parking or open space"
+28.56752,77.059552,Google Open Buildings,0.913,"water, parking or open space"
+28.55622,77.033475,Microsoft ML Buildings,0.913,transport or stream clearance
+28.582839,77.03254,Google Open Buildings,0.912,"water, parking or open space"
+28.616399,77.035169,Google Open Buildings,0.912,transport or stream clearance
+28.609632,77.01828,Google Open Buildings,0.912,transport or stream clearance
+28.61231,77.023747,Google Open Buildings,0.912,"water, parking or open space"
+28.615919,77.031914,Google Open Buildings,0.912,transport or stream clearance
+28.552621,77.04494,Google Open Buildings,0.911,"water, parking or open space"
+28.608282,77.049367,Google Open Buildings,0.91,boundary
+28.62206,77.032656,Google Open Buildings,0.91,transport or stream clearance
+28.570269,77.039686,Google Open Buildings,0.91,included estimate
+28.611354,77.023173,Microsoft ML Buildings,0.91,"water, parking or open space"
+28.605419,77.03581,Google Open Buildings,0.909,transport or stream clearance
+28.601336,77.024834,Google Open Buildings,0.908,"water, parking or open space"
+28.566561,77.05074,Google Open Buildings,0.907,"water, parking or open space"
+28.571368,77.060402,Google Open Buildings,0.907,"water, parking or open space"
+28.590184,77.05482,Microsoft ML Buildings,0.906,"water, parking or open space"
+28.578977,77.06913,Google Open Buildings,0.906,"water, parking or open space"
+28.58567,77.058119,Google Open Buildings,0.906,"water, parking or open space"
+28.608392,77.050053,Google Open Buildings,0.906,boundary
+28.61594,77.026145,Google Open Buildings,0.906,transport or stream clearance
+28.613937,77.026384,Google Open Buildings,0.906,transport or stream clearance
+28.612478,77.023599,Google Open Buildings,0.906,"water, parking or open space"
+28.590592,77.049369,Google Open Buildings,0.905,"water, parking or open space"
+28.619935,77.032198,Google Open Buildings,0.905,transport or stream clearance
+28.581404,77.043071,Google Open Buildings,0.905,"water, parking or open space"
+28.557608,77.055984,Google Open Buildings,0.905,"water, parking or open space"
+28.560025,77.052439,Microsoft ML Buildings,0.905,building clearance
+28.612803,77.018492,Microsoft ML Buildings,0.904,transport or stream clearance
+28.596141,77.046427,Google Open Buildings,0.904,transport or stream clearance
+28.615958,77.024988,Google Open Buildings,0.904,transport or stream clearance
+28.609715,77.04062,Microsoft ML Buildings,0.903,"water, parking or open space"
+28.613125,77.021692,Google Open Buildings,0.903,transport or stream clearance
+28.591392,77.061491,Google Open Buildings,0.903,included estimate
+28.585875,77.048008,Google Open Buildings,0.903,"water, parking or open space"
+28.543265,77.030973,Microsoft ML Buildings,0.903,transport or stream clearance
+28.618096,77.029327,Google Open Buildings,0.902,transport or stream clearance
+28.583245,77.03247,Google Open Buildings,0.902,"water, parking or open space"
+28.555691,77.033309,Google Open Buildings,0.901,transport or stream clearance
+28.609554,77.040678,Microsoft ML Buildings,0.901,"water, parking or open space"
+28.612014,77.023433,Google Open Buildings,0.901,"water, parking or open space"
+28.585534,77.048454,Google Open Buildings,0.9,"water, parking or open space"
+28.556491,77.058565,Google Open Buildings,0.9,included estimate
+28.592644,77.047577,Microsoft ML Buildings,0.9,transport or stream clearance
+28.598648,77.03219,Microsoft ML Buildings,0.9,"water, parking or open space"
+28.61933,77.032014,Google Open Buildings,0.9,transport or stream clearance
+28.557975,77.045002,Google Open Buildings,0.9,transport or stream clearance
+28.552027,77.028388,Google Open Buildings,0.9,included estimate
+28.580415,77.063417,Microsoft ML Buildings,0.898,transport or stream clearance
+28.569726,77.054955,Google Open Buildings,0.898,"water, parking or open space"
+28.59278,77.069724,Google Open Buildings,0.898,included estimate
+28.591236,77.048133,Google Open Buildings,0.898,"water, parking or open space"
+28.560948,77.043378,Google Open Buildings,0.898,included estimate
+28.569132,77.056675,Google Open Buildings,0.898,"water, parking or open space"
+28.619482,77.033182,Google Open Buildings,0.898,transport or stream clearance
+28.620847,77.030242,Google Open Buildings,0.897,boundary
+28.584285,77.080671,Google Open Buildings,0.897,transport or stream clearance
+28.575702,77.059293,Google Open Buildings,0.897,"water, parking or open space"
+28.585327,77.067671,Google Open Buildings,0.897,included estimate
+28.569738,77.041125,Google Open Buildings,0.896,"water, parking or open space"
+28.572148,77.063015,Google Open Buildings,0.896,"water, parking or open space"
+28.574877,77.063265,Google Open Buildings,0.896,"water, parking or open space"
+28.552173,77.044879,Google Open Buildings,0.896,"water, parking or open space"
+28.600803,77.037526,Google Open Buildings,0.896,"water, parking or open space"
+28.607016,77.041099,Google Open Buildings,0.895,"water, parking or open space"
+28.615937,77.026292,Google Open Buildings,0.895,transport or stream clearance
+28.621865,77.031303,Google Open Buildings,0.895,boundary
+28.552312,77.031788,Microsoft ML Buildings,0.895,transport or stream clearance
+28.620704,77.030313,Google Open Buildings,0.895,transport or stream clearance
+28.607403,77.030864,Google Open Buildings,0.894,included estimate
+28.587079,77.073311,Google Open Buildings,0.894,"water, parking or open space"
+28.582056,77.043835,Google Open Buildings,0.893,"water, parking or open space"
+28.582587,77.036746,Google Open Buildings,0.893,"water, parking or open space"
+28.617594,77.026819,Google Open Buildings,0.893,transport or stream clearance
+28.574599,77.071936,Google Open Buildings,0.893,transport or stream clearance
+28.542605,77.032962,Google Open Buildings,0.892,transport or stream clearance
+28.590924,77.024663,Google Open Buildings,0.891,"water, parking or open space"
+28.552439,77.044786,Google Open Buildings,0.891,"water, parking or open space"
+28.604027,77.042282,Google Open Buildings,0.891,"water, parking or open space"
+28.571522,77.069018,Microsoft ML Buildings,0.891,"water, parking or open space"
+28.607603,77.028513,Google Open Buildings,0.891,transport or stream clearance
+28.559,77.049748,Google Open Buildings,0.891,transport or stream clearance
+28.570789,77.057589,Google Open Buildings,0.891,"water, parking or open space"
+28.617969,77.030933,Google Open Buildings,0.891,transport or stream clearance
+28.544668,77.047252,Google Open Buildings,0.89,transport or stream clearance
+28.567715,77.041958,Google Open Buildings,0.89,included estimate
+28.607995,77.025814,Microsoft ML Buildings,0.889,transport or stream clearance
+28.568374,77.058944,Google Open Buildings,0.888,"water, parking or open space"
+28.620375,77.030317,Google Open Buildings,0.888,transport or stream clearance
+28.572722,77.065043,Google Open Buildings,0.888,"water, parking or open space"
+28.574825,77.056877,Google Open Buildings,0.887,"water, parking or open space"
+28.565283,77.051851,Google Open Buildings,0.887,included estimate
+28.618993,77.027687,Google Open Buildings,0.887,boundary
+28.593276,77.080594,Microsoft ML Buildings,0.887,boundary
+28.571567,77.059756,Google Open Buildings,0.887,transport or stream clearance
+28.602834,77.051673,Microsoft ML Buildings,0.887,"water, parking or open space"
+28.580314,77.075387,Google Open Buildings,0.886,"water, parking or open space"
+28.614534,77.03142,Google Open Buildings,0.886,transport or stream clearance
+28.610029,77.02902,Google Open Buildings,0.886,transport or stream clearance
+28.61254,77.023179,Google Open Buildings,0.886,"water, parking or open space"
+28.567087,77.033617,Google Open Buildings,0.886,transport or stream clearance
+28.621646,77.03459,Google Open Buildings,0.886,transport or stream clearance
+28.585419,77.048646,Google Open Buildings,0.886,"water, parking or open space"
+28.608211,77.048206,Google Open Buildings,0.885,boundary
+28.5623,77.051521,Google Open Buildings,0.885,"water, parking or open space"
+28.595771,77.058219,Google Open Buildings,0.885,"water, parking or open space"
+28.564852,77.050933,Google Open Buildings,0.885,"water, parking or open space"
+28.605139,77.029847,Google Open Buildings,0.884,transport or stream clearance
+28.575706,77.057957,Google Open Buildings,0.884,"water, parking or open space"
+28.568444,77.039419,Google Open Buildings,0.884,included estimate
+28.607067,77.01864,Microsoft ML Buildings,0.884,transport or stream clearance
+28.614529,77.021041,Google Open Buildings,0.883,transport or stream clearance
+28.553168,77.033325,Google Open Buildings,0.883,included estimate
+28.569697,77.041446,Google Open Buildings,0.883,"water, parking or open space"
+28.606657,77.041483,Google Open Buildings,0.883,"water, parking or open space"
+28.609332,77.024785,Google Open Buildings,0.883,transport or stream clearance
+28.575966,77.058204,Google Open Buildings,0.883,"water, parking or open space"
+28.570126,77.059566,Google Open Buildings,0.883,"water, parking or open space"
+28.57028,77.056008,Google Open Buildings,0.883,"water, parking or open space"
+28.613863,77.029208,Google Open Buildings,0.882,transport or stream clearance
+28.593951,77.030374,Google Open Buildings,0.882,included estimate
+28.608639,77.019632,Google Open Buildings,0.882,transport or stream clearance
+28.595982,77.046294,Google Open Buildings,0.881,transport or stream clearance
+28.606996,77.032624,Google Open Buildings,0.881,transport or stream clearance
+28.573623,77.058853,Google Open Buildings,0.881,"water, parking or open space"
+28.581708,77.068644,Google Open Buildings,0.881,transport or stream clearance
+28.608274,77.046638,Google Open Buildings,0.881,boundary
+28.602982,77.052941,Google Open Buildings,0.881,"water, parking or open space"
+28.552215,77.045123,Google Open Buildings,0.881,"water, parking or open space"
+28.61289,77.03082,Google Open Buildings,0.88,transport or stream clearance
+28.603989,77.020451,Google Open Buildings,0.88,included estimate
+28.567478,77.060533,Google Open Buildings,0.88,"water, parking or open space"
+28.618812,77.030939,Google Open Buildings,0.88,transport or stream clearance
+28.5688,77.057483,Google Open Buildings,0.88,"water, parking or open space"
+28.589995,77.050468,Google Open Buildings,0.88,"water, parking or open space"
+28.615865,77.031612,Google Open Buildings,0.88,transport or stream clearance
+28.565764,77.049054,Google Open Buildings,0.879,transport or stream clearance
+28.615946,77.026002,Google Open Buildings,0.878,transport or stream clearance
+28.609444,77.021329,Google Open Buildings,0.878,"water, parking or open space"
+28.583807,77.046255,Google Open Buildings,0.877,"water, parking or open space"
+28.591446,77.073142,Google Open Buildings,0.877,"water, parking or open space"
+28.567657,77.038062,Google Open Buildings,0.877,included estimate
+28.580955,77.079912,Google Open Buildings,0.877,transport or stream clearance
+28.5668,77.05081,Google Open Buildings,0.876,"water, parking or open space"
+28.572507,77.055922,Google Open Buildings,0.876,"water, parking or open space"
+28.595601,77.074819,Google Open Buildings,0.876,transport or stream clearance
+28.603881,77.03079,Microsoft ML Buildings,0.876,transport or stream clearance
+28.594312,77.066331,Microsoft ML Buildings,0.876,transport or stream clearance
+28.569056,77.05727,Google Open Buildings,0.876,"water, parking or open space"
+28.619644,77.024989,Google Open Buildings,0.875,boundary
+28.568845,77.05737,Microsoft ML Buildings,0.875,"water, parking or open space"
+28.594875,77.077669,Google Open Buildings,0.875,boundary
+28.57265,77.07209,Google Open Buildings,0.875,transport or stream clearance
+28.614547,77.030767,Google Open Buildings,0.875,transport or stream clearance
+28.591819,77.05927,Google Open Buildings,0.875,transport or stream clearance
+28.572486,77.062277,Google Open Buildings,0.875,"water, parking or open space"
+28.567845,77.058945,Google Open Buildings,0.874,"water, parking or open space"
+28.581191,77.067427,Microsoft ML Buildings,0.874,transport or stream clearance
+28.572157,77.064163,Google Open Buildings,0.874,"water, parking or open space"
+28.595401,77.067297,Google Open Buildings,0.874,included estimate
+28.58443,77.054479,Google Open Buildings,0.873,transport or stream clearance
+28.57441,77.061045,Google Open Buildings,0.873,"water, parking or open space"
+28.56924,77.059427,Google Open Buildings,0.873,"water, parking or open space"
+28.545731,77.032399,Google Open Buildings,0.873,included estimate
+28.599682,77.034875,Google Open Buildings,0.873,"water, parking or open space"
+28.616051,77.033297,Google Open Buildings,0.873,transport or stream clearance
+28.593504,77.048461,Google Open Buildings,0.872,included estimate
+28.619112,77.026998,Google Open Buildings,0.872,boundary
+28.577094,77.04482,Google Open Buildings,0.872,"water, parking or open space"
+28.619253,77.036796,Google Open Buildings,0.872,boundary
+28.616561,77.035969,Google Open Buildings,0.872,transport or stream clearance
+28.5692,77.060611,Google Open Buildings,0.871,"water, parking or open space"
+28.613984,77.029308,Google Open Buildings,0.871,transport or stream clearance
+28.601619,77.048086,Google Open Buildings,0.871,included estimate
+28.575875,77.057749,Google Open Buildings,0.871,"water, parking or open space"
+28.582968,77.047342,Google Open Buildings,0.87,"water, parking or open space"
+28.586648,77.069634,Google Open Buildings,0.869,transport or stream clearance
+28.607253,77.032985,Microsoft ML Buildings,0.869,transport or stream clearance
+28.610126,77.025219,Google Open Buildings,0.869,transport or stream clearance
+28.614032,77.019908,Google Open Buildings,0.868,transport or stream clearance
+28.603061,77.033802,Google Open Buildings,0.868,"water, parking or open space"
+28.621516,77.033412,Google Open Buildings,0.868,transport or stream clearance
+28.570079,77.070658,Google Open Buildings,0.868,"water, parking or open space"
+28.569744,77.041339,Google Open Buildings,0.868,"water, parking or open space"
+28.616309,77.031608,Google Open Buildings,0.867,transport or stream clearance
+28.569152,77.041088,Google Open Buildings,0.867,"water, parking or open space"
+28.617955,77.036419,Google Open Buildings,0.867,boundary
+28.606809,77.025461,Google Open Buildings,0.866,transport or stream clearance
+28.613404,77.025607,Google Open Buildings,0.866,transport or stream clearance
+28.605738,77.033053,Google Open Buildings,0.866,included estimate
+28.595282,77.075551,Google Open Buildings,0.865,"water, parking or open space"
+28.572213,77.064227,Google Open Buildings,0.865,"water, parking or open space"
+28.601807,77.037067,Google Open Buildings,0.864,"water, parking or open space"
+28.615556,77.031978,Google Open Buildings,0.864,transport or stream clearance
+28.573227,77.040244,Google Open Buildings,0.864,included estimate
+28.568921,77.05727,Google Open Buildings,0.864,"water, parking or open space"
+28.610235,77.02612,Google Open Buildings,0.863,transport or stream clearance
+28.593209,77.041345,Google Open Buildings,0.863,transport or stream clearance
+28.576827,77.044889,Google Open Buildings,0.862,"water, parking or open space"
+28.613134,77.018613,Microsoft ML Buildings,0.862,transport or stream clearance
+28.618814,77.030397,Google Open Buildings,0.861,transport or stream clearance
+28.593336,77.047816,Google Open Buildings,0.861,transport or stream clearance
+28.575919,77.042173,Google Open Buildings,0.861,included estimate
+28.547634,77.041197,Google Open Buildings,0.86,transport or stream clearance
+28.583928,77.033947,Google Open Buildings,0.86,included estimate
+28.620661,77.033157,Google Open Buildings,0.86,transport or stream clearance
+28.618594,77.032896,Google Open Buildings,0.86,transport or stream clearance
+28.544155,77.047329,Google Open Buildings,0.859,transport or stream clearance
+28.560632,77.059265,Google Open Buildings,0.859,included estimate
+28.544711,77.050922,Google Open Buildings,0.859,transport or stream clearance
+28.560267,77.046574,Google Open Buildings,0.857,transport or stream clearance
+28.566253,77.050747,Google Open Buildings,0.857,"water, parking or open space"
+28.577523,77.040657,Google Open Buildings,0.857,"water, parking or open space"
+28.572529,77.063504,Google Open Buildings,0.857,"water, parking or open space"
+28.579433,77.070779,Google Open Buildings,0.856,transport or stream clearance
+28.612119,77.019051,Microsoft ML Buildings,0.856,transport or stream clearance
+28.609143,77.015333,Google Open Buildings,0.856,transport or stream clearance
+28.604969,77.031226,Google Open Buildings,0.856,transport or stream clearance
+28.583953,77.030513,Google Open Buildings,0.856,"water, parking or open space"
+28.553356,77.047145,Google Open Buildings,0.856,"water, parking or open space"
+28.596318,77.059065,Google Open Buildings,0.856,"water, parking or open space"
+28.614166,77.019621,Google Open Buildings,0.856,transport or stream clearance
+28.592516,77.069219,Google Open Buildings,0.856,included estimate
+28.597513,77.057464,Google Open Buildings,0.856,included estimate
+28.568955,77.057432,Google Open Buildings,0.855,"water, parking or open space"
+28.569883,77.062575,Google Open Buildings,0.855,"water, parking or open space"
+28.568493,77.047571,Google Open Buildings,0.855,"water, parking or open space"
+28.544132,77.046423,Google Open Buildings,0.855,transport or stream clearance
+28.57631,77.048868,Google Open Buildings,0.855,transport or stream clearance
+28.617597,77.031119,Google Open Buildings,0.855,transport or stream clearance
+28.583722,77.03245,Google Open Buildings,0.855,transport or stream clearance
+28.54819,77.027391,Google Open Buildings,0.854,transport or stream clearance
+28.608957,77.02921,Google Open Buildings,0.854,transport or stream clearance
+28.609177,77.029235,Google Open Buildings,0.854,transport or stream clearance
+28.571681,77.079502,Google Open Buildings,0.854,boundary
+28.542614,77.049661,Google Open Buildings,0.854,transport or stream clearance
+28.614047,77.025579,Google Open Buildings,0.854,"water, parking or open space"
+28.562392,77.05231,Google Open Buildings,0.854,"water, parking or open space"
+28.552531,77.044179,Google Open Buildings,0.853,"water, parking or open space"
+28.58739,77.029585,Google Open Buildings,0.853,included estimate
+28.572081,77.064129,Google Open Buildings,0.853,"water, parking or open space"
+28.5737,77.061247,Google Open Buildings,0.853,"water, parking or open space"
+28.610451,77.023301,Google Open Buildings,0.853,transport or stream clearance
+28.613518,77.022771,Google Open Buildings,0.853,"water, parking or open space"
+28.593886,77.048835,Google Open Buildings,0.852,included estimate
+28.583993,77.066278,Google Open Buildings,0.852,included estimate
+28.589677,77.028288,Google Open Buildings,0.852,transport or stream clearance
+28.572782,77.06368,Google Open Buildings,0.852,"water, parking or open space"
+28.572666,77.063684,Google Open Buildings,0.851,"water, parking or open space"
+28.595356,77.063745,Google Open Buildings,0.851,transport or stream clearance
+28.608343,77.015188,Google Open Buildings,0.851,transport or stream clearance
+28.552847,77.033317,Google Open Buildings,0.851,building clearance
+28.58665,77.073941,Microsoft ML Buildings,0.851,transport or stream clearance
+28.591327,77.02473,Google Open Buildings,0.851,"water, parking or open space"
+28.573126,77.065288,Google Open Buildings,0.851,"water, parking or open space"
+28.569726,77.041283,Google Open Buildings,0.85,"water, parking or open space"
+28.575942,77.049415,Google Open Buildings,0.85,transport or stream clearance
+28.579866,77.081399,Google Open Buildings,0.85,transport or stream clearance
+28.587462,77.029644,Google Open Buildings,0.85,building clearance
+28.620372,77.030176,Google Open Buildings,0.85,transport or stream clearance
+28.605789,77.029942,Google Open Buildings,0.85,transport or stream clearance
+28.620159,77.032,Google Open Buildings,0.85,transport or stream clearance
+28.573352,77.06419,Google Open Buildings,0.85,"water, parking or open space"
+28.618993,77.023772,Google Open Buildings,0.85,transport or stream clearance
+28.57552,77.050861,Google Open Buildings,0.85,transport or stream clearance
+28.575061,77.05393,Google Open Buildings,0.85,"water, parking or open space"
+28.600758,77.070843,Google Open Buildings,0.85,transport or stream clearance
+28.608922,77.029352,Google Open Buildings,0.849,transport or stream clearance
+28.553083,77.044904,Google Open Buildings,0.849,"water, parking or open space"
+28.571818,77.063953,Google Open Buildings,0.849,"water, parking or open space"
+28.606942,77.0525,Google Open Buildings,0.849,boundary
+28.613744,77.0269,Google Open Buildings,0.848,transport or stream clearance
+28.572348,77.059241,Google Open Buildings,0.848,transport or stream clearance
+28.614874,77.023327,Google Open Buildings,0.848,transport or stream clearance
+28.583437,77.031671,Google Open Buildings,0.848,"water, parking or open space"
+28.585504,77.053468,Google Open Buildings,0.848,transport or stream clearance
+28.572504,77.063586,Google Open Buildings,0.848,"water, parking or open space"
+28.619639,77.03347,Google Open Buildings,0.847,included estimate
+28.562603,77.047923,Google Open Buildings,0.847,transport or stream clearance
+28.615588,77.035118,Google Open Buildings,0.847,transport or stream clearance
+28.620368,77.030102,Google Open Buildings,0.847,transport or stream clearance
+28.585991,77.072112,Google Open Buildings,0.847,"water, parking or open space"
+28.586894,77.040387,Google Open Buildings,0.847,transport or stream clearance
+28.588747,77.045237,Google Open Buildings,0.847,"water, parking or open space"
+28.622166,77.033515,Google Open Buildings,0.847,transport or stream clearance
+28.60859,77.019311,Google Open Buildings,0.846,transport or stream clearance
+28.573152,77.055435,Google Open Buildings,0.846,"water, parking or open space"
+28.554439,77.048405,Google Open Buildings,0.846,"water, parking or open space"
+28.614384,77.031902,Google Open Buildings,0.846,transport or stream clearance
+28.6065,77.018649,Google Open Buildings,0.846,transport or stream clearance
+28.616662,77.031129,Google Open Buildings,0.846,transport or stream clearance
+28.614195,77.034567,Google Open Buildings,0.846,transport or stream clearance
+28.614078,77.030787,Google Open Buildings,0.846,transport or stream clearance
+28.614049,77.036178,Google Open Buildings,0.846,transport or stream clearance
+28.592381,77.061281,Google Open Buildings,0.846,included estimate
+28.546899,77.029559,Google Open Buildings,0.845,transport or stream clearance
+28.613982,77.029077,Google Open Buildings,0.845,transport or stream clearance
+28.620803,77.034583,Google Open Buildings,0.845,transport or stream clearance
+28.622018,77.031755,Google Open Buildings,0.845,transport or stream clearance
+28.570819,77.041705,Google Open Buildings,0.845,transport or stream clearance
+28.618975,77.027185,Google Open Buildings,0.844,boundary
+28.563305,77.051292,Google Open Buildings,0.844,transport or stream clearance
+28.589343,77.027018,Google Open Buildings,0.844,"water, parking or open space"
+28.615915,77.038176,Google Open Buildings,0.844,boundary
+28.603316,77.051235,Google Open Buildings,0.843,"water, parking or open space"
+28.61465,77.028562,Google Open Buildings,0.843,transport or stream clearance
+28.587585,77.076027,Google Open Buildings,0.843,transport or stream clearance
+28.620368,77.030027,Google Open Buildings,0.843,transport or stream clearance
+28.569269,77.042151,Google Open Buildings,0.843,included estimate
+28.602489,77.035074,Google Open Buildings,0.843,"water, parking or open space"
+28.573394,77.060172,Google Open Buildings,0.843,transport or stream clearance
+28.584242,77.046681,Google Open Buildings,0.842,transport or stream clearance
+28.619356,77.032234,Google Open Buildings,0.842,transport or stream clearance
+28.595285,77.063767,Google Open Buildings,0.842,included estimate
+28.587937,77.030127,Google Open Buildings,0.842,included estimate
+28.618827,77.03055,Google Open Buildings,0.842,transport or stream clearance
+28.561314,77.050201,Google Open Buildings,0.842,transport or stream clearance
+28.614061,77.031986,Google Open Buildings,0.842,transport or stream clearance
+28.594971,77.050562,Google Open Buildings,0.842,transport or stream clearance
+28.585937,77.077579,Google Open Buildings,0.841,transport or stream clearance
+28.61422,77.02629,Google Open Buildings,0.841,transport or stream clearance
+28.592238,77.074802,Google Open Buildings,0.841,transport or stream clearance
+28.551758,77.044205,Google Open Buildings,0.84,"water, parking or open space"
+28.558962,77.048445,Google Open Buildings,0.84,transport or stream clearance
+28.618812,77.0311,Google Open Buildings,0.84,transport or stream clearance
+28.618153,77.032269,Google Open Buildings,0.84,transport or stream clearance
+28.619991,77.023984,Google Open Buildings,0.84,boundary
+28.601522,77.045683,Google Open Buildings,0.839,"water, parking or open space"
+28.593153,77.048067,Google Open Buildings,0.839,transport or stream clearance
+28.610419,77.02353,Google Open Buildings,0.839,transport or stream clearance
+28.584462,77.069309,Google Open Buildings,0.839,transport or stream clearance
+28.552188,77.045407,Google Open Buildings,0.839,"water, parking or open space"
+28.613948,77.029185,Google Open Buildings,0.839,transport or stream clearance
+28.583785,77.026437,Google Open Buildings,0.839,"water, parking or open space"
+28.570296,77.041225,Google Open Buildings,0.839,"water, parking or open space"
+28.566727,77.05058,Google Open Buildings,0.839,"water, parking or open space"
+28.560525,77.049819,Google Open Buildings,0.839,transport or stream clearance
+28.606863,77.021804,Google Open Buildings,0.838,transport or stream clearance
+28.619047,77.026994,Google Open Buildings,0.838,boundary
+28.581984,77.038335,Google Open Buildings,0.838,"water, parking or open space"
+28.576204,77.046215,Google Open Buildings,0.838,included estimate
+28.5525,77.044033,Google Open Buildings,0.837,"water, parking or open space"
+28.61337,77.025984,Google Open Buildings,0.837,transport or stream clearance
+28.565352,77.052012,Google Open Buildings,0.837,overlapping candidate
+28.617468,77.02254,Google Open Buildings,0.837,transport or stream clearance
+28.566679,77.075493,Google Open Buildings,0.836,transport or stream clearance
+28.6147,77.025564,Google Open Buildings,0.836,"water, parking or open space"
+28.620673,77.033237,Google Open Buildings,0.835,transport or stream clearance
+28.584292,77.054365,Google Open Buildings,0.835,transport or stream clearance
+28.57717,77.042337,Google Open Buildings,0.835,included estimate
+28.572924,77.065405,Google Open Buildings,0.835,"water, parking or open space"
+28.553666,77.045473,Google Open Buildings,0.835,"water, parking or open space"
+28.564888,77.046835,Google Open Buildings,0.834,transport or stream clearance
+28.583576,77.068784,Google Open Buildings,0.834,"water, parking or open space"
+28.573381,77.073608,Google Open Buildings,0.834,transport or stream clearance
+28.62098,77.032307,Google Open Buildings,0.834,transport or stream clearance
+28.567874,77.059119,Google Open Buildings,0.834,"water, parking or open space"
+28.608872,77.025663,Google Open Buildings,0.834,transport or stream clearance
+28.608978,77.031425,Google Open Buildings,0.834,transport or stream clearance
+28.595738,77.075094,Google Open Buildings,0.833,boundary
+28.609628,77.026465,Google Open Buildings,0.833,transport or stream clearance
+28.591004,77.022685,Google Open Buildings,0.833,overlapping candidate
+28.620361,77.032682,Google Open Buildings,0.833,transport or stream clearance
+28.588924,77.07133,Google Open Buildings,0.833,transport or stream clearance
+28.56759,77.033269,Google Open Buildings,0.833,included estimate
+28.592966,77.069796,Google Open Buildings,0.833,included estimate
+28.553953,77.048735,Google Open Buildings,0.832,"water, parking or open space"
+28.617181,77.027202,Google Open Buildings,0.832,transport or stream clearance
+28.620359,77.032856,Google Open Buildings,0.832,transport or stream clearance
+28.575745,77.050231,Google Open Buildings,0.832,transport or stream clearance
+28.621525,77.033738,Google Open Buildings,0.831,transport or stream clearance
+28.578969,77.048508,Google Open Buildings,0.831,included estimate
+28.599648,77.025615,Google Open Buildings,0.831,transport or stream clearance
+28.620491,77.033513,Google Open Buildings,0.831,transport or stream clearance
+28.588431,77.072994,Google Open Buildings,0.83,transport or stream clearance
+28.540444,77.037822,Google Open Buildings,0.83,transport or stream clearance
+28.589677,77.065419,Google Open Buildings,0.829,transport or stream clearance
+28.551339,77.053679,Google Open Buildings,0.829,transport or stream clearance
+28.572989,77.065223,Google Open Buildings,0.829,"water, parking or open space"
+28.582067,77.038425,Google Open Buildings,0.829,included estimate
+28.578449,77.049375,Google Open Buildings,0.829,transport or stream clearance
+28.622143,77.033847,Google Open Buildings,0.829,transport or stream clearance
+28.616632,77.02564,Google Open Buildings,0.829,transport or stream clearance
+28.604946,77.038082,Google Open Buildings,0.829,transport or stream clearance
+28.619664,77.023632,Google Open Buildings,0.829,transport or stream clearance
+28.618594,77.034291,Google Open Buildings,0.829,transport or stream clearance
+28.54465,77.032343,Google Open Buildings,0.828,transport or stream clearance
+28.586395,77.026767,Google Open Buildings,0.828,building clearance
+28.613227,77.026734,Google Open Buildings,0.828,transport or stream clearance
+28.57298,77.073695,Google Open Buildings,0.828,transport or stream clearance
+28.564883,77.046996,Google Open Buildings,0.828,transport or stream clearance
+28.581152,77.052158,Google Open Buildings,0.827,transport or stream clearance
+28.58509,77.062188,Google Open Buildings,0.827,transport or stream clearance
+28.604764,77.025266,Google Open Buildings,0.827,transport or stream clearance
+28.593105,77.04816,Google Open Buildings,0.827,transport or stream clearance
+28.615229,77.03299,Google Open Buildings,0.827,transport or stream clearance
+28.617204,77.030356,Google Open Buildings,0.827,transport or stream clearance
+28.620475,77.033767,Google Open Buildings,0.827,included estimate
+28.589356,77.078761,Google Open Buildings,0.826,transport or stream clearance
+28.619888,77.031223,Google Open Buildings,0.826,transport or stream clearance
+28.611935,77.028868,Google Open Buildings,0.826,transport or stream clearance
+28.558939,77.046532,Google Open Buildings,0.826,transport or stream clearance
+28.590803,77.081892,Google Open Buildings,0.826,transport or stream clearance
+28.614051,77.035039,Google Open Buildings,0.826,transport or stream clearance
+28.560928,77.044571,Google Open Buildings,0.825,transport or stream clearance
+28.583464,77.055949,Google Open Buildings,0.825,transport or stream clearance
+28.61433,77.02638,Google Open Buildings,0.825,transport or stream clearance
+28.613482,77.029968,Google Open Buildings,0.825,transport or stream clearance
+28.60722,77.041759,Google Open Buildings,0.824,"water, parking or open space"
+28.60917,77.02912,Google Open Buildings,0.824,transport or stream clearance
+28.560242,77.038349,Google Open Buildings,0.824,transport or stream clearance
+28.561948,77.040552,Google Open Buildings,0.824,transport or stream clearance
+28.614913,77.025555,Google Open Buildings,0.824,transport or stream clearance
+28.591856,77.038341,Google Open Buildings,0.824,building clearance
+28.591128,77.035008,Google Open Buildings,0.823,included estimate
+28.567152,77.033705,Google Open Buildings,0.823,transport or stream clearance
+28.616473,77.028521,Google Open Buildings,0.823,transport or stream clearance
+28.620428,77.033699,Google Open Buildings,0.823,overlapping candidate
+28.614733,77.035932,Google Open Buildings,0.823,transport or stream clearance
+28.567778,77.059096,Google Open Buildings,0.823,"water, parking or open space"
+28.589832,77.07666,Google Open Buildings,0.822,transport or stream clearance
+28.574043,77.078102,Google Open Buildings,0.822,transport or stream clearance
+28.608957,77.029277,Google Open Buildings,0.822,transport or stream clearance
+28.569191,77.072849,Google Open Buildings,0.822,"water, parking or open space"
+28.570616,77.041231,Google Open Buildings,0.822,"water, parking or open space"
+28.584245,77.045229,Google Open Buildings,0.822,transport or stream clearance
+28.59135,77.034701,Google Open Buildings,0.822,transport or stream clearance
+28.55944,77.025549,Google Open Buildings,0.822,transport or stream clearance
+28.606928,77.041777,Google Open Buildings,0.822,"water, parking or open space"
+28.609251,77.028746,Google Open Buildings,0.821,transport or stream clearance
+28.60917,77.029548,Google Open Buildings,0.821,transport or stream clearance
+28.612466,77.02929,Google Open Buildings,0.821,transport or stream clearance
+28.619029,77.023709,Google Open Buildings,0.821,transport or stream clearance
+28.616684,77.031274,Google Open Buildings,0.821,transport or stream clearance
+28.584016,77.046513,Google Open Buildings,0.821,"water, parking or open space"
+28.58283,77.079088,Google Open Buildings,0.821,transport or stream clearance
+28.620047,77.032391,Google Open Buildings,0.82,transport or stream clearance
+28.591193,77.0479,Google Open Buildings,0.82,"water, parking or open space"

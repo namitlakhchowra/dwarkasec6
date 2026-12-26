@@ -1,16 +1,14 @@
 # Delhi Explorer
 
-[Explore Delhi](https://dwarkasec6.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 29 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
+[Explore Delhi](https://exploredelhi.vercel.app/) in a pixel-art view. New online visits start at India Gate. Open Map → Highlights for 40 featured destinations across Delhi. Dwarka sectors remain available through search and the Sectors filter. For local use, serve the repository over HTTP (for example, `python3 -m http.server 8000`); opening index.html directly only provides the embedded Dwarka fallback.
 
-### Easier driving
+### Production build
 
-Travel → Driving defaults to Assisted for cars, scooters and e-rickshaws. Hold the general direction of a street to follow its angle. Point across it to take another turn. Shorter joystick drags give finer speed control. Assistance slows down on narrow roads and tries to pass vehicles when the mapped width allows. It still stops on direct contact. Use Manual for the original speed and steering. This setting is saved locally. Walking, cycling and tap-to-walk routes use their existing controls.
+Run `node scripts/publish.cjs` to build the static site in `dist/`. Serve that directory over HTTP to test the compressed map and directory. Vercel runs this build on deployment. Plain JSON remains available for browsers without gzip decoding. Run `node scripts/contact30.cjs` from the project root to check movement.
 
-### Street contact
+### Getting around
 
-With street activity enabled, walking or driving into a nearby vehicle or pedestrian stops your movement. A brief flash and camera nudge indicate contact. Back away or turn to continue. Drivers brake when approaching you. Walkers react and step aside where the ground is clear. Contact uses simplified, oriented shapes at street level and ignores actors on other mapped road levels. This applies to the player in free roam. Passenger trips and collisions between background actors are outside this simulation.
-
-Run `node scripts/contact30.cjs` with `@napi-rs/canvas` installed for the mobile-sized collision regression tests.
+Open **Travel** to choose a vehicle. Steer with the arrow keys, WASD or the joystick. Buildings block movement. You can cross trees, compound walls, water and traffic. The map boundary still applies.
 
 ### Building details and traffic
 
@@ -24,7 +22,7 @@ Ambient traffic can transfer across matching road endpoints on the same level wh
 
 Open Map → Metro to see mapped line colours, dashed underground sections and station dots. White rings mark stops associated with more than one service reference in the local network. Tap a station to see the lines serving it. The route data is a snapshot and can contain gaps. Street trains use matching track colours where available. Rebuild metro28.json with `python3 scripts/metro28.py nct.pbf` using pyosmium and the same OpenStreetMap NCT extract as delhi16 (© OpenStreetMap contributors, ODbL 1.0).
 
-Street settings → Light → Delhi time uses the device clock converted to IST. Seasonal dawn and dusk are approximate. Day remains the default. With labels enabled, the nearest boardable bus stop shows its name at close range. The nearby bus slows down, waits and accelerates on a simulated schedule.
+Street settings → Light defaults to Delhi time (IST). Seasonal dawn and dusk are approximate.
 
 ### Neighbourhood map
 
@@ -36,7 +34,7 @@ The street and neighbourhood views include an additional 197,990 estimated footp
 
 Use Street settings → Pixel detail. Auto renders at 2× per axis on typical street views and drops to 1× on large views. High requests 2× for larger views within canvas limits. Light uses 1×. Zoom and tap coordinates stay in world units. The overview and original raster tiles retain their source resolution.
 
-On Auto, new street tiles use standard detail at speed and on bus trips. At lower speeds the previous page remains visible as the sharper version renders. High retains the previous resolution policy. Repeated collision and traffic checks use local spatial indexes. Dense daytime views cache a shadow layer with an extra 64 world units around the viewport.
+On Auto, new street tiles use standard detail at speed. At lower speeds the previous page remains visible as the sharper version renders. High retains the previous resolution policy. Repeated collision and traffic checks use local spatial indexes. Dense daytime views cache a shadow layer with an extra 64 world units around the viewport.
 
 The renderer caches 512- or 1024-pixel square street tiles. Estimated RGBA storage for cached street tiles is capped at 40 MiB on touch layouts and 72 MiB on desktop. Very wide views use standard tiles. This budget excludes other canvases, images and browser overhead.
 
@@ -80,10 +78,10 @@ Only nearby detailed geometry loads at once. The old detailed Dwarka layer and s
 
 ### Rebuild
 
-Install Python packages `osmium shapely numpy pillow`. Use the December 2026 OSM PBF, Delhi Buses static GTFS zip and the two Microsoft gzip files listed in the [2026-11-12 dataset index](https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv). Run against a fresh output directory before integrating its generated manifest:
+Install Python packages `osmium shapely numpy pillow`. Use the December 2026 OSM PBF, the two Microsoft gzip files listed in the [2026-11-12 dataset index](https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv). Run against a fresh output directory before integrating its generated manifest:
 
 ```sh
-python3 scripts/build_delhi_osm.py --html index.html --pbf nct.pbf --bus buses.zip --output delhi-new
+python3 scripts/build_delhi_osm.py --html index.html --pbf nct.pbf --output delhi-new
 python3 scripts/audit_delhi_footprints.py --html index.html --output delhi-new --ms 123121312.gz 123121303.gz
 ```
 
@@ -124,7 +122,7 @@ The images use the same geographic data and credits listed above. If changing th
 
 The December 2026 BBBike New Delhi OpenStreetMap extract supplies road names and ground types including pitches, pools, wetlands, the golf course and campuses. The map uses illustrative tree placement, playing surfaces, lake and garden details. Building height is compressed where the projected roof would hide a road. The exploration area is approximate and the artwork contains no Google Earth imagery.
 
-Tap or click a visible point to walk towards it. A local path search tries to go around obstacles and shows the route as dots. Narrow openings or very long detours may stop the walk short. The joystick and movement keys override a tap. Footsteps follow distance travelled, with short movement steps for collision detection. Streams allow crossings on mapped roads and paths.
+Tap or click a visible point to walk towards it. A local path search tries to go around obstacles and shows the route as dots. Narrow openings or very long detours may stop the walk short. The joystick and movement keys override a tap. Footsteps follow distance travelled, with short movement steps for collision detection.
 
 ## Building coverage
 
@@ -153,11 +151,7 @@ Select the eight-minute cycle under ☼ to see shadows shift and lamps come on. 
 
 Open **Travel** or press **B**. Walk, cycle or steer a car, scooter or e-rickshaw using the usual movement controls. These are free-roam vehicles. The traffic simulation uses denser and slower flows at 08:00–11:00 and 17:00–20:00 Delhi time, with manual overrides. Traffic queues at nearby mapped signals. The explorer can still cross freely.
 
-Open Travel → Metro and choose two connected stations. Ride in the coach, tap a bench or aisle, switch to the window view, pause or request the next stop. Line changes are automatic. Cancel returns to the original location. Skip to arrival takes you to the destination. Station sequences follow the mapped network. Tunnel views use nearby mapped track tags and are approximate. Timing and scenery are illustrative.
-
-Search for bus route numbers such as 764. Select a stop and tap its name for all routes. The nearest stop is listed in Travel. Stop and route associations come from [Delhi Open Transit Data](https://otd.delhi.gov.in/data/static/), Delhi Buses static GTFS v32. Travel → Ride a bus opens departures, search by number or terminus and boarding and destination selectors. At a served stop, press E or tap Ride bus. The camera follows the route. Switch to Route map, request the next stop, speed up or skip to arrival. Speeds and waits are simulated. Routes cover continuous mapped sections of the feed and can end before the actual terminus.
-
-Rebuild the route index and lazy-loaded path packs with `python3 scripts/build_buses26.py buses.zip` using Shapely 2 and the same GTFS archive as `delhi16/catalog.json`. Change the versioned asset path when publishing new data.
+Go to a Metro station and tap **Ride metro** or press **E**. Choose a connected destination. The boarding station is set automatically. Ride in the coach, tap a bench or aisle, switch to the window view, pause or request the next stop. Line changes are automatic. Cancel returns to the original location. Skip to arrival takes you to the destination. Station sequences follow the mapped network. Tunnel views use nearby mapped track tags and are approximate. Timing and scenery are illustrative.
 
 Driving preloads map regions in the direction of travel and draws simplified local streets and footprints while detailed tiles render. The preview still depends on the network for a new region.
 

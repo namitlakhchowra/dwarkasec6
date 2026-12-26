@@ -1,7 +1,7 @@
-import argparse, osmium as o, shapely as sh, json, collections, math, os, re, zipfile,csv,io
+import argparse, osmium as o, shapely as sh, json, collections, math, os, re
 from PIL import Image, ImageDraw
 from pathlib import Path
-ap=argparse.ArgumentParser();ap.add_argument('--html',required=True);ap.add_argument('--pbf',required=True);ap.add_argument('--bus',required=True);ap.add_argument('--output',required=True);args=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--html',required=True);ap.add_argument('--pbf',required=True);ap.add_argument('--output',required=True);args=ap.parse_args()
 s=Path(args.html).read_text()
 old,districts,features,oldplaces=json.loads(s.split('cityPlaces]=')[1].split(';\n')[0])
 dw=sh.Polygon(old);sh.prepare(dw)
@@ -39,7 +39,7 @@ def category(a):
  if a.get('shop')=='mall' or a.get('amenity')=='marketplace':return 'market'
  if a.get('tourism') in ('attraction','museum','gallery','zoo') or a.get('historic'):return 'landmark'
  if a.get('leisure') in ('sports_centre','stadium'):return 'park'
- if a.get('highway')=='bus_stop':return 'bus'
+ if a.get('highway')=='bus_stop':return None
  if a.get('shop') or a.get('amenity') in ('library','restaurant','cafe','bank','pharmacy','community_centre','place_of_worship'):return 'poi'
  return None
 def paintkind(a,closed):
@@ -183,27 +183,13 @@ for v in rail.values():
  if not sh.contains_xy(dw,*v[:2]):pois.append(v)
 for v in rail.values():
  if not sh.contains_xy(dw,*v[:2]):add('station',[[*v[:2]],[v[0]+1,v[1]+1]],v[2],{})
-# bus static routes
-z=zipfile.ZipFile(args.bus)
-def csvdata(n):return csv.DictReader(io.TextIOWrapper(z.open(n+'.txt'),encoding='utf-8-sig'))
-routes={r['route_id']:re.sub('(UP|DOWN)$','',r['route_short_name'])for r in csvdata('routes')}
-trips={r['trip_id']:routes.get(r['route_id'])for r in csvdata('trips')}
-stops={}
-for r in csvdata('stops'):
- x,y=round((float(r['stop_lon'])-77.057)*244500),round((28.599-float(r['stop_lat']))*277000)
- if sh.contains_xy(city,x,y) and not sh.contains_xy(dw,x,y):stops[r['stop_id']]=[x,y,r['stop_name'],set()]
-for line in z.open('stop_times.txt'):
- a=line.decode().split(',')
- if len(a)>3 and a[3]in stops and trips.get(a[0]):stops[a[3]][3].add(trips[a[0]])
-bus=[[x,y,n,sorted(t)]for x,y,n,t in stops.values()if t]
-print('bus',len(bus),'rail stations',len(rail),'routes',len(seq),flush=True)
 unique={}
 for p in pois:
  key=(round(p[0]/100),round(p[1]/100),p[2].lower(),p[4]);unique[key]=p
 pois=list(unique.values())
 for (i,j),rows in chunks.items():dump(out/f'{i}_{j}.json',rows)
-dump(out/'catalog.json',[pois,bus,list(rail.values()),[[ref,name,r]for (ref,name,_),r in zip(seq,railway)],signal])
-dump(out/'manifest.json',[list(city.exterior.coords),dim,[f'{i}_{j}'for i,j in chunks],dict(counts),len(pois),len(bus),len(rail),dict(attrstats),dict(roadstats)])
+dump(out/'catalog35.json',[pois,list(rail.values()),[[ref,name,r]for (ref,name,_),r in zip(seq,railway)],signal])
+dump(out/'manifest.json',[list(city.exterior.coords),dim,[f'{i}_{j}'for i,j in chunks],dict(counts),len(pois),0,len(rail),dict(attrstats),dict(roadstats)])
 # city-wide overview
 res=37
 im=Image.new('RGB',(math.ceil(dim[2]/res),math.ceil(dim[3]/res)),'#263e4c');d=ImageDraw.Draw(im)

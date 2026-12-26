@@ -10,7 +10,7 @@ def read(p):return json.loads(p.read_text())
 def write(p,data):p.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 man=read(out/'manifest.json');city=sh.Polygon(man[0]).buffer(0);sh.prepare(city);west,north,spanx,spany=man[1]
 s=Path(args.html).read_text();dwarka,districts,oldf,oldplaces=json.loads(s.split('cityPlaces]=')[1].split(';\n')[0]);dw=sh.Polygon(dwarka).buffer(0);sh.prepare(dw)
-pois=read(out/'catalog.json')[0];localities=[p for p in pois if p[4]=='locality']
+pois=read(out/'catalog35.json')[0];localities=[p for p in pois if p[4]=='locality']
 # Include distinct named Dwarka sectors / localities; nearest-point grouping is an audit proxy, not a legal ward boundary.
 localities += [p for p in oldplaces if p[4] in ('sector','locality','local') and p[2]]
 for d in districts:

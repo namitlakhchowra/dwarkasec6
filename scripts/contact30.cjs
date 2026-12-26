@@ -29,6 +29,21 @@ eval(fs.readFileSync(root+'index.html','utf8').split('<script>')[1].split('</scr
   return player.x-X
  }
  assert(allowed(X,Y))
+ grid.set(key,[])
+ assert.equal(prefs.carSpeed,100)
+ for(const percent of [25,100,150]){
+  $('carSpeed').value=String(percent)
+  $('carSpeed').oninput()
+  assert.equal(JSON.parse(localStorage.getItem('dwarka.scene.v1')).carSpeed,percent)
+  ride=true;drive='car';keys={d:true};pace=800
+  player.x=camX=X;player.y=camY=Y
+  update(.08)
+  assert.equal(pace,450*percent/100)
+ }
+ $('loading35').hidden=true
+ onkeydown({key:'['});assert.equal(prefs.carSpeed,145)
+ onkeydown({key:']'});assert.equal(prefs.carSpeed,150)
+ onkeydown({key:']'});assert.equal(prefs.carSpeed,150)
  for(const mode of ['walk','cycle','car','scooter','auto']){
   for(const kind of ['tree','park','stream','pool','water','wall','fence']){
    grid.set(key,[feature(kind)])

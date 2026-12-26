@@ -8,7 +8,7 @@ Run `node scripts/publish.cjs` to build the static site in `dist/`. Serve that d
 
 ### Getting around
 
-Open **Travel** to choose a vehicle. Steer with the arrow keys, WASD or the joystick. Buildings block movement. You can cross trees, compound walls, water and traffic. The map boundary still applies.
+Open **Travel** to choose a vehicle. Steer with the arrow keys, WASD or the joystick. Use the **Car speed** slider in Travel or press `[` and `]` while driving to adjust the maximum speed from 25% to 150%. The browser remembers your setting. Buildings block movement. You can cross trees, compound walls, water and traffic. The map boundary still applies.
 
 ### Building details and traffic
 

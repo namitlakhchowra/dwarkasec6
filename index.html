@@ -119,6 +119,14 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 :is(#travel,#inspect,#journey),:is(#travel,#inspect,#journey) *{touch-action:pan-y}
 :is(#travel,#inspect,#journey)::backdrop{background:#061b2baf}
 :is(#travel,#inspect,#journey) button,#travel select,#earth14{font:600 14px system-ui;padding:9px 10px;min-height:40px;border-radius:10px;border:1px solid #63849a;background:#24465b;color:#fff5e3;box-shadow:none;text-decoration:none}
+#friends{margin:12px 0;padding:10px;background:#102738;border:1px solid #547588;border-radius:12px}
+#friends summary{cursor:pointer;color:#ffda86;line-height:26px;font-weight:700}
+#friends #friendCode{user-select:text;-webkit-user-select:text;touch-action:auto;box-sizing:border-box;border:1px solid #779798;border-radius:8px;padding:10px;background:#213f52;color:#fff;letter-spacing:1px;font:bold 16px monospace;min-width:0;width:100%;text-transform:uppercase}
+#friendStart:not([hidden]),#friendList{display:flex;gap:6px;flex-wrap:wrap}
+#friends button{margin-top:7px;flex:1 0 auto}
+#friends #friendCreate{background:#ffd374;color:#172f40}
+#friendStatus{font-weight:bold}
+#friends small{display:block;color:#c4e0df;line-height:1.45}
 #travel #carSpeed{width:100%;height:32px;margin:0;accent-color:#ffd374;touch-action:none;cursor:pointer}
 #travel label[for=carSpeed]{margin-bottom:0}
 #speedValue{color:#ffd374;font-variant-numeric:tabular-nums}
@@ -246,6 +254,16 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 <dialog id="travel">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2>Get around</h2>
+ <details id="friends">
+  <summary id="friendSummary">Play with friends</summary>
+  <p id="friendStatus" role="status">Create a room for up to four players or enter a friend's code.</p>
+  <input id="friendCode" aria-label="Room code" placeholder="Room code" maxlength="16" spellcheck="false" autocomplete="off" autocapitalize="characters">
+  <div id="friendStart"><button id="friendCreate">Create room</button><button id="friendJoin">Join room</button></div>
+  <button hidden id="friendCopy">Copy code</button>
+  <button hidden id="friendLeave">Leave room</button>
+  <div id="friendList"></div>
+  <small>Share codes only with trusted friends. Direct connections may reveal your IP address. Only game positions and movement are shared. The host must keep the game open.</small>
+ </details>
  <div id="vehicles"></div>
  <label for="carSpeed">Car speed <output id="speedValue" for="carSpeed">100%</output></label>
  <input type="range" id="carSpeed" min="25" max="150" step="5" value="100" aria-describedby="speedHint">
@@ -2335,10 +2353,10 @@ function halt(){
 function footstep(){
  return walk?[0,1,1,0,2,2][Math.floor(stride)%6]:0
 }
-function cyclist(x,y){
- let side=player.dir%2,spin=stride*Math.PI/3
+function cyclist(x,y,dir=player.dir,pedal=stride,shirt){
+ let side=dir%2,spin=pedal*Math.PI/3
  c.save();c.translate(x,y)
- if(player.dir===1)c.scale(-1,1)
+ if(dir===1)c.scale(-1,1)
  oval(0,1,side?16:7,3,'#24344955')
  for(let d of [-1,1]){
   let a=side?10*d:0,b=side?-4:d*5-5
@@ -2354,7 +2372,7 @@ function cyclist(x,y){
   stroke([[10,-4],[6,-15],[3,-15]],2,ink)
   tile(-7,-14,6,2,'#493e39')
  }
- kid(-1,-6,side?3:player.dir,0)
+ kid(-1,-6,side?3:dir,0,shirt)
  if(side){
   let u=Math.round(Math.cos(spin)*3),v=Math.round(Math.sin(spin)*3)
   stroke([[-3,-12],[2+u,-10],[u,-5+v]],3,'#334266')
@@ -4567,6 +4585,197 @@ function configureMetro(){
  tripInfo()
 }
 
+// Friends mode. Only the host assigns slots and forwards validated game positions.
+function friends36(){
+ const names=['Amber','Mint','Sky','Rose'],colors=['#ffcf59','#68ffd2','#87caff','#ff9ebb']
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+ const status=$('friendStatus'),code=$('friendCode'),roster=$('friendList')
+ let active=null,library=null
+ function loadPeer(){
+  if(window.Peer)return Promise.resolve(window.Peer)
+  if(!library)library=new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+   script.referrerPolicy='no-referrer'
+   script.onload=()=>window.Peer?resolve(window.Peer):reject(Error())
+   script.onerror=()=>reject(Error())
+   document.head.append(script)
+  }).catch(e=>{library=null;throw e})
+  return library
+ }
+ function position(){
+  if(room||journey)return null
+  return [Math.round(player.x),Math.round(player.y),ride?drive:'walk',player.dir,Math.round(heading*100)/100,walk?1:0]
+ }
+ function valid(p){
+  if(p===null)return true
+  if(!Array.isArray(p)||p.length!==6)return false
+  const [x,y,mode,dir,a,moving]=p
+  return Number.isInteger(x)&&Number.isInteger(y)&&x>=west&&x<=west+spanX&&y>=north&&y<=north+spanY&&
+   typeof mode==='string'&&Object.prototype.hasOwnProperty.call(modes,mode)&&[0,1,2,3].includes(dir)&&
+   Number.isFinite(a)&&Math.abs(a)<=7&&(moving===0||moving===1)
+ }
+ function reset(message){
+  const old=active;active=null
+  if(old){
+   clearInterval(old.timer);clearTimeout(old.deadline)
+   old.peer?.destroy()
+  }
+  $('friendStart').hidden=false;$('friendLeave').hidden=true;$('friendCopy').hidden=true
+  $('friendSummary').textContent='Play with friends'
+  code.readOnly=false;code.value='';roster.replaceChildren();status.textContent=message;dirty=true
+ }
+ function refresh(s){
+  const ids=[...s.others.keys()].sort()
+  $('friendSummary').textContent='Friends · '+(ids.length+1)+'/4'
+  status.textContent='You are '+names[s.slot]+(s.host?' · Host':'')+(ids.length?'':' · Waiting for friends')
+  roster.replaceChildren()
+  for(const id of ids){
+   const item=document.createElement('button')
+   item.type='button';item.style.color=colors[id]
+   const away=!s.others.get(id).pos
+   item.disabled=away
+   item.textContent=names[id]+(away?' · Away':' · Find on map')
+   item.onclick=()=>{
+    const p=s.others.get(id)?.pos
+    if(!p||s!==active||room||journey)return
+    $('travel').close()
+    if(!map)toggle()
+    selectPoint([p[0],p[1],names[id]+' · Meeting point','','pin'])
+    dirty=true
+   }
+   roster.append(item)
+  }
+ }
+ function receive(s,rows){
+  const now=performance.now(),next=new Map()
+  let changed=false
+  for(const [id,pos] of rows){
+   if(id===s.slot)continue
+   const last=s.others.get(id)
+   if(!last||!!last.pos!==!!pos)changed=true
+   const from=pos&&last?.pos&&Math.hypot(pos[0]-last.pos[0],pos[1]-last.pos[1])<190?last.pos:pos
+   next.set(id,{pos,from,t:now})
+  }
+  changed ||= next.size!==s.others.size
+  s.others=next;dirty=true
+  if(changed)refresh(s)
+ }
+ function ready(s,id){
+  clearTimeout(s.deadline);s.slot=id;s.last=performance.now()
+  code.value=s.code;$('friendCopy').hidden=false
+  $('friendLeave').textContent=s.host?'End room':'Leave room'
+  refresh(s)
+ }
+ function send(conn,data){
+  if(conn.open&&(conn.bufferSize||0)<4)conn.send(data)
+ }
+ function accept(s,conn){
+  if(!s.host||s!==active||conn.label!=='delhi36'){conn.close();return}
+  conn.on('error',()=>conn.close())
+  conn.on('open',()=>{
+   if(s!==active){conn.close();return}
+   const id=[1,2,3].find(i=>!s.links.has(i))
+   if(!id){send(conn,{full:true});setTimeout(()=>conn.close(),300);return}
+   const entry={conn,pos:null,last:performance.now()}
+   s.links.set(id,entry)
+   conn.on('close',()=>{if(s.links.get(id)===entry)s.links.delete(id)})
+   conn.on('data',p=>{
+    if(!valid(p)){conn.close();return}
+    entry.pos=p;entry.last=performance.now()
+   })
+  })
+ }
+ function tick(s){
+  if(active!==s)return
+  const now=performance.now()
+  if(s.host){
+   const rows=[[0,position()]]
+   for(const [id,entry] of s.links){
+    if(now-entry.last>15000||!entry.conn.open){s.links.delete(id);entry.conn.close();continue}
+    rows.push([id,entry.pos])
+   }
+   if(s.links.size||s.others.size)receive(s,rows)
+   for(const [id,{conn}] of s.links)send(conn,{id,rows})
+  }else if(s.conn?.open){
+   if(s.slot!=null&&now-s.last>15000){reset('Host stopped responding. Join again.');return}
+   send(s.conn,position())
+  }
+ }
+ async function start(host){
+  if(active)return
+  const value=host?Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>alphabet[v%32]).join(''):
+   code.value.toUpperCase().replace(/[\s-]/g,'')
+  if(value.length!==12||[...value].some(ch=>!alphabet.includes(ch))){
+   status.textContent='Enter the 12-character code from your host.';return
+  }
+  const s=active={host,code:value,slot:null,links:new Map(),others:new Map()}
+  const fail=msg=>{if(active===s)reset(msg)}
+  $('friendStart').hidden=true;$('friendLeave').hidden=false;$('friendLeave').textContent='Cancel'
+  code.readOnly=true;status.textContent='Connecting…'
+  s.deadline=setTimeout(()=>fail('Connection timed out. Try again on another network.'),20000)
+  try{
+   const Peer=await loadPeer()
+   if(s!==active)return
+   const key='delhi36-'+value
+   const peer=s.peer=host?new Peer(key):new Peer()
+   peer.on('error',e=>fail(e.type==='peer-unavailable'?'Room unavailable. Check the code and host.':'Could not connect. Please try again.'))
+   peer.on('disconnected',()=>fail('Disconnected. Create or join a room again.'))
+   peer.on('connection',conn=>accept(s,conn))
+   peer.on('open',()=>{
+    if(s!==active)return
+    s.timer=setInterval(()=>tick(s),100)
+    if(host){ready(s,0);return}
+    const conn=s.conn=peer.connect(key,{label:'delhi36',serialization:'json',reliable:true})
+    conn.on('close',()=>fail('Room closed.'))
+    conn.on('error',()=>fail('Connection lost. Please rejoin.'))
+    conn.on('data',packet=>{
+     if(active!==s)return
+     if(packet?.full){fail('Room full. Four players maximum.');return}
+     const {id,rows}=packet||{}
+     if(![1,2,3].includes(id)||!Array.isArray(rows)||rows.length>4||
+        !rows.every(row=>Array.isArray(row)&&row.length===2&&[0,1,2,3].includes(row[0])&&valid(row[1]))||
+        !rows.some(r=>r[0]===0)||!rows.some(r=>r[0]===id))return
+     if(s.slot===null)ready(s,id)
+     if(s.slot!==id)return
+     s.last=performance.now();receive(s,rows)
+    })
+   })
+  }catch{fail('Multiplayer unavailable. Check your connection. Solo play still works.')}
+ }
+ $('friendCreate').onclick=()=>start(true)
+ $('friendJoin').onclick=()=>start(false)
+ $('friendLeave').onclick=()=>reset('Room left. Playing solo.')
+ $('friendCopy').onclick=async()=>{
+  const s=active
+  if(!s)return
+  try{await navigator.clipboard.writeText(s.code);if(s===active)status.textContent='Code copied. Share privately.'}
+  catch{code.focus();code.select();code.setSelectionRange(0,code.value.length);status.textContent='Copy the selected code.'}
+ }
+ addEventListener('pagehide',()=>{if(active)reset('Room left.')})
+ return function paintFriends(W,H,ox,oy,scale){
+  if(!active||room||journey)return
+  const now=performance.now()
+  for(const [id,{pos,from,t}] of active.others){
+   if(!pos)continue
+   const k=Math.min(1,(now-t)/100)
+   const x=(from[0]+(pos[0]-from[0])*k)*scale+ox,y=(from[1]+(pos[1]-from[1])*k)*scale+oy
+   if(x< -25||x>W+25||y< -25||y>H+45)continue
+   const [, ,mode,dir,a,moving]=pos
+   c.save()
+   if(map){oval(x,y,7,7,ink);oval(x,y,5,5,colors[id])}
+   else if(mode==='walk')kid(x,y,dir,moving?1+Math.floor(time*7)%2:0,colors[id])
+   else if(mode==='cycle')cyclist(x,y,dir,moving?time*9:0,colors[id])
+   else vehicle(x,y,a,mode==='auto'?'erick':mode,id,sceneLight()[0])
+   const top=y-(map?17:36)
+   sign(x,top,names[id],ink,map?50:36,map?11:8)
+   box(x-(map?25:18),top+5,map?50:36,2,colors[id])
+   c.restore()
+  }
+ }
+}
+
+const paintFriends=friends36()
 function draw(t){
  let dt=Math.max(0,Math.min(.08,(t-last)/1000));last=t;time=t/1000;requestAnimationFrame(draw)
  if(journey){rideScene(t);return}
@@ -4596,6 +4805,7 @@ function draw(t){
   if(!map){streetLife(W,H,ox,oy);pathInk(ox,oy)}
   if(map)atlas(W,H,ox,oy,s)
   else if(namesOn)labels(W,H,ox,oy,s)
+  paintFriends(W,H,ox,oy,s)
   if(pin&&!map){let x=pin[0]*s+ox,y=pin[1]*s+oy;oval(x,y,5,5,ink);oval(x,y,4,4,'#ffca36')}
  }
  if(map){

@@ -6,6 +6,14 @@
 
 Run `node scripts/publish.cjs` to build the static site in `dist/`. Serve that directory over HTTP to test the compressed map and directory. Vercel runs this build on deployment. Plain JSON remains available for browsers without gzip decoding. Run `node scripts/contact30.cjs` from the project root to check movement.
 
+### Play with friends
+
+Open **Travel → Play with friends → Create room**. Share the 12-character code privately. Up to three friends can enter it under **Join room**. Close Travel to resume exploring. Use **Find on map** to pin a friend's current spot and **Go here** to meet there. Map markers move live, while meeting pins stay where you placed them.
+
+The host must stay online. Refreshing or closing the host page ends the room. Players in interiors or riding the Metro appear away. Traffic, time settings and vehicles remain local to each player. Only share the code with people you trust. Anyone with it can join, and WebRTC connections can reveal IP addresses. No device GPS, camera, microphone or chat is used.
+
+Multiplayer loads PeerJS 1.5.4 from jsDelivr on demand and uses PeerJS cloud signaling. Some networks block direct connections. Solo play works without the multiplayer service. Use HTTPS or localhost. Test room behavior with `node scripts/friends36.cjs`.
+
 ### Getting around
 
 Open **Travel** to choose a vehicle. Steer with the arrow keys, WASD or the joystick. Use the **Car speed** slider in Travel or press `[` and `]` while driving to adjust the maximum speed from 25% to 150%. The browser remembers your setting. Buildings block movement. You can cross trees, compound walls, water and traffic. The map boundary still applies.

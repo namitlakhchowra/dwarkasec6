@@ -2658,7 +2658,7 @@ function resize(){
  // Keep movement, tapping and zoom in world pixels. Scale the backing store separately.
  logicalW=w;logicalH=h
  const high=prefs.detail23==='high',area=w*h
- resolution23=!map&&prefs.detail23!=='light'&&area<=(high?1600000:touchUI()?315000:800000)&&Math.max(w,h)<=2048?2:1
+ resolution23=map?(window.devicePixelRatio>=1.5&&area<=1200000?2:1):prefs.detail23!=='light'&&area<=(high?1600000:touchUI()?315000:800000)&&Math.max(w,h)<=2048?2:1
  if(canvas.width!==w*resolution23)canvas.width=w*resolution23
  if(canvas.height!==h*resolution23)canvas.height=h*resolution23
  ctx.setTransform(resolution23,0,0,resolution23,0,0)
@@ -3269,7 +3269,7 @@ function showRows(){
 }
 // Neighbourhood atlas. Keep an overview underneath until local imagery is ready.
 const sheets27=new Map()
-let names27=null,loading27=false
+let names27=null,loading27=false,vectorFallback38=false
 function neighbourhood27(W,H,ox,oy,s){
  if(s<.052)return
  const d=4096,l=Math.floor(-ox/s/d),r=Math.floor((W-ox)/s/d)
@@ -3280,12 +3280,13 @@ function neighbourhood27(W,H,ox,oy,s){
   loading27=true
   fetch('atlas27/index.json').then(r=>r.json()).then(v=>{names27=v;dirty=true}).catch(()=>{loading27=false})
  }
+ let ready=true
  c.imageSmoothingEnabled=true
  for(let j=t;j<=b;j++)for(let i=l;i<=r;i++){
   const id=i+'_'+j
   if(!atlasKeys27.has(id))continue
   let entry=sheets27.get(id)
-  if(!entry){
+  if(!entry||entry.retry<=performance.now()){
    entry={};sheets27.set(id,entry)
    const img=new Image();img.decoding='async'
    img.onload=()=>{entry.img=img;if(map)dirty=true}
@@ -3293,11 +3294,13 @@ function neighbourhood27(W,H,ox,oy,s){
    img.src='atlas27/'+id+'.webp'
   }
   sheets27.delete(id)
-  if(!entry.retry||entry.retry>performance.now())sheets27.set(id,entry)
+  sheets27.set(id,entry)
   if(entry.img)c.drawImage(entry.img,i*d,j*d,d,d)
+  else ready=false
  }
  while(sheets27.size>cap)sheets27.delete(sheets27.keys().next().value)
  c.imageSmoothingEnabled=false
+ return ready
 }
 function streetNames27(W,H,ox,oy,s,used,named){
  if(!names27||s<.09||s>=.66)return
@@ -3318,49 +3321,130 @@ function streetNames27(W,H,ox,oy,s,used,named){
  }
  c.restore()
 }
-let network37=null,loadingNetwork37=false
-async function loadNetwork37(){
- if(network37||loadingNetwork37||!packedSite)return
- loadingNetwork37=true
- try{
-  const res=await fetch('network37.json',{priority:'low'})
-  if(!res.ok)return
-  network37=(await res.json()).map(([type,path,name])=>({type,path,name,bbox:bounds(path)}))
-  dirty=true
- }catch{ /* The base atlas is still available offline. */ }
- finally{loadingNetwork37=false}
+let network38=null,loading38=false
+const tileCache38=new Map()
+function features38(rows){
+ return rows.map(([type,path,name])=>{
+  const bbox=bounds(path)
+  return {type,path,name,bbox,size:Math.max(bbox[2]-bbox[0],bbox[3]-bbox[1])}
+ })
 }
-function networkLayer37(W,H,ox,oy,s,used,named){
- if(!network37||s>.085)return
- const groups={river:[],primary:[],trunk:[],motorway:[]}
- for(const item of network37){
-  const [l,t,r,b]=item.bbox
-  if(r*s+ox<0||l*s+ox>W||b*s+oy<0||t*s+oy>H)continue
-  if(item.type==='primary'&&s<.01)continue
-  groups[item.type].push(item)
+async function loadNetwork38(){
+ if(network38||loading38||!packedSite)return
+ loading38=true
+ try{
+  const [rows,keys,extent]=await loadJSON('network38')
+  network38={base:features38(rows),keys:new Set(keys),extent}
+  dirty=true
+ }catch{loadOverview()}
+ finally{loading38=false}
+}
+function streetTile38(key){
+ if(!network38.keys.has(key))return []
+ let entry=tileCache38.get(key)
+ if(!entry||entry.retry<performance.now()){
+  entry={items:[]}
+  fetch('streets38/'+key+'.json',{priority:'low'}).then(r=>{
+   if(!r.ok)throw Error('Street tile')
+   return r.json()
+  }).then(rows=>{entry.items=features38(rows);if(map)dirty=true})
+   .catch(()=>{entry.retry=performance.now()+10000})
  }
- c.save();c.translate(ox,oy);c.scale(s,s);outline(cityLine);c.clip()
- for(const {path} of groups.river)if(path.length>2)paint(path,'#67b9d8')
+ tileCache38.delete(key);tileCache38.set(key,entry)
+ while(tileCache38.size>24)tileCache38.delete(tileCache38.keys().next().value)
+ return entry.items
+}
+const land38={farmland:'#e4e9cc',meadow:'#d2e5b8',housing:'#e7e4de',yard:'#dad8dc',industrial:'#dbd5df',commercial:'#f5e1cb',market:'#f8deb9',school:'#f4e7cc',hospital:'#f8dbdc',wood:'#99caa6',park:'#b8dfae',grass:'#c7e6b9',wetland:'#aed9cb',water:'#85c9eb',apron:'#cdcfd4'}
+const roads38={
+ residential:[.034,1,'#fff','#dbd8d2'],tertiary:[.023,1.5,'#fff','#d7d3cb'],
+ link:[.023,1.3,'#fff5d4','#dfcda3'],secondary:[.008,1.9,'#fffdf7','#cec6b8'],
+ primary:[0,2.5,'#ffe4a1','#d1ac69'],trunk:[0,3.3,'#ffd082','#c69655'],motorway:[0,4,'#ffad75','#cf875a']
+}
+function vector38(W,H,ox,oy,s){
+ if(!network38||!vectorFallback38)return []
+ const {base,extent:d}=network38,groups=Object.create(null)
+ const left=-ox/s,top=-oy/s,right=(W-ox)/s,bottom=(H-oy)/s
+ function collect(items){
+  for(const item of items){
+   const {type,bbox:[l,t,r,b],size}=item
+   if(r<left||b<top||l>right||t>bottom)continue
+   if(type in land38&&size*s<2.5||roads38[type]?.[0]>s)continue
+   ;(groups[type]??=[]).push(item)
+  }
+ }
+ collect(base)
+ if(s>=.023){
+  const x0=Math.floor(left/d),x1=Math.floor(right/d),y0=Math.floor(top/d),y1=Math.floor(bottom/d)
+  if((x1-x0+1)*(y1-y0+1)<=20)
+   for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)collect(streetTile38(i+'_'+j))
+ }
+ c.save();c.translate(ox,oy);c.scale(s,s)
+ outline(cityLine);c.clip()
+ c.fillStyle='#f3efe6';c.fillRect(left,top,W/s,H/s)
+ for(const [kind,color] of Object.entries(land38))for(const {path} of groups[kind]||[])paint(path,color)
  c.lineCap='round';c.lineJoin='round'
- const roads=[...groups.primary,...groups.trunk,...groups.motorway]
- for(const layer of [0,1])for(const {path,type} of roads){
-  const size=(type==='primary'?1:type==='trunk'?1.7:2.3)*Math.min(1.65,.55+s*22)
-  stroke(path,(size+(layer?0:1.25))/s,layer?(type==='primary'?'#fff7db':type==='trunk'?'#ffdc8e':'#ffba74'):'#8c765c99')
+ function lines(type,w,color,dash=[]){
+  if(!groups[type])return
+  c.beginPath()
+  for(const {path} of groups[type]){
+   c.moveTo(...path[0])
+   for(let i=1;i<path.length;i++)c.lineTo(...path[i])
+  }
+  c.setLineDash(dash.map(n=>n/s));c.lineWidth=w/s;c.strokeStyle=color;c.stroke()
+ }
+ lines('stream',Math.max(.65,s*19),'#82c5e7')
+ for(const {path,name} of groups.stream||[])if(/yamuna river/i.test(name))stroke(path,Math.max(2.2/s,44),'#85c9eb')
+ if(s>.009){
+  lines('rail17',1.65,'#a09ba3');lines('rail17',.85,'#fff',[4,4])
+  lines('taxiway',Math.max(1,s*30),'#aab0b6')
+ }
+ lines('runway',Math.max(1.6,s*110),'#888f9a')
+ if(s>.018)lines('runway',.9,'#fff',[6,5])
+ c.setLineDash([])
+ const width=Math.min(2,.37+20*s)
+ for(const casing of [true,false])for(const [type,[,w,fill,edge]] of Object.entries(roads38)){
+  if(type==='residential'&&casing&&s<.05)continue
+  lines(type,w*width+(casing?Math.min(1.4,width):0),casing?edge:fill)
  }
  c.restore()
- if(s<.019)return
- c.save();c.font='bold 11px system-ui';c.lineWidth=3;c.strokeStyle='#fff8de';c.fillStyle='#594124'
- c.textAlign='center';c.textBaseline='middle'
- for(const {path,name} of roads.reverse()){
-  if(!name||named.has(name))continue
+ c.save();c.translate(ox,oy);c.scale(s,s);stroke(cityLine,1.5/s,'#67847d');c.restore()
+ return ['stream','trunk','motorway','primary','secondary','tertiary','park','wood','water'].flatMap(type=>groups[type]||[])
+}
+function names38(items,W,H,ox,oy,s,used,named){
+ c.save();c.textAlign='center';c.textBaseline='middle';c.lineWidth=3;c.lineJoin='round'
+ for(const item of items){
+  const {type,path,size}=item
+  const water=type==='stream'||type==='water',area=type in land38
+  const name=/yamuna river/i.test(item.name)?'Yamuna River':item.name
+  if(!name||named.has(name)||size*s<40||s<.013&&name!=='Yamuna River')continue
+  c.font=water?'italic 600 13px system-ui':'600 11px system-ui'
   const length=c.measureText(name).width
-  const lane=laneInfo(['avenue',path])
-  if(length+20>lane.total*s)continue
-  const [u,v,a]=along(lane,lane.total/2),x=u*s+ox,y=v*s+oy
-  const w=Math.abs(Math.cos(a)*length)+24,h=Math.abs(Math.sin(a)*length)+24
-  if(x<w/2||x>W-w/2||y<h/2||y>H-h/2||used.some(([m,k,p,q])=>Math.abs(x-m)<(p+w)/2&&Math.abs(y-k)<(q+h)/2))continue
-  c.save();c.translate(x,y);c.rotate(Math.cos(a)<0?a+Math.PI:a);c.strokeText(name,0,0);c.fillText(name,0,0);c.restore()
-  named.add(name);used.push([x,y,w,h])
+  if(length>195||size*s<length*.8)continue
+  const lane=laneInfo(item.motion38??=['line',path])
+  if(lane.total*s<length+18)continue
+  for(const f of [.5,.25,.75]){
+   const d=lane.total*f,[u,v,a]=along(lane,d),x=u*s+ox,y=v*s+oy
+   let angle=area?0:a
+   if(area){
+    const [l,t,r,b]=item.bbox
+    if((r-l)*s<length+10||(b-t)*s<25)break
+    if(f!==.5)break
+   }else{
+    const half=length/(2*s)
+    if(d<half||d+half>lane.total)continue
+    const [x1,y1]=along(lane,d-half),[x2,y2]=along(lane,d+half)
+    if(Math.hypot(x2-x1,y2-y1)*s<length*.94)continue
+    angle=Math.atan2(y2-y1,x2-x1)
+   }
+   const tx=area?(item.bbox[0]+item.bbox[2])*s/2+ox:x,ty=area?(item.bbox[1]+item.bbox[3])*s/2+oy:y
+   if(area&&!inside((tx-ox)/s,(ty-oy)/s,path))break
+   const w=Math.abs(Math.cos(angle)*length)+22,h=Math.abs(Math.sin(angle)*length)+21
+   if(tx<w/2||tx>W-w/2||ty<h/2||ty>H-h/2||used.some(([m,k,p,q])=>Math.abs(tx-m)<(p+w)/2&&Math.abs(ty-k)<(q+h)/2))continue
+   c.save();c.translate(tx,ty);c.rotate(Math.cos(angle)<0?angle+Math.PI:angle)
+   c.strokeStyle=water?'#e3f7ff':'#fffdf6';c.fillStyle=water?'#176693':area?'#28653e':'#65523b'
+   c.strokeText(name,0,0);c.fillText(name,0,0);c.restore()
+   named.add(name);used.push([tx,ty,w,h]);break
+  }
  }
  c.restore()
 }
@@ -3405,7 +3489,7 @@ function scaleBar37(W,H,s){
 function atlas(W,H,ox,oy,s){
  hits=[]
  let used=[],frame=mapFrame(),filtered=group!=='All'||$('search').value.trim()
- if(!filtered)networkLayer37(W,H,ox,oy,s,used,new Set())
+ const vectorItems=vector38(W,H,ox,oy,s)
  if(group==='Metro'){
   railOverlay28(W,H,ox,oy,s)
   if(s<.038&&!$('search').value.trim()&&rails28.length){
@@ -3434,12 +3518,15 @@ function atlas(W,H,ox,oy,s){
  if(pin){rows=rows.filter(v=>v.p!==pin);rows.unshift(describe(pin))}
  const broad=group==='All'&&s<.26&&(!filtered||/^(sector )?\d+$/.test(words($('search').value)))
  let dotCells=new Set(),named=new Set()
+ used.push([player.x*s+ox,player.y*s+oy,19,19],[W-68,H-(pin?94:38),112,32])
  c.textAlign='center';c.font='bold 12px system-ui'
  for(let {p,id,landmark} of rows){
   let x=Math.round(p[0]*s+ox),y=Math.round(p[1]*s+oy),sector=id==='Sectors',hot=p===pin,compact=sector&&s<.095&&!hot
   let name=p[2]===maitName?'MAIT':compact?p[2].slice(7):p[2].replace('Netaji Subhas University of Technology (NSUT)','NSUT').replace('Guru Gobind Singh Indraprastha University','GGSIPU').replace(' Metro','')
   if(!hot&&named.has(name)&&(id==='Metro'||!filtered))continue
   let col=hot?'#ffcb61':landmark?'#99511e':sector?'#23394e':groups[id][0],short=!hot&&!landmark&&!sector&&!filtered&&s<.075&&!(s<.016&&(p[4]==='locality'||landmark))
+  const plain=!hot&&!compact&&!short&&s<.66
+  c.font=plain&&landmark?'bold 13px system-ui':'bold 12px system-ui'
   let w=short?15:compact?23:Math.min(200,Math.ceil(c.measureText(name).width)+16),h=short?15:21
   if(!hot&&!filtered&&(x+w/2<0||x-w/2>W||y+h/2<0||y-h/2>H))continue
   let tx=x,ty=y,found=false
@@ -3463,16 +3550,24 @@ function atlas(W,H,ox,oy,s){
   }
   named.add(name);used.push([tx,ty,w,h]);hits.push([tx,ty,w,h,p])
   if(tx!==x||ty!==y){stroke([[x,y],[tx,ty]],1.5,col);if(landmark)oval(x,y,3,3,col)}
+  if(plain){
+   c.save();c.lineJoin='round';c.lineWidth=3.8;c.strokeStyle='#fffffc'
+   c.fillStyle=p[4]==='locality'?'#314d61':id==='Areas'?'#804122':col
+   c.strokeText(name,tx,ty+4,w-5);c.fillText(name,tx,ty+4,w-5)
+   c.restore()
+   continue
+  }
   c.beginPath();roundedPath(tx-w/2,ty-h/2,w,h,short?8:6);c.fillStyle=col;c.fill();c.lineWidth=1.4;c.strokeStyle='#fff8e7';c.stroke()
   c.fillStyle=hot?ink:'#fff';c.fillText(short?groups[id][1]:name,tx,ty+4,w-5)
  }
- if(!filtered){streetNames27(W,H,ox,oy,s,used,named);localNames37(W,H,ox,oy,s,used,named)}
+ names38(vectorItems,W,H,ox,oy,s,used,named)
+ if(!filtered){if(!vectorFallback38)streetNames27(W,H,ox,oy,s,used,named);localNames37(W,H,ox,oy,s,used,named)}
 }
 $('creditsBtn').onclick=()=>{resetTouches();$('credits').showModal()}
 $('dismissCredits').onclick=()=>$('credits').close()
 function toggle(){
  if(room)return
- if(!map&&delhiOnline){loadOverview();loadNetwork37()}
+ if(!map&&delhiOnline){if(!packedSite)loadOverview();loadNetwork38()}
  resetTouches();sheet(false);map=!map;if(!map)sheets27.clear();$('roam').hidden=map;$('enter').hidden=true;keys={};drag=null
  for(let id of ['panel','tools','info'])$(id).hidden=!map
  $('pad').hidden=map;$('msg').hidden=map;$('mapBtn').textContent=(map?'Back':'Map')+(touchUI()?'':' [M]')
@@ -4624,13 +4719,23 @@ function delhiView(W,H,ox,oy,s){
  const top=Math.floor(-oy/s/cell),bottom=Math.floor((H-oy)/s/cell)
  let complete=!far
  for(let j=top;complete&&j<=bottom;j++)for(let i=left;i<=right;i++)if(!cache.has(j*1000+i)&&!quick26.has(j*1000+i)&&!images.get(j*1000+i)?.image){complete=false;break}
+ vectorFallback38=false
+ if(map&&network38&&s<=.25){
+  // Keep streets in place until every visible neighbourhood sheet is ready.
+  vectorFallback38=s<=.09||!neighbourhood27(W,H,ox,oy,s)
+  c.restore();return
+ }
+ if(map&&!delhiPreview){
+  paint(cityLine,'#eae7db')
+  if(s>.25||!loading38)loadOverview()
+ }
  if(!complete&&delhiPreview){
   const l=Math.max(west,-ox/s),t=Math.max(north,-oy/s),r=Math.min(west+spanX,(W-ox)/s),b=Math.min(north+spanY,(H-oy)/s)
   if(r>l&&b>t){
    const u=delhiPreview.width/spanX,v=delhiPreview.height/spanY
    c.imageSmoothingEnabled=true;c.drawImage(delhiPreview,(l-west)*u,(t-north)*v,(r-l)*u,(b-t)*v,l,t,r-l,b-t);c.imageSmoothingEnabled=false
   }
- }else if(!complete&&mini)c.drawImage(mini,-11700,-7000,18000,25200)
+ }else if(!map&&!complete&&mini)c.drawImage(mini,-11700,-7000,18000,25200)
  if(far)neighbourhood27(W,H,ox,oy,s)
  if(!far){
   const radius=Math.max(W,H)/2/s+500,scale=tileScale23()

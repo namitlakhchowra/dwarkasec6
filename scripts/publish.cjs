@@ -28,27 +28,59 @@ html=html.replace('const packedSite=false','const packedSite=true')
  .replace('</script>','})().catch(loadFailure)\n</script>')
 fs.writeFileSync(path.join(out,'index.html'),html)
 
-// Small overview layer from the project's own mapped arterials and Yamuna polygons.
-// Keep it out of the startup bundle. The map requests it on first use.
-const network=new Map()
+// Build a city overview and separate local street tiles from the existing OSM extract.
+const base=[],seen=new Set(),tiles=new Map(),extent=16384
+const areas=new Set(['housing','yard','park','wood','wetland','water','meadow','farmland','industrial','commercial','school','hospital','market','apron','grass'])
+const lines=new Set(['stream','rail17','runway','taxiway'])
 function indexRoads(features){
  for(const [kind,points,name,tags] of features){
-  const type=kind==='water'&&/yamuna/i.test(name)?'river':
-   kind==='avenue'&&['primary','trunk','motorway'].includes(tags?.highway)?tags.highway:null
-  if(!type||points.length<2)continue
-  const id=type+':'+points[0]+'|'+points[points.length-1]+'|'+points.length+'|'+points[Math.floor(points.length/2)]
-  if(network.has(id))continue
-  const line=[points[0]]
-  for(let i=1;i<points.length-1;i++){
-   const [x,y]=line[line.length-1]
-   if(Math.hypot(points[i][0]-x,points[i][1]-y)>38)line.push(points[i])
+  let type=kind
+  if(kind==='avenue'||kind==='street'){
+   type=tags?.highway||(kind==='avenue'?'primary':'residential')
+   if(!['motorway','trunk','primary','secondary','tertiary'].includes(type))type=type.endsWith('_link')?'link':'residential'
+  }else if(!areas.has(kind)&&!lines.has(kind))continue
+  if(points.length<2)continue
+  const area=areas.has(type),local=type==='residential'||type==='tertiary'||type==='link'||type==='taxiway'
+  let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity
+  for(const [x,y] of points){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+  const size=Math.max(b-t,r-l)
+  if(area&&(points.length<3||size<130)||type==='residential'&&size<70)continue
+  const id=type+':'+points[0]+'|'+points.at(-1)+'|'+points.length+'|'+points[points.length>>1]
+  if(seen.has(id))continue
+  seen.add(id)
+  // Simplify by distance to the chord, preserving bends, ring closures and junctions.
+  const path=[points[0]],tolerance=local?5:area?16:8
+  function section(i,j){
+   const [x,y]=points[i],u=points[j][0]-x,v=points[j][1]-y
+   let best=tolerance*tolerance,cut=-1
+   for(let k=i+1;k<j;k++){
+    const dx=points[k][0]-x,dy=points[k][1]-y
+    const m=Math.max(0,Math.min(1,(dx*u+dy*v)/(u*u+v*v||1)))
+    const d=(dx-m*u)**2+(dy-m*v)**2
+    if(d>best){best=d;cut=k}
+   }
+   if(cut<0)path.push(points[j])
+   else{section(i,cut);section(cut,j)}
   }
-  line.push(points[points.length-1])
-  network.set(id,[type,line,typeof name==='string'?name:''])
+  section(0,points.length-1)
+  if(area&&path.length<3)continue
+  const item=[type,path,typeof name==='string'?name:'']
+  if(!local){base.push(item);continue}
+  for(let i=Math.floor(l/extent);i<=Math.floor(r/extent);i++)
+   for(let j=Math.floor(t/extent);j<=Math.floor(b/extent);j++){
+    const key=i+'_'+j
+    if(!tiles.has(key))tiles.set(key,[])
+    tiles.get(key).push(item)
+   }
  }
 }
 indexRoads(data[0][2])
-for(const key of JSON.parse(fs.readFileSync('delhi16/manifest.json'))[2]){
+for(const key of JSON.parse(fs.readFileSync('delhi16/manifest.json'))[2])
  indexRoads(JSON.parse(fs.readFileSync('delhi16/'+key+'.json')))
-}
-fs.writeFileSync(path.join(out,'network37.json'),JSON.stringify([...network.values()]))
+for(const file of fs.readdirSync('detail17').filter(n=>/^-?\d+_-?\d+\.json$/.test(n)))
+ indexRoads(JSON.parse(fs.readFileSync('detail17/'+file)))
+fs.mkdirSync(path.join(out,'streets38'),{recursive:true})
+for(const [key,items] of tiles)fs.writeFileSync(path.join(out,'streets38',key+'.json'),JSON.stringify(items))
+const overview=Buffer.from(JSON.stringify([base,Array.from(tiles.keys()),extent]))
+fs.writeFileSync(path.join(out,'network38.json'),overview)
+pack('network38',overview)

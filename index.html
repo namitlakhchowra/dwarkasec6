@@ -119,6 +119,15 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
 :is(#travel,#inspect,#journey),:is(#travel,#inspect,#journey) *{touch-action:pan-y}
 :is(#travel,#inspect,#journey)::backdrop{background:#061b2baf}
 :is(#travel,#inspect,#journey) button,#travel select,#earth14{font:600 14px system-ui;padding:9px 10px;min-height:40px;border-radius:10px;border:1px solid #63849a;background:#24465b;color:#fff5e3;box-shadow:none;text-decoration:none}
+#race37{width:min(96vw,950px);padding:12px;border-radius:16px;background:#102738;color:#fff6de;border:1px solid #779798;font:600 14px system-ui;max-height:98dvh;overflow:auto}
+#race37::backdrop{background:#071b2af5}
+#track37{display:block;width:min(100%,max(180px,calc((100dvh - 150px)*1.565)));height:auto;margin:8px auto;touch-action:none;border-radius:8px}
+.raceTop{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#raceHint37{flex:1 1 145px;color:#c8e4df;font-size:12px}
+#lap37{color:#ffd374;font-variant-numeric:tabular-nums}
+#race37 button{font:600 13px system-ui;box-shadow:none}
+#trials37{margin:10px 0;padding:11px;background:#26465a;border-radius:10px}
+#trials37 summary{cursor:pointer;color:#ffe1a0;font-weight:700}
 #friends{margin:12px 0;padding:10px;background:#102738;border:1px solid #547588;border-radius:12px}
 #friends summary{cursor:pointer;color:#ffda86;line-height:26px;font-weight:700}
 #friends #friendCode{user-select:text;-webkit-user-select:text;touch-action:auto;box-sizing:border-box;border:1px solid #779798;border-radius:8px;padding:10px;background:#213f52;color:#fff;letter-spacing:1px;font:bold 16px monospace;min-width:0;width:100%;text-transform:uppercase}
@@ -251,6 +260,11 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
  <label>Minimap<input type="checkbox" id="miniOn" checked></label>
 
 </dialog>
+<dialog id="race37" aria-labelledby="course37">
+ <div class="raceTop"><strong id="course37"></strong><span id="lap37"></span></div>
+ <canvas id="track37" width="1080" height="690" aria-label="Circuit. Drag in the direction to drive."></canvas>
+ <div class="raceTop"><span id="raceHint37"></span><button id="retry37">Restart</button><button id="exit37">Exit</button></div>
+</dialog>
 <dialog id="travel">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2>Get around</h2>
@@ -264,6 +278,11 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
   <div id="friendList"></div>
   <small>Share codes only with trusted friends. Direct connections may reveal your IP address. Only game positions and movement are shared. The host must keep the game open.</small>
  </details>
+ <details id="trials37">
+  <summary>Time trials · Closed circuits</summary>
+  <p>One lap. Pass all 11 gates in order. Each barrier hit adds a second. Times are saved on this device.</p>
+  <button id="raceA37">Garden Loop</button> <button id="raceB37">River Chicane</button>
+ </details>
  <div id="vehicles"></div>
  <label for="carSpeed">Car speed <output id="speedValue" for="carSpeed">100%</output></label>
  <input type="range" id="carSpeed" min="25" max="150" step="5" value="100" aria-describedby="speedHint">
@@ -271,6 +290,7 @@ body:has(#panel:not([hidden])) #mapBtn{margin-left:auto}
  <p>Use arrow keys, WASD or the joystick. Only buildings block your path. You can cross trees, walls and water.</p>
  <label>Traffic<select id="density"><option value="auto">Delhi time</option><option value="peak">Rush hour</option><option value="quiet">Off-peak</option></select></label>
  <h3>Metro</h3>
+ <button id="watch37" hidden>Find a passing train</button>
  <p id="stationHint"></p>
  <div id="metroTrip" hidden>
  <label>Board at<select id="origin" disabled></select></label>
@@ -2985,21 +3005,72 @@ function isPeak(){
  const h=(Date.now()/60000+330)%1440/60
  return prefs.density==='peak'||prefs.density==='auto'&&((h>=8&&h<11)||(h>=17&&h<20))
 }
-function phaseAt(x,y){return (time+Math.abs(x+y)%13)%14}
+// Adjacent stop lines at a junction share an offset. Cross traffic has its own phase.
+function junctions37(points){
+ const cells=new Map()
+ for(const p of points){
+  const [x,y]=p,i=Math.floor(x/90),j=Math.floor(y/90)
+  let origin=null,best=90
+  for(let u=i-1;u<=i+1;u++)for(let v=j-1;v<=j+1;v++)
+   for(const q of cells.get(u+','+v)||[]){
+    const d=Math.hypot(q[0]-x,q[1]-y)
+    if(d<best){origin=q;best=d}
+   }
+  if(!origin){
+   const key=i+','+j
+   if(!cells.has(key))cells.set(key,[])
+   cells.get(key).push(p);origin=p
+  }
+  p.offset37=Math.abs(origin[0]*7+origin[1]*13)%32
+ }
+}
+function signal37(point,axis,now=time){
+ const t=(now+point.offset37+axis*16)%32
+ // Twelve seconds of green, three amber, then one second of clearance.
+ return t<12?[2,Math.ceil(12-t)]:t<15?[1,Math.ceil(15-t)]:[0,Math.ceil(32-t)]
+}
 function redLines(f,l){
- if(l.lights)return l.lights
- l.lights=[]
- for(let [x,y]of onScreen25(signals,f.r-f.l,f.b-f.t,-f.l,-f.t)){
+ if(l.lights&&l.signalCount===signals.length)return l.lights
+ l.lights=[];l.signalCount=signals.length
+ if(roadLevel(f)!==0)return l.lights
+ for(const point of onScreen25(signals,f.r-f.l,f.b-f.t,-f.l,-f.t)){
+  const [x,y]=point
   if(x<f.l-24||x>f.r+24||y<f.t-24||y>f.b+24)continue
-  let best=25,at
+  let best=25,at,axis
   for(let s of l.segments){
    let m=Math.min(s.end-s.start,Math.max(0,(x-s.x)*s.u+(y-s.y)*s.v))
    let d=Math.hypot(x-s.x-m*s.u,y-s.y-m*s.v)
-   if(d<best){best=d;at=s.start+m}
+   if(d<best){best=d;at=s.start+m;axis=Number(Math.abs(s.v)>Math.abs(s.u))}
   }
-  if(at!=null)l.lights.push([at,x,y])
+  if(at!=null)l.lights.push([at,point,axis])
  }
  return l.lights
+}
+function signalHeads37(point,roads,night){
+ const [x,y]=point
+ let mask=0
+ for(const f of roads){
+  if(!['street','avenue','lane'].includes(f[0])||x<f.l-25||y<f.t-25||x>f.r+25||y>f.b+25)continue
+  for(const [,p,axis] of redLines(f,laneInfo(f)))if(p===point)mask|=1<<axis
+ }
+ if(!mask)return
+ for(const axis of [0,1]){
+  if(!(mask&(1<<axis)))continue
+  const [color,left]=signal37(point,axis),lamp=['#ff534e','#ffba37','#4bfc97'][color]
+  const u=x+(axis?-11:11),v=y+(axis?10:-10)
+  box(u-1,v-22,2,23,'#364657');box(u-5,v-30,10,23,'#10212d')
+  for(let i=0;i<3;i++){
+   if(i===color&&night>.15)oval(u,v-26+i*6,6,6,lamp+'40')
+   oval(u,v-26+i*6,2.2,2.2,i===color?lamp:'#465960')
+  }
+  c.save();c.fillStyle=lamp;c.textAlign='center';c.font='bold 8px monospace'
+  box(u-7,v-41,14,11,'#122634');c.fillStyle=lamp;c.fillText(left,u,v-33)
+  c.restore()
+  // Stop bars on the two approaches, aligned with the signal axis.
+  c.save();c.translate(x,y);if(axis)c.rotate(Math.PI/2)
+  box(-13,-8,1.5,8,'#fff6d7bc');box(12,0,1.5,8,'#fff6d7bc')
+  c.restore()
+ }
 }
 function fleet29(f,l,peak){
  if(l.fleet&&l.peak===peak)return
@@ -3041,9 +3112,10 @@ function trafficFlow(f,l,peak){
   const limitSpeed=l.speed29?Math.min(base,l.speed29*2.5/3.6):base
   const speed=limitSpeed*(peak?.64:1)*(type==='bus'?.77:type==='erick'?.59:type==='auto'?.8:.92+car.id%9*.01)
   let limit=last[dir]!=null?last[dir]-r-5:Infinity
-  for(let [s,x,y]of lights){
-   let stop=(dir===1?s:length-s)-r-5
-   if(stop>=d-.01&&(phaseAt(x,y)<6||phaseAt(x,y)>=12))limit=Math.min(limit,stop)
+  for(const [s,point,axis]of lights){
+   const stop=(dir===1?s:length-s)-r-12
+   const color=signal37(point,axis)[0]
+   if(stop>=d-.01&&(color===0||color===1&&stop-d>=car.v*car.v/84))limit=Math.min(limit,stop)
   }
   let exit=null
   if(length-d<62){
@@ -3246,9 +3318,94 @@ function streetNames27(W,H,ox,oy,s,used,named){
  }
  c.restore()
 }
+let network37=null,loadingNetwork37=false
+async function loadNetwork37(){
+ if(network37||loadingNetwork37||!packedSite)return
+ loadingNetwork37=true
+ try{
+  const res=await fetch('network37.json',{priority:'low'})
+  if(!res.ok)return
+  network37=(await res.json()).map(([type,path,name])=>({type,path,name,bbox:bounds(path)}))
+  dirty=true
+ }catch{ /* The base atlas is still available offline. */ }
+ finally{loadingNetwork37=false}
+}
+function networkLayer37(W,H,ox,oy,s,used,named){
+ if(!network37||s>.085)return
+ const groups={river:[],primary:[],trunk:[],motorway:[]}
+ for(const item of network37){
+  const [l,t,r,b]=item.bbox
+  if(r*s+ox<0||l*s+ox>W||b*s+oy<0||t*s+oy>H)continue
+  if(item.type==='primary'&&s<.01)continue
+  groups[item.type].push(item)
+ }
+ c.save();c.translate(ox,oy);c.scale(s,s);outline(cityLine);c.clip()
+ for(const {path} of groups.river)if(path.length>2)paint(path,'#67b9d8')
+ c.lineCap='round';c.lineJoin='round'
+ const roads=[...groups.primary,...groups.trunk,...groups.motorway]
+ for(const layer of [0,1])for(const {path,type} of roads){
+  const size=(type==='primary'?1:type==='trunk'?1.7:2.3)*Math.min(1.65,.55+s*22)
+  stroke(path,(size+(layer?0:1.25))/s,layer?(type==='primary'?'#fff7db':type==='trunk'?'#ffdc8e':'#ffba74'):'#8c765c99')
+ }
+ c.restore()
+ if(s<.019)return
+ c.save();c.font='bold 11px system-ui';c.lineWidth=3;c.strokeStyle='#fff8de';c.fillStyle='#594124'
+ c.textAlign='center';c.textBaseline='middle'
+ for(const {path,name} of roads.reverse()){
+  if(!name||named.has(name))continue
+  const length=c.measureText(name).width
+  const lane=laneInfo(['avenue',path])
+  if(length+20>lane.total*s)continue
+  const [u,v,a]=along(lane,lane.total/2),x=u*s+ox,y=v*s+oy
+  const w=Math.abs(Math.cos(a)*length)+24,h=Math.abs(Math.sin(a)*length)+24
+  if(x<w/2||x>W-w/2||y<h/2||y>H-h/2||used.some(([m,k,p,q])=>Math.abs(x-m)<(p+w)/2&&Math.abs(y-k)<(q+h)/2))continue
+  c.save();c.translate(x,y);c.rotate(Math.cos(a)<0?a+Math.PI:a);c.strokeText(name,0,0);c.fillText(name,0,0);c.restore()
+  named.add(name);used.push([x,y,w,h])
+ }
+ c.restore()
+}
+// Label long, visible road segments using the same geometry as the street view.
+function localNames37(W,H,ox,oy,s,used,named){
+ if(s<.66)return
+ const candidates=[]
+ for(const f of localFeatures(W/s,H/s,ox/s,oy/s)){
+  if(!roadSizes[f[0]]||!f[2]||typeof f[2]!=='string')continue
+  for(const seg of laneInfo(f).segments){
+   const length=(seg.end-seg.start)*s
+   if(length<55)continue
+   const x=seg.x*s+ox+seg.u*length/2,y=seg.y*s+oy+seg.v*length/2
+   if(x<0||y<0||x>W||y>H)continue
+   candidates.push({x,y,length,seg,name:f[2],major:f[0]==='avenue'})
+  }
+ }
+ candidates.sort((a,b)=>b.major-a.major||b.length-a.length)
+ c.save();c.font='600 12px system-ui';c.textAlign='center';c.textBaseline='middle'
+ c.lineWidth=3;c.strokeStyle='#273947';c.fillStyle='#fffbe7';c.lineJoin='round'
+ for(const {x,y,length,seg,name} of candidates){
+  if(named.has(name))continue
+  const size=c.measureText(name).width
+  const w=Math.abs(size*seg.u)+20,h=Math.abs(size*seg.v)+20
+  if(size+14>length||x<w/2||x>W-w/2||y<h/2||y>H-h/2||used.some(([u,v,a,b])=>Math.abs(x-u)<(w+a)/2&&Math.abs(y-v)<(h+b)/2))continue
+  c.save();c.translate(x,y);c.rotate(Math.atan2(seg.v,seg.u)+(seg.u<0?Math.PI:0))
+  c.strokeText(name,0,0);c.fillText(name,0,0);c.restore()
+  named.add(name);used.push([x,y,w,h])
+ }
+ c.restore()
+}
+function scaleBar37(W,H,s){
+ const limit=90/(2.5*s),factor=10**Math.floor(Math.log10(limit))
+ const m=[5,2,1].find(n=>n*factor<=limit)*factor,w=m*2.5*s
+ const x=W-124,y=H-(pin?110:54)
+ c.save();c.translate(x,y);box(0,0,112,32,'#142c42df')
+ c.fillStyle='#fffce4';c.font='bold 11px system-ui';c.textAlign='left'
+ c.fillText(m>=1000?m/1000+' km':m+' m',10,14)
+ box(10,23,w,2,'#fffce4');box(10,19,2,6,'#fffce4');box(10+w-2,19,2,6,'#fffce4')
+ c.restore()
+}
 function atlas(W,H,ox,oy,s){
  hits=[]
  let used=[],frame=mapFrame(),filtered=group!=='All'||$('search').value.trim()
+ if(!filtered)networkLayer37(W,H,ox,oy,s,used,new Set())
  if(group==='Metro'){
   railOverlay28(W,H,ox,oy,s)
   if(s<.038&&!$('search').value.trim()&&rails28.length){
@@ -3309,13 +3466,13 @@ function atlas(W,H,ox,oy,s){
   c.beginPath();roundedPath(tx-w/2,ty-h/2,w,h,short?8:6);c.fillStyle=col;c.fill();c.lineWidth=1.4;c.strokeStyle='#fff8e7';c.stroke()
   c.fillStyle=hot?ink:'#fff';c.fillText(short?groups[id][1]:name,tx,ty+4,w-5)
  }
- if(!filtered)streetNames27(W,H,ox,oy,s,used,named)
+ if(!filtered){streetNames27(W,H,ox,oy,s,used,named);localNames37(W,H,ox,oy,s,used,named)}
 }
 $('creditsBtn').onclick=()=>{resetTouches();$('credits').showModal()}
 $('dismissCredits').onclick=()=>$('credits').close()
 function toggle(){
  if(room)return
- if(!map&&delhiOnline)loadOverview()
+ if(!map&&delhiOnline){loadOverview();loadNetwork37()}
  resetTouches();sheet(false);map=!map;if(!map)sheets27.clear();$('roam').hidden=map;$('enter').hidden=true;keys={};drag=null
  for(let id of ['panel','tools','info'])$(id).hidden=!map
  $('pad').hidden=map;$('msg').hidden=map;$('mapBtn').textContent=(map?'Back':'Map')+(touchUI()?'':' [M]')
@@ -3452,6 +3609,12 @@ canvas.onpointerup=e=>{
 onkeydown=e=>{
  if(!$('loading35').hidden||journey||$('travel').open||$('credits').open||$('settings').open)return
  let k=e.key.toLowerCase()
+ if(race37){
+  if(k==='escape'){e.preventDefault();quit37();return}
+  if(k==='r'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){launch37(race37.index);return}
+  if(k.startsWith('arrow')||['w','a','s','d'].includes(k)){keys[k]=1;e.preventDefault()}
+  return
+ }
  if(k==='escape'&&map){toggle();return}
  if(e.target===$('search')){if(e.key==='Enter'&&shown.length)selectPoint(shown[0].p);return}
  if(k==='m'&&!e.repeat){toggle();return}
@@ -3670,19 +3833,79 @@ function cart(x,y,id){
  for(let j=-11;j<11;j+=6)box(j,-20,3,7,'#fff1ca')
  c.restore()
 }
-function train(l,d,visible){
- for(let j=0;j<4;j++){
-  let u=d-j*51
-  if(u<0||u>l.total)continue
-  let [x,y,a]=along(l,u)
-  if(!visible(x,y))continue
-  if(y>10800&&y<14500&&x>-4400&&x<2000)continue
-  c.save();c.translate(x,y);c.rotate(a)
-  box(-23,-2,48,14,'#13283866')
-  tile(-24,-7,48,14,'#e9e4da');box(-24,4,48,3,stripes28.get(l.track28)||'#67869d')
-  for(let k=-20;k<20;k+=7)box(k,1,5,3,'#324456')
-  for(let k=-14;k<16;k+=20)tile(k,-5,9,3,'#a2adb3')
-  if(!j){box(20,-6,4,11,'#274763');box(23,-4,2,2,'#fffcdc')}
+// Join only unambiguous surface segments on the same line. Never bridge a tunnel.
+const corridors37=[]
+function buildRails37(){
+ const ends=new Map(),used=new Set()
+ const key=(r,p)=>r.ref+':'+p
+ const tracks=rails28.filter(r=>!r.tunnel)
+ for(const r of tracks)for(const p of [r.path[0],r.path[r.path.length-1]]){
+  const k=key(r,p)
+  if(!ends.has(k))ends.set(k,[])
+  ends.get(k).push(r)
+ }
+ corridors37.length=0
+ for(const r of tracks){
+  if(used.has(r))continue
+  used.add(r)
+  const path=r.path.slice()
+  for(let side=0;side<2;side++){
+   path.reverse()
+   for(;;){
+    const last=path[path.length-1],choices=ends.get(key(r,last))
+    if(choices.length!==2)break
+    const next=choices.find(n=>!used.has(n))
+    if(!next)break
+    used.add(next)
+    const more=next.path.slice()
+    if(String(more[0])!==String(last))more.reverse()
+    path.push(...more.slice(1))
+   }
+  }
+  const lane=laneInfo(['metro',path])
+  if(lane.total<60)continue
+  const offset=hashName(String(path[0]))%1450
+  // Keep train spacing continuous while drawing only nearby sections of long viaducts.
+  const sections=[]
+  for(let i=0;i<path.length-1;i+=32){
+   const part=path.slice(i,i+33)
+   sections.push({part,box:bounds(part)})
+  }
+  corridors37.push({lane,sections,color:r.color,offset,bbox:bounds(path)})
+ }
+}
+function metroStreet37(W,H,ox,oy,night){
+ for(const {lane,sections,color,offset,bbox:[l,t,r,b]} of corridors37){
+  if(l+ox>W+40||r+ox< -40||t+oy>H+40||b+oy< -40)continue
+  const nearby=sections.filter(({box:[x,y,X,Y]})=>X+ox>=-40&&Y+oy>=-40&&x+ox<=W+40&&y+oy<=H+40)
+  if(!nearby.length)continue
+  c.save();c.lineJoin='round'
+  for(const {part:path} of nearby){
+   stroke(path,19,'#1a30415c');stroke(path,15,'#667686');stroke(path,12,'#bdc4c3')
+   stroke(path,6,'#485868');c.setLineDash([2,5]);stroke(path,8,'#8b999f');c.setLineDash([])
+   stroke(path,2,'#cbd2cc')
+  }
+  const gap=Math.min(1450,lane.total+265)
+  for(let d=(time*84+offset)%gap;d<lane.total+205;d+=gap){
+   for(let j=0;j<4;j++){
+    const pos=d-j*51
+    if(pos<0||pos>lane.total)continue
+    const [x,y,a]=along(lane,pos)
+    if(x+ox< -30||x+ox>W+30||y+oy< -30||y+oy>H+30)continue
+    c.save();c.translate(x,y);c.rotate(a)
+    box(-23,-3,49,15,'#10233870')
+    tile(-24,-8,48,16,'#e7edef')
+    box(-24,5,48,3,color);box(-22,-8,44,2,color)
+    for(let k=-19;k<=16;k+=7)box(k,0,5,4,night>.35?'#ffdf96':'#274860')
+    for(let k=-13;k<16;k+=18)tile(k,-5,9,3,'#9daeb7')
+    if(j===0||j===3){
+     const front=j===0
+     box(front?19:-23,-6,4,11,'#233d56')
+     for(const side of [-4,3])box(front?22:-24,side,2,2,front?'#fffcd1':'#ff5540')
+    }
+    c.restore()
+   }
+  }
   c.restore()
  }
 }
@@ -3696,8 +3919,7 @@ function delhiPhase28(ms=Date.now()){
  const elapsed=Math.abs(offset)
  return Math.sign(offset)*Math.PI*(elapsed<=daylight/2?elapsed/daylight:.5+(elapsed-daylight/2)/(24-daylight))
 }
-const rails28=[],stripes28=new Map()
-function trackKey28(p){return p[0]+'|'+p[p.length-1]+'|'+p.length}
+const rails28=[]
 async function initRails28(){
  try{
   const r=await fetch('metro28.json',{priority:'low'})
@@ -3705,11 +3927,22 @@ async function initRails28(){
   for(const [ref,tunnel,path] of await r.json()){
    const color=lineColors24[ref]
    if(!color||path.length<2)continue
-   rails28.push({color,tunnel,path,box:bounds(path)})
-   if(!tunnel)stripes28.set(trackKey28(path),color)
+   rails28.push({ref,color,tunnel,path,box:bounds(path)})
   }
-  dirty=true
- }catch{}
+  buildRails37()
+  $('watch37').hidden=!corridors37.length||prefs.activity==='off';dirty=true
+ }catch(e){console.warn("Metro geometry unavailable",e)}
+}
+$('watch37').onclick=()=>{
+ let best=Infinity,point
+ for(const {lane} of corridors37){
+  if(lane.total<520)continue
+  const n=nearest37({lane},player.x,player.y)
+  const [x,y]=along(lane,Math.max(205,Math.min(lane.total-205,n.d)),24)
+  const d=Math.hypot(x-player.x,y-player.y)
+  if(d<best&&inside(x,y,cityLine)){point=[Math.round(x),Math.round(y),'Metro viewpoint','Surface track','pin'];best=d}
+ }
+ if(point){$('travel').close();toggle();selectPoint(point)}
 }
 function railOverlay28(W,H,ox,oy,s){
  c.save();c.translate(ox,oy);c.scale(s,s)
@@ -3938,7 +4171,7 @@ function streetLife(W,H,ox,oy){
  local.upper28=roads.filter(f=>roadSizes[f[0]]&&roadLevel(f)>lowest)
  c.save();c.translate(ox,oy)
  cityWeather(local,W,H,ox,oy,night,sunset)
- let peak=isPeak(),boards=[],trains=[],count=0,walkers=0,cap=prefs.activity==='light'?7:touchUI()?18:32
+ let peak=isPeak(),boards=[],count=0,walkers=0,cap=prefs.activity==='light'?7:touchUI()?18:32
  const visible=(x,y)=>x+ox>-20&&y+oy>-10&&x+ox<W+20&&y+oy<H+30
 
  for(let f of roads)if(roadSizes[f[0]]&&boards.length<2&&Object.keys(roadMeta(f)).some(k=>k.startsWith('destination'))){
@@ -3953,10 +4186,7 @@ function streetLife(W,H,ox,oy){
   let k=f[0],main=k==='avenue',id=f.id
   if(!roadSizes[k]&&k!=='metro')continue
   let l=laneInfo(f),len=l.total
-  if(k==='metro'){
-   if(len>170){l.track28??=trackKey28(f[1]);trains.push(l)}
-   continue
-  }
+  if(k==='metro')continue
   if(len<38)continue
   if((main||k==='street')&&count<cap){
    for(let car of trafficFlow(f,l,peak)){
@@ -3977,11 +4207,7 @@ function streetLife(W,H,ox,oy){
   if(walkers>=cap||(!main&&k!=='path'&&id%3===0))continue
   if(walker30(f,l,main?15:k==='path'?0:9,visible,local))walkers++
  }
- for(let [x,y]of onScreen25(signals,W,H,ox,oy))if(visible(x,y)){
-  box(x+6,y-15,2,16,ink);tile(x+4,y-21,6,11,'#1e3438')
-  let phase=phaseAt(x,y)
-  for(let i=0;i<3;i++)oval(x+7,y-19+i*3,1,1,i===(phase<6?0:phase<12?2:1)?['#ff604b','#ffd663','#50f288'][i]:'#48626a')
- }
+ for(const p of onScreen25(signals,W,H,ox,oy))if(visible(...p))signalHeads37(p,roads,night)
  if(busy){
   for(let i=0;i<shops.length;i+=3){
    let [x,y]=shops[i]
@@ -3990,10 +4216,7 @@ function streetLife(W,H,ox,oy){
     if(i%2===0){tile(x-28,y+8,6,5,'#b68043');box(x-27,y+7,4,2,'#d15732');tile(x-10,y+11,6,4,'#d2a460')}
    }
   }
-  for(let l of trains){
-   let gap=Math.min(1160,l.total+340)
-   for(let d=(time*81)%gap;d<l.total+160;d+=gap)train(l,d,(a,b)=>a+ox>-30&&a+ox<W+30&&b+oy>-30&&b+oy<H+30)
-  }
+  metroStreet37(W,H,ox,oy,night)
  }
  if(busy){flights21(W,H,ox,oy)}
  c.restore()
@@ -4495,7 +4718,7 @@ async function initDelhi(){
   }
   poi.unshift(...extra21,...maitPoints)
   locality15=poi.filter(p=>p[4]==='locality')
-  citySignals=lights;signals.push(...lights.filter(p=>!inside(...p,dwarkaLine)))
+  citySignals=lights;signals.push(...lights.filter(p=>!inside(...p,dwarkaLine)));junctions37(signals)
   extendDirectory15(poi)
   metro15=rail;railLines=routes;initRails28()
   railGraph=rail.map(()=>[])
@@ -4572,6 +4795,7 @@ function configureMetro(){
  boardingStation=stations[near]
  $('metroTrip').hidden=near<0
  $('board').disabled=true
+ $('watch37').hidden=!corridors37.length||prefs.activity==='off'
  $('stationHint').textContent=near<0?'Go to a Metro station to board. Find stations under Map → Metro.':''
  if(near<0)return
  $('origin').replaceChildren(new Option(stationLabel(near),near))
@@ -4585,6 +4809,150 @@ function configureMetro(){
  tripInfo()
 }
 
+// Isolated time trials in fictional closed courses. Race coordinates never enter saved city state.
+const courses37=[
+ {name:'Garden Loop',points:[[280,66],[504,66],[623,115],[663,229],[608,350],[452,384],[290,340],[132,378],[66,294],[101,163],[170,93]]},
+ {name:'River Chicane',points:[[285,63],[575,63],[655,124],[599,202],[462,202],[426,272],[578,316],[585,388],[285,386],[129,343],[64,239],[104,122],[194,181],[268,244],[327,177]]}
+]
+function circuit37(course){
+ const points=course.points,path=[]
+ const at=i=>points[(i+points.length)%points.length]
+ for(let i=0;i<points.length;i++)for(let j=0;j<20;j++){
+  const t=j/20
+  path.push([0,1].map(k=>{
+   const a=at(i-1)[k],b=at(i)[k],d=at(i+1)[k],e=at(i+2)[k]
+   return b+.5*t*(d-a+t*(2*a-5*b+4*d-e+t*(3*b-3*d+e-a)))
+  }))
+ }
+ path.push(path[0])
+ const lane=laneInfo(['track',path])
+ return {path,lane}
+}
+let race37=null
+const trackCanvas=$('track37'),trackCtx=trackCanvas.getContext('2d')
+function launch37(index,now=performance.now()){
+ resetTouches()
+ if($('travel').open)$('travel').close()
+ const course=courses37[index],{path,lane}=circuit37(course)
+ const [x,y,a]=along(lane,0)
+ let best=0
+ try{best=Number(localStorage.getItem('delhi.lap37.'+index))||0}catch{}
+ race37={index,course,path,lane,x,y,a,speed:0,next:1,best,start:now+3000,last:now,done:false,elapsed:0,penalty:0,touch:null}
+ $('course37').textContent=course.name
+ $('retry37').textContent='Restart'
+ $('raceHint37').textContent='Follow the yellow gates in order. Steer with arrows, WASD or drag on the track.'
+ if(!$('race37').open)$('race37').showModal()
+}
+function quit37(){
+ race37=null;resetTouches();$('race37').close();dirty=true;resize()
+}
+$('raceA37').onclick=()=>launch37(0)
+$('raceB37').onclick=()=>launch37(1)
+$('retry37').onclick=()=>launch37(race37.index)
+$('exit37').onclick=quit37
+$('race37').oncancel=e=>{e.preventDefault();quit37()}
+trackCanvas.onpointerdown=e=>{
+ if(!race37||race37.done)return
+ trackCanvas.setPointerCapture(e.pointerId)
+ race37.touch={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0}
+}
+trackCanvas.onpointermove=e=>{
+ const p=race37?.touch
+ if(p&&p.id===e.pointerId){p.dx=e.clientX-p.x;p.dy=e.clientY-p.y}
+}
+trackCanvas.onpointercancel=trackCanvas.onlostpointercapture=trackCanvas.onpointerup=e=>{
+ if(race37?.touch?.id===e.pointerId)race37.touch=null
+}
+function nearest37(r,x,y){
+ let best=Infinity,point
+ for(const s of r.lane.segments){
+  const d=Math.max(0,Math.min(s.end-s.start,(x-s.x)*s.u+(y-s.y)*s.v))
+  const u=s.x+d*s.u,v=s.y+d*s.v,q=(x-u)**2+(y-v)**2
+  if(q<best){best=q;point={x:u,y:v,d:s.start+d,dist:Math.sqrt(q)}}
+ }
+ return point
+}
+function step37(r,now,dx,dy){
+ const dt=Math.min(.06,Math.max(0,(now-Math.max(r.start,r.last))/1000));r.last=now
+ if(now<r.start||r.done)return
+ const power=Math.min(1,Math.hypot(dx,dy))
+ if(power){
+  const delta=Math.atan2(dy,dx)-r.a
+  r.a+=Math.max(-6*dt,Math.min(6*dt,Math.atan2(Math.sin(delta),Math.cos(delta))))
+ }
+ const target=power*205
+ r.speed+=Math.min(180*dt,Math.max(-350*dt,target-r.speed))
+ const vx=Math.cos(r.a),vy=Math.sin(r.a)
+ const x=r.x+vx*r.speed*dt,y=r.y+vy*r.speed*dt
+ const near=nearest37(r,x,y)
+ if(near.dist>23){
+  r.x=near.x+(x-near.x)*22/near.dist;r.y=near.y+(y-near.y)*22/near.dist
+  r.speed*=.52
+  if(!r.bump||now-r.bump>900){r.penalty+=1;r.bump=now}
+ }else{r.x=x;r.y=y}
+ r.elapsed=(now-r.start)/1000+r.penalty
+ const gate=r.next*r.lane.total/12
+ const [gx,gy,ga]=along(r.lane,gate)
+ if(Math.hypot(r.x-gx,r.y-gy)<26&&Math.cos(r.a-ga)>.1&&r.speed>0){
+  if(r.next<12){r.next++;return}
+  // The final gate requires crossing the start stripe in the direction of travel.
+  if((r.x-gx)*Math.cos(ga)+(r.y-gy)*Math.sin(ga)<0)return
+  r.done=true;r.touch=null
+  const record=!r.best||r.elapsed<r.best
+  if(record){
+   r.best=r.elapsed
+   try{localStorage.setItem('delhi.lap37.'+r.index,String(r.best))}catch{}
+  }
+  $('retry37').textContent='Race again'
+  $('raceHint37').textContent=(record?'New personal best! ':'Finished! ')+r.elapsed.toFixed(2)+' s · '+r.penalty+' s penalties'
+ }
+}
+function trackFrame37(now){
+ const r=race37,p=r.touch
+ let dx=+(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=+(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
+ if(p&&Math.hypot(p.dx,p.dy)>6){dx=p.dx/32;dy=p.dy/32}
+ step37(r,now,dx,dy)
+ const m=trackCtx
+ m.setTransform(1.5,0,0,1.5,0,0)
+ if(!r.base){
+  const bg=document.createElement('canvas');bg.width=1080;bg.height=690
+  const b=bg.getContext('2d');b.scale(1.5,1.5)
+  b.fillStyle='#6b995e';b.fillRect(0,0,720,460)
+  for(let j=0;j<160;j++){
+   const x=j*149%720,y=j*j*37%460
+   b.fillStyle='#335f46';b.beginPath();b.arc(x,y,9,0,Math.PI*2);b.fill()
+   b.fillStyle='#48824f';b.beginPath();b.arc(x-2,y-3,7,0,Math.PI*2);b.fill()
+  }
+  if(r.index){b.fillStyle='#4f92a1';b.fillRect(353,0,48,460)}
+  b.lineJoin='round';b.beginPath();for(const [x,y] of r.path)b.lineTo(x,y);b.closePath()
+  for(const [w,color,dash] of [[76,'#304b46',[]],[70,'#f5e5cf',[]],[70,'#c5483e',[14,14]],[60,'#3f4854',[]],[2,'#ffffff77',[10,14]]]){
+   b.lineWidth=w;b.strokeStyle=color;b.setLineDash(dash);b.stroke()
+  }
+  for(let i=0;i<12;i++){
+   const [x,y,a]=along(r.lane,i*r.lane.total/12)
+   b.save();b.translate(x,y);b.rotate(a)
+   if(!i)for(let k=0;k<10;k++)for(let j=0;j<2;j++){
+    b.fillStyle=(k+j)%2?'#fff':'#101e2a';b.fillRect(j*6-6,k*6-30,6,6)
+   }
+   b.fillStyle='#fdf8d3';b.font='bold 18px sans-serif';b.fillText('››',32,6);b.restore()
+  }
+  r.base=bg
+ }
+ m.drawImage(r.base,0,0,720,460)
+ if(!r.done){
+  const [x,y,a]=along(r.lane,r.lane.total*r.next/12)
+  m.save();m.translate(x,y);m.rotate(a)
+  m.fillStyle='#ffdb6455';m.fillRect(-8,-30,16,60)
+  m.fillStyle='#ffdf57';for(const v of [-32,25])m.fillRect(-9,v,18,7)
+  m.fillRect(-2,-26,4,52);m.restore()
+ }
+ m.save();m.translate(r.x,r.y);m.rotate(r.a)
+ m.drawImage(sprite29('car',2),-33,-15,66,30)
+ m.fillStyle='#fff369';m.fillRect(13,-4,4,8);m.restore()
+ const msg=r.done?'FINISH':now<r.start?String(Math.ceil((r.start-now)/1000)):now-r.start<550?'GO!':now-r.bump<750?'+1 s':''
+ if(msg){m.fillStyle='#132633ed';m.fillRect(275,202,170,55);m.fillStyle='#ffdb64';m.font='bold 32px system-ui';m.textAlign='center';m.fillText(msg,360,241)}
+ $('lap37').textContent=r.elapsed.toFixed(2)+' s · '+(r.done?'Complete':r.next===12?'Finish line':'Gate '+r.next+'/11')+' · Best '+(r.best?r.best.toFixed(2)+' s':'—')
+}
 // Friends mode. Only the host assigns slots and forwards validated game positions.
 function friends36(){
  const names=['Amber','Mint','Sky','Rose'],colors=['#ffcf59','#68ffd2','#87caff','#ff9ebb']
@@ -4593,18 +4961,24 @@ function friends36(){
  let active=null,library=null
  function loadPeer(){
   if(window.Peer)return Promise.resolve(window.Peer)
-  if(!library)library=new Promise((resolve,reject)=>{
-   const script=document.createElement('script')
-   script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
-   script.referrerPolicy='no-referrer'
-   script.onload=()=>window.Peer?resolve(window.Peer):reject(Error())
-   script.onerror=()=>reject(Error())
-   document.head.append(script)
-  }).catch(e=>{library=null;throw e})
+  if(!library)library=(async()=>{
+   for(const source of ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']){
+    const loaded=await new Promise(resolve=>{
+     const script=document.createElement('script')
+     const done=ok=>{clearTimeout(timer);script.remove();resolve(ok)}
+     const timer=setTimeout(()=>done(false),6500)
+     script.src=source;script.referrerPolicy='no-referrer'
+     script.onload=()=>done(!!window.Peer);script.onerror=()=>done(false)
+     document.head.append(script)
+    })
+    if(loaded)return window.Peer
+   }
+   throw Error('library')
+  })().catch(e=>{library=null;throw e})
   return library
  }
  function position(){
-  if(room||journey)return null
+  if(room||journey||typeof race37!=='undefined'&&race37)return null
   return [Math.round(player.x),Math.round(player.y),ride?drive:'walk',player.dir,Math.round(heading*100)/100,walk?1:0]
  }
  function valid(p){
@@ -4615,15 +4989,15 @@ function friends36(){
    typeof mode==='string'&&Object.prototype.hasOwnProperty.call(modes,mode)&&[0,1,2,3].includes(dir)&&
    Number.isFinite(a)&&Math.abs(a)<=7&&(moving===0||moving===1)
  }
- function reset(message){
+ function reset(message,retry=false){
   const old=active;active=null
   if(old){
-   clearInterval(old.timer);clearTimeout(old.deadline)
+   clearInterval(old.timer);clearTimeout(old.deadline);clearTimeout(old.reconnect)
    old.peer?.destroy()
   }
   $('friendStart').hidden=false;$('friendLeave').hidden=true;$('friendCopy').hidden=true
   $('friendSummary').textContent='Play with friends'
-  code.readOnly=false;code.value='';roster.replaceChildren();status.textContent=message;dirty=true
+  code.readOnly=false;code.value=retry&&old&&!old.host?old.code:'';roster.replaceChildren();status.textContent=message;dirty=true
  }
  function refresh(s){
   const ids=[...s.others.keys()].sort()
@@ -4668,12 +5042,16 @@ function friends36(){
   refresh(s)
  }
  function send(conn,data){
-  if(conn.open&&(conn.bufferSize||0)<4)conn.send(data)
+  if(!conn.open||(conn.bufferSize||0)>=4||conn.dataChannel?.bufferedAmount>16384)return
+  try{conn.send(data)}catch{conn.close()}
  }
  function accept(s,conn){
   if(!s.host||s!==active||conn.label!=='delhi36'){conn.close();return}
   conn.on('error',()=>conn.close())
-  conn.on('open',()=>{
+  let accepted=false
+  function opened(){
+   if(accepted)return
+   accepted=true
    if(s!==active){conn.close();return}
    const id=[1,2,3].find(i=>!s.links.has(i))
    if(!id){send(conn,{full:true});setTimeout(()=>conn.close(),300);return}
@@ -4684,21 +5062,29 @@ function friends36(){
     if(!valid(p)){conn.close();return}
     entry.pos=p;entry.last=performance.now()
    })
-  })
+   tick(s)
+  }
+  if(conn.open)opened();else conn.on('open',opened)
  }
  function tick(s){
   if(active!==s)return
   const now=performance.now()
+  // A backgrounded phone may resume long after both timers were suspended.
+  if(now-s.tickAt>5000){
+   s.last=now
+   for(const entry of s.links.values())entry.last=now
+  }
+  s.tickAt=now
   if(s.host){
    const rows=[[0,position()]]
    for(const [id,entry] of s.links){
-    if(now-entry.last>15000||!entry.conn.open){s.links.delete(id);entry.conn.close();continue}
+    if(now-entry.last>60000||!entry.conn.open){s.links.delete(id);entry.conn.close();continue}
     rows.push([id,entry.pos])
    }
    if(s.links.size||s.others.size)receive(s,rows)
    for(const [id,{conn}] of s.links)send(conn,{id,rows})
   }else if(s.conn?.open){
-   if(s.slot!=null&&now-s.last>15000){reset('Host stopped responding. Join again.');return}
+   if(s.slot!=null&&now-s.last>45000){reset('Host stopped responding. Tap Join room to retry.',true);return}
    send(s.conn,position())
   }
  }
@@ -4710,30 +5096,61 @@ function friends36(){
    status.textContent='Enter the 12-character code from your host.';return
   }
   const s=active={host,code:value,slot:null,links:new Map(),others:new Map()}
-  const fail=msg=>{if(active===s)reset(msg)}
+  const fail=msg=>{if(active===s)reset(msg,true)}
   $('friendStart').hidden=true;$('friendLeave').hidden=false;$('friendLeave').textContent='Cancel'
   code.readOnly=true;status.textContent='Connecting…'
-  s.deadline=setTimeout(()=>fail('Connection timed out. Try again on another network.'),20000)
+  s.deadline=setTimeout(()=>fail('Connection timed out. Keep both games open and try again.'),32000)
   try{
    const Peer=await loadPeer()
    if(s!==active)return
    const key='delhi36-'+value
-   const peer=s.peer=host?new Peer(key):new Peer()
-   peer.on('error',e=>fail(e.type==='peer-unavailable'?'Room unavailable. Check the code and host.':'Could not connect. Please try again.'))
-   peer.on('disconnected',()=>fail('Disconnected. Create or join a room again.'))
+   status.textContent=host?'Creating room…':'Finding the host…'
+   const peer=s.peer=host?new Peer(key,{secure:true}):new Peer({secure:true})
+   function reconnect(){
+    if(s!==active||s.reconnect||peer.destroyed)return
+    if(s.slot===null){fail('Room service unavailable. Please retry.');return}
+    if((s.tries||0)>=4){
+     status.textContent='Room service offline. Existing players can keep exploring.'
+     return
+    }
+    s.tries=(s.tries||0)+1
+    status.textContent='Reconnecting to the room service…'
+    s.reconnect=setTimeout(()=>{
+     s.reconnect=null
+     if(s!==active||peer.destroyed||!peer.disconnected)return
+     try{peer.reconnect()}catch{reconnect()}
+    },750*s.tries)
+   }
+   peer.on('error',e=>{
+    if(active!==s)return
+    if(s.slot!==null&&['disconnected','network','socket-error','socket-closed'].includes(e.type)){reconnect();return}
+    if(s.host&&s.slot===0&&['peer-unavailable','webrtc'].includes(e.type)){
+     status.textContent='One friend couldn’t connect. Ask them to rejoin.';return
+    }
+    fail(({'peer-unavailable':'Room unavailable. Check the code and keep the host online.',
+     'unavailable-id':'That room code is taken. Create another room.',
+     'browser-incompatible':'Open this link in a current Safari or Chrome browser.',
+     'webrtc':'The direct connection failed. Try a different network.'})[e.type]||'Could not connect. Please retry.')
+   })
+   peer.on('disconnected',reconnect)
+   peer.on('close',()=>fail('Room service closed. Please retry.'))
    peer.on('connection',conn=>accept(s,conn))
    peer.on('open',()=>{
     if(s!==active)return
+    clearTimeout(s.reconnect);s.reconnect=null;s.tries=0
+    if(s.timer){if(s.slot!==null)refresh(s);return}
+    s.tickAt=performance.now()
     s.timer=setInterval(()=>tick(s),100)
     if(host){ready(s,0);return}
     const conn=s.conn=peer.connect(key,{label:'delhi36',serialization:'json',reliable:true})
-    conn.on('close',()=>fail('Room closed.'))
+    conn.on('open',()=>{if(active===s){status.textContent='Syncing players…';send(conn,position())}})
+    conn.on('close',()=>fail('Room closed. Check the host and rejoin.'))
     conn.on('error',()=>fail('Connection lost. Please rejoin.'))
     conn.on('data',packet=>{
      if(active!==s)return
      if(packet?.full){fail('Room full. Four players maximum.');return}
      const {id,rows}=packet||{}
-     if(![1,2,3].includes(id)||!Array.isArray(rows)||rows.length>4||
+     if(![1,2,3].includes(id)||!Array.isArray(rows)||rows.length>4||new Set(rows.map(r=>r?.[0])).size!==rows.length||
         !rows.every(row=>Array.isArray(row)&&row.length===2&&[0,1,2,3].includes(row[0])&&valid(row[1]))||
         !rows.some(r=>r[0]===0)||!rows.some(r=>r[0]===id))return
      if(s.slot===null)ready(s,id)
@@ -4743,6 +5160,7 @@ function friends36(){
    })
   }catch{fail('Multiplayer unavailable. Check your connection. Solo play still works.')}
  }
+ code.onkeydown=e=>{if(e.key==='Enter'&&!active){e.preventDefault();start(false)}}
  $('friendCreate').onclick=()=>start(true)
  $('friendJoin').onclick=()=>start(false)
  $('friendLeave').onclick=()=>reset('Room left. Playing solo.')
@@ -4759,15 +5177,31 @@ function friends36(){
   for(const [id,{pos,from,t}] of active.others){
    if(!pos)continue
    const k=Math.min(1,(now-t)/100)
-   const x=(from[0]+(pos[0]-from[0])*k)*scale+ox,y=(from[1]+(pos[1]-from[1])*k)*scale+oy
-   if(x< -25||x>W+25||y< -25||y>H+45)continue
+   let x=(from[0]+(pos[0]-from[0])*k)*scale+ox,y=(from[1]+(pos[1]-from[1])*k)*scale+oy
+   if(x<12||x>W-12||y<20||y>H-12){
+    const dx=x-W/2,dy=y-H/2,a=Math.atan2(dy,dx)
+    const u=Math.min((W/2-29)/Math.max(1,Math.abs(dx)),(H/2-44)/Math.max(1,Math.abs(dy)))
+    const tx=W/2+dx*u,ty=H/2+dy*u
+    c.save();c.translate(tx,ty);c.rotate(a)
+    paint([[9,0],[-6,-6],[-3,0],[-6,6]],colors[id]);c.restore()
+    c.save();sign(tx,ty+14,names[id],ink,37,8);c.restore()
+    continue
+   }
+   // Offset the label and marker when several explorers share a spawn point.
+   const stacked=Math.hypot(x-(player.x*scale+ox),y-(player.y*scale+oy))<13
+   if(stacked){
+    const rank=(id-active.slot+4)%4
+    const dx=[0,-20,20,0][rank],dy=rank===3?-26:0
+    c.save();stroke([[x,y],[x+dx,y+dy]],1,colors[id]);c.restore()
+    x+=dx;y+=dy
+   }
    const [, ,mode,dir,a,moving]=pos
    c.save()
    if(map){oval(x,y,7,7,ink);oval(x,y,5,5,colors[id])}
    else if(mode==='walk')kid(x,y,dir,moving?1+Math.floor(time*7)%2:0,colors[id])
    else if(mode==='cycle')cyclist(x,y,dir,moving?time*9:0,colors[id])
    else vehicle(x,y,a,mode==='auto'?'erick':mode,id,sceneLight()[0])
-   const top=y-(map?17:36)
+   const top=Math.max(9,y-(map?17:36))
    sign(x,top,names[id],ink,map?50:36,map?11:8)
    box(x-(map?25:18),top+5,map?50:36,2,colors[id])
    c.restore()
@@ -4778,6 +5212,7 @@ function friends36(){
 const paintFriends=friends36()
 function draw(t){
  let dt=Math.max(0,Math.min(.08,(t-last)/1000));last=t;time=t/1000;requestAnimationFrame(draw)
+ if(race37){trackFrame37(t);return}
  if(journey){rideScene(t);return}
  if($('travel').open)return
  if(map&&!dirty)return
@@ -4803,7 +5238,7 @@ function draw(t){
  }else{
   cityView(W,H,ox,oy,s)
   if(!map){streetLife(W,H,ox,oy);pathInk(ox,oy)}
-  if(map)atlas(W,H,ox,oy,s)
+  if(map){atlas(W,H,ox,oy,s);scaleBar37(W,H,s)}
   else if(namesOn)labels(W,H,ox,oy,s)
   paintFriends(W,H,ox,oy,s)
   if(pin&&!map){let x=pin[0]*s+ox,y=pin[1]*s+oy;oval(x,y,5,5,ink);oval(x,y,4,4,'#ffca36')}
@@ -4856,7 +5291,7 @@ if(stream){
  const stores=[[361.5,2013.5,"BAKERY","#b84b39"],[377,2039.5,"BOOKS","#216e70"],[386,2081.5,"CHAAT","#b66b28"],[392,2145,"FLOWERS","#815880"],[428.5,2164.5,"OPTICS","#35618c"],[463,2195.5,"KIRANA","#b84b39"],[500,2210,"CHAI","#216e70"],[530.5,2233,"MITHAI","#b66b28"],[561,2270,"SHOES","#815880"],[591.5,2288,"JUICE","#35618c"],[620,2311.5,"MOMO","#b84b39"],[656.5,2341,"CAFE","#216e70"],[689,2356.5,"FABRIC","#b66b28"],[720.5,2380,"DAIRY","#815880"],[749.5,2413,"GIFTS","#35618c"],[771,2427.5,"SALON","#b84b39"],[790.5,2445,"FRUIT","#216e70"]]
  shops.push(...stores);c=ctx
 }else build()
-cityIndex();setupPlaces();restore();resize()
+junctions37(signals);cityIndex();setupPlaces();restore();resize()
 stage(2,'Loading Delhi places…')
 initDelhi().then(()=>{
  stage(5,'Delhi is ready')

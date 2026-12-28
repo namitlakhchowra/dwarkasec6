@@ -10,9 +10,21 @@ Run `node scripts/publish.cjs` to build the static site in `dist/`. Serve that d
 
 Open **Travel → Play with friends → Create room**. Share the 12-character code privately. Up to three friends can enter it under **Join room**. Close Travel to resume exploring. Use **Find on map** to pin a friend's current spot and **Go here** to meet there. Map markers move live, while meeting pins stay where you placed them.
 
-The host must stay online. Refreshing or closing the host page ends the room. Players in interiors or riding the Metro appear away. Traffic, time settings and vehicles remain local to each player. Only share the code with people you trust. Anyone with it can join, and WebRTC connections can reveal IP addresses. No device GPS, camera, microphone or chat is used.
+The host must stay online. Refreshing or closing the host page ends the room. Players in interiors, on the Metro or in a time trial appear away. Traffic, time settings and vehicles remain local to each player. Only share the code with people you trust. Anyone with it can join, and WebRTC connections can reveal IP addresses. No device GPS, camera, microphone or chat is used.
 
-Multiplayer loads PeerJS 1.5.4 from jsDelivr on demand and uses PeerJS cloud signaling. Some networks block direct connections. Solo play works without the multiplayer service. Use HTTPS or localhost. Test room behavior with `node scripts/friends36.cjs`.
+Multiplayer loads PeerJS 1.5.4 on demand from jsDelivr with unpkg as a fallback and uses PeerJS cloud signaling. Some networks block direct connections. Solo play works without the multiplayer service. Use HTTPS or localhost. Test room behavior with `node scripts/friends36.cjs`.
+
+In street view, arrows point toward distant friends. If signaling drops, the game retries while keeping active connections open. If a direct connection closes, the guest can retry with the same code while the host is still online.
+
+### Closed circuits
+
+Choose **Travel → Time trials** and select Garden Loop or River Chicane. After the countdown, steer with the arrow keys, WASD or by dragging on the track. Follow the yellow gates in sequence and cross the finish line going forward. Barrier contact adds a one-second penalty. Press R to retry or Escape to return to your previous location. Each fictional circuit has a separate local best time.
+
+### Streets and Metro
+
+Junctions alternate green, amber and a brief all-red clearance. Cross traffic waits while the other direction moves. With street activity enabled, use **Travel → Metro → Find a passing train** to locate a surface track. Trains use simulated timings. Boarding still requires a station.
+
+The production build generates a map layer with major roads and the Yamuna. Opening the map loads it on demand. Run `node scripts/contact30.cjs` to test traffic, circuits, Metro geometry and collisions.
 
 ### Getting around
 

@@ -16,7 +16,7 @@ class Link extends EventEmitter{
 }
 class Peer extends EventEmitter{
  constructor(id){
-  super();this.id=id||crypto.randomUUID();peers.set(this.id,this);this.links=[]
+  super();this.id=typeof id==='string'?id:crypto.randomUUID();peers.set(this.id,this);this.links=[]
   queueMicrotask(()=>this.emit('open',this.id))
  }
  connect(key,opts){
@@ -27,6 +27,7 @@ class Peer extends EventEmitter{
   queueMicrotask(()=>{host.emit('connection',b);b.emit('open');a.emit('open')})
   return a
  }
+ reconnect(){this.disconnected=false;this.emit('open',this.id)}
  destroy(){peers.delete(this.id);for(const l of this.links)l.close()}
 }
 function client(x){
@@ -36,7 +37,7 @@ function client(x){
   clearInterval:f=>timers.delete(f),addEventListener:()=>{},player:{x,y:0,dir:2},ride:false,drive:'walk',
   heading:0,walk:0,room:null,journey:null,west:-500,north:-500,spanX:1000,spanY:1000,
   modes:{walk:1,cycle:1,car:1,auto:1,scooter:1},map:false,dirty:false,time:1,
-  c:{save(){},restore(){}},ink:'black',kid(){draws.push('kid')},vehicle(){draws.push('car')},
+  c:{save(){},restore(){},translate(){},rotate(){}},stroke(){},paint(){draws.push('direction')},ink:'black',kid(){draws.push('kid')},vehicle(){draws.push('car')},
   sceneLight:()=>[0],sign(){},box(){},oval(){draws.push('map')},toggle(){},selectPoint:p=>draws.push(p)}
  const paint=new Function('env','with(env){'+source+';return friends36()}')(env)
  return {$,env,draws,paint:()=>paint(400,400,100,100,1),async join(code){
@@ -69,10 +70,20 @@ async function frame(){
  c.$('friendLeave').onclick();await frame();assert.equal(h.$('friendList').children.length,2)
  await d.join(code);await frame();assert.equal(h.$('friendList').children.length,3)
  const host=peers.get('delhi36-'+code)
+ const before=timers.size
+ host.disconnected=true;host.emit('disconnected')
+ await new Promise(resolve=>setTimeout(resolve,850));await frame()
+ assert.equal(host.disconnected,false)
+ assert.equal(timers.size,before)
+ assert.equal(h.$('friendList').children.length,3)
+ a.env.room=null;a.env.player.x=450
+ await frame();await frame();await frame();h.paint()
+ assert(h.draws.includes('direction'))
  host.links.at(-1).emit('data',[1,2,'unknown',0,0,0]);await frame()
  assert.equal(h.$('friendList').children.length,2)
  h.$('friendLeave').onclick();await frame()
  assert.equal(timers.size,0);assert.equal(peers.size,0)
  await b.join(code);assert.match(b.$('friendStatus').textContent,/unavailable/)
- console.log('Passed 4-player sync, movement, map, meeting pins, away, capacity, invalid messages, rejoin and host exit.')
+ assert.equal(b.$('friendCode').value,code)
+ console.log('Passed reconnect, off-screen markers, 4-player sync, movement, map, meeting pins, away, capacity, invalid messages, rejoin and host exit.')
 })().catch(e=>{console.error(e);process.exitCode=1})
